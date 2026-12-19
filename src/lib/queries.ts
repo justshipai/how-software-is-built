@@ -141,8 +141,8 @@ export async function listPractices(
           );
         case "evidenced":
           return (
-            b.independentSourceCount - a.independentSourceCount ||
-            b.observationCount - a.observationCount
+            b.observationCount - a.observationCount ||
+            b.independentSourceCount - a.independentSourceCount
           );
         case "fastest":
           return (b.growth90d ?? -999) - (a.growth90d ?? -999);

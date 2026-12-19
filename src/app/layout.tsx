@@ -1,19 +1,9 @@
 import type { Metadata } from "next";
-import {
-  Source_Serif_4,
-  Schibsted_Grotesk,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Manrope, JetBrains_Mono } from "next/font/google";
 import { Masthead } from "@/components/Masthead";
 import "./globals.css";
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const sans = Schibsted_Grotesk({
+const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -27,11 +17,11 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Builder Trends · Emerging software development practices",
+    default: "Builder Trends · How software is being built is changing",
     template: "%s · Builder Trends",
   },
   description:
-    "Discover the granular, emerging practices, workflows, and techniques changing how product managers, designers, and software engineers build software.",
+    "Discover how product managers, designers and engineers are using AI in their everyday work. Real examples from real practitioners.",
 };
 
 export default function RootLayout({
@@ -40,30 +30,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en-GB"
-      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
-    >
+    <html lang="en-GB" className={`${manrope.variable} ${mono.variable}`}>
       <body>
         <Masthead />
-        <main className="hs-main">{children}</main>
-        <footer className="hs-footer">
-          <div
-            className="hs-container"
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "12px",
-            }}
-          >
+        <main className="bt-main">{children}</main>
+        <footer className="bt-footer">
+          <div className="bt-container bt-footer-inner">
             <div>
-              <strong>Builder Trends</strong> · Evidence-backed practice
-              intelligence across product, design, and engineering.
+              <strong style={{ color: "var(--bt-ink)" }}>Builder Trends</strong>{" "}
+              · Real examples of how product, design and engineering teams are
+              changing how software is built.
             </div>
             <div>
-              Every published practice is traceable to attributable public
-              observations. No fabricated historical trends.
+              Every practice is grounded in public practitioner sources.
             </div>
           </div>
         </footer>

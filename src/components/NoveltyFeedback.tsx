@@ -40,26 +40,26 @@ export function NoveltyFeedback({ practiceId }: { practiceId: string }) {
           <button
             type="button"
             disabled={busy}
-            className="hs-btn-secondary"
+            className="bt-btn-secondary"
             onClick={() => submit("new_to_me")}
           >
-            Yes, I hadn&apos;t encountered it before
+            Yes, new to me
           </button>
           <button
             type="button"
             disabled={busy}
-            className="hs-btn-secondary"
+            className="bt-btn-secondary"
             onClick={() => submit("heard_learned_more")}
           >
-            I&apos;d heard of it, but learned something new
+            Heard of it, learned more
           </button>
           <button
             type="button"
             disabled={busy}
-            className="hs-btn-secondary"
+            className="bt-btn-secondary"
             onClick={() => submit("already_knew")}
           >
-            I already knew about it
+            I already knew this
           </button>
         </div>
       )}

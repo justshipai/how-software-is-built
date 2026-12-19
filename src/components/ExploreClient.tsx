@@ -12,7 +12,7 @@ interface ExploreClientProps {
 }
 
 const DISCIPLINE_TABS = [
-  { key: "all", label: "All disciplines" },
+  { key: "all", label: "All" },
   { key: "product", label: "Product" },
   { key: "design", label: "Design" },
   { key: "engineering", label: "Engineering" },
@@ -36,14 +36,17 @@ export function ExploreClient({
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const params = new URLSearchParams();
-    if (discipline !== "all") params.set("discipline", discipline);
-    if (adoption !== "all") params.set("adoption", adoption);
-    if (sort !== "evidenced") params.set("sort", sort);
-    if (queryText.trim()) params.set("q", queryText.trim());
+    const urlParams = new URLSearchParams();
+    if (discipline !== "all") urlParams.set("discipline", discipline);
+    if (adoption !== "all") urlParams.set("adoption", adoption);
+    if (sort !== "evidenced") urlParams.set("sort", sort);
+    if (queryText.trim()) urlParams.set("q", queryText.trim());
 
-    const qs = params.toString();
+    const qs = urlParams.toString();
     router.replace(qs ? `/explore?${qs}` : "/explore", { scroll: false });
+
+    const apiParams = new URLSearchParams(urlParams);
+    apiParams.set("sort", sort);
 
     const controller = new AbortController();
     setLoading(true);
@@ -51,7 +54,7 @@ export function ExploreClient({
     const endpoint =
       queryText.trim() && discipline === "all" && adoption === "all"
         ? `/api/search?q=${encodeURIComponent(queryText.trim())}`
-        : `/api/practices?${params.toString()}&limit=100`;
+        : `/api/practices?${apiParams.toString()}&limit=100`;
 
     fetch(endpoint, { signal: controller.signal })
       .then((r) => r.json())
@@ -139,10 +142,12 @@ export function ExploreClient({
           No documented practices match those filters yet.
         </div>
       ) : view === "cards" ? (
-        <div className="hs-card-grid" style={{ border: "none" }}>
-          {items.map((p) => (
-            <PracticeCard key={p.id} practice={p} matchReason={p.matchReason} />
-          ))}
+        <div style={{ padding: "16px", background: "var(--bt-ground)" }}>
+          <div className="bt-card-grid">
+            {items.map((p) => (
+              <PracticeCard key={p.id} practice={p} matchReason={p.matchReason} />
+            ))}
+          </div>
         </div>
       ) : (
         <div className="hs-table-wrap" style={{ border: "none" }}>
@@ -159,14 +164,14 @@ export function ExploreClient({
             <tbody>
               {items.map((p) => (
                 <tr key={p.id}>
-                  <td>
+                  <td style={{ minWidth: "240px" }}>
                     <Link
                       href={`/practices/${p.slug}`}
-                      style={{ fontWeight: 600, color: "var(--hs-navy)", textDecoration: "none" }}
+                      style={{ fontWeight: 700, color: "var(--bt-ink)", textDecoration: "none" }}
                     >
                       {p.name}
                     </Link>
-                    <div style={{ fontSize: "0.84rem", color: "var(--hs-muted)", marginTop: "2px" }}>
+                    <div style={{ fontSize: "0.82rem", color: "var(--bt-muted)", marginTop: "2px" }}>
                       {p.shortDescription}
                     </div>
                   </td>

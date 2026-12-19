@@ -453,10 +453,38 @@ export default async function PracticeDetailPage({
           )}
         </div>
 
-        {/* Right Sidebar: Tools people use, Related practices, Novelty feedback */}
-        <aside style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        {/* Right Sidebar: At a glance, Tools people use, Related practices, Novelty feedback */}
+        <aside className="bt-sidebar-sticky">
           <div className="hs-sheet hs-sheet-pad">
-            <h3 style={{ margin: "0 0 10px", fontSize: "0.95rem", color: "var(--hs-navy)" }}>
+            <h3 style={{ margin: "0 0 10px", fontSize: "0.92rem", fontWeight: 700, color: "var(--bt-ink)" }}>
+              At a glance
+            </h3>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.84rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
+                <dt style={{ color: "var(--bt-muted)" }}>Documented examples</dt>
+                <dd style={{ margin: 0, fontWeight: 700 }}>{observations.length}</dd>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
+                <dt style={{ color: "var(--bt-muted)" }}>Independent sources</dt>
+                <dd style={{ margin: 0, fontWeight: 700 }}>{practice.independentSourceCount}</dd>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
+                <dt style={{ color: "var(--bt-muted)" }}>Strongest usage</dt>
+                <dd style={{ margin: 0, fontWeight: 600 }}>
+                  {EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated"}
+                </dd>
+              </div>
+              {firstSpotted && (
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                  <dt style={{ color: "var(--bt-muted)" }}>First spotted</dt>
+                  <dd style={{ margin: 0, fontWeight: 600 }}>{firstSpotted}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+
+          <div className="hs-sheet hs-sheet-pad">
+            <h3 style={{ margin: "0 0 10px", fontSize: "0.92rem", fontWeight: 700, color: "var(--bt-ink)" }}>
               Tools people use
             </h3>
             {tools.length === 0 ? (

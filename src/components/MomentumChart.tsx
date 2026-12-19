@@ -73,38 +73,40 @@ export function MomentumChart({ snapshots, earlySignalNote }: MomentumChartProps
             Based strictly on dated public observations — not market-wide adoption surveys.
           </div>
         </div>
-        <div style={{ display: "flex", gap: "6px" }}>
+        <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
           <button
             type="button"
-            className="hs-btn-secondary"
-            style={
-              metric === "raw"
+            className="bt-btn-secondary"
+            style={{
+              whiteSpace: "nowrap",
+              ...(metric === "raw"
                 ? {
-                    borderColor: "var(--hs-cobalt)",
-                    color: "var(--hs-cobalt)",
-                    background: "var(--hs-cobalt-soft)",
+                    borderColor: "var(--bt-accent)",
+                    color: "var(--bt-accent)",
+                    background: "var(--bt-accent-soft)",
                   }
-                : undefined
-            }
+                : {}),
+            }}
             onClick={() => setMetric("raw")}
           >
-            Observation volume
+            Examples
           </button>
           <button
             type="button"
-            className="hs-btn-secondary"
-            style={
-              metric === "normalised"
+            className="bt-btn-secondary"
+            style={{
+              whiteSpace: "nowrap",
+              ...(metric === "normalised"
                 ? {
-                    borderColor: "var(--hs-cobalt)",
-                    color: "var(--hs-cobalt)",
-                    background: "var(--hs-cobalt-soft)",
+                    borderColor: "var(--bt-accent)",
+                    color: "var(--bt-accent)",
+                    background: "var(--bt-accent-soft)",
                   }
-                : undefined
-            }
+                : {}),
+            }}
             onClick={() => setMetric("normalised")}
           >
-            Normalised rate (%)
+            Normalised share (%)
           </button>
         </div>
       </div>
