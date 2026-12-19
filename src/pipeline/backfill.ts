@@ -243,23 +243,29 @@ async function searchDevTo(query: string, limit = 5): Promise<SearchHit[]> {
  * Exa neural search with native Jan 2023+ date filtering.
  */
 async function searchExa(query: string, limit = 6): Promise<SearchHit[]> {
-  const apiKey = process.env.EXA_API_KEY;
+  const apiKey = process.env.EXA_SEARCH_API_KEY || process.env.EXA_API_KEY;
   if (!apiKey) return [];
+  // Ensure Exa neural search stays anchored in software product/design/engineering
+  const scopedQuery = /\b(software|code|coding|figma|prd|github|llm|ai|agent|developer|ux|ui|engineering|saas)\b/i.test(
+    query
+  )
+    ? query
+    : `${query} software engineering product design`;
   try {
     const res = await fetch("https://api.exa.ai/search", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": apiKey,
+        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        query,
+        query: scopedQuery,
         numResults: limit,
         startPublishedDate: "2023-01-01T00:00:00.000Z",
         type: "auto",
-        contents: { text: { maxCharacters: 4000 } },
+        contents: { text: { maxCharacters: 4500 } },
       }),
-      signal: AbortSignal.timeout(12_000),
+      signal: AbortSignal.timeout(15_000),
     });
     if (!res.ok) return [];
     const data = (await res.json()) as {
@@ -453,7 +459,7 @@ export async function backfillSinglePractice(
   const targetedSourceId = await ensureTargetedResearchSourceId();
 
   const providersUsed = ["hn_algolia", "local_archive"];
-  if (process.env.EXA_API_KEY) providersUsed.push("exa");
+  if (process.env.EXA_SEARCH_API_KEY || process.env.EXA_API_KEY) providersUsed.push("exa");
   if (process.env.TAVILY_API_KEY) providersUsed.push("tavily");
 
   const runRes = await pool.query<{ id: string }>(
