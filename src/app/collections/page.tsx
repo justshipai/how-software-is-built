@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { query } from "@/db/pool";
+import { isSnapshotMode, loadCorpusSnapshot } from "@/lib/snapshot";
 
 export const dynamic = "force-dynamic";
 
@@ -11,18 +12,23 @@ export const metadata: Metadata = {
 };
 
 export default async function CollectionsPage() {
-  const colsRes = await query<{
-    id: string;
-    slug: string;
-    title: string;
-    subtitle: string;
-    editorial_intro: string;
-  }>(
-    `SELECT id, slug, title, subtitle, editorial_intro
-     FROM collections
-     WHERE is_published = TRUE
-     ORDER BY display_order ASC`
-  );
+  const rows = isSnapshotMode()
+    ? loadCorpusSnapshot().collections
+    : (
+        await query<{
+          id: string;
+          slug: string;
+          title: string;
+          subtitle: string;
+          editorial_intro: string;
+        }>(
+          `SELECT id, slug, title, subtitle, editorial_intro
+           FROM collections
+           WHERE is_published = TRUE
+           ORDER BY display_order ASC`
+        )
+      ).rows;
+  const colsRes = { rows };
 
   return (
     <div className="hs-container">

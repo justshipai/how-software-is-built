@@ -27,8 +27,8 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "How software is built · Emerging practices intelligence",
-    template: "%s · How software is built",
+    default: "Builder Trends · Emerging software development practices",
+    template: "%s · Builder Trends",
   },
   description:
     "Discover the granular, emerging practices, workflows, and techniques changing how product managers, designers, and software engineers build software.",
@@ -58,7 +58,7 @@ export default function RootLayout({
             }}
           >
             <div>
-              <strong>How software is built</strong> · Evidence-backed practice
+              <strong>Builder Trends</strong> · Evidence-backed practice
               intelligence across product, design, and engineering.
             </div>
             <div>

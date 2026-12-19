@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { query } from "@/db/pool";
-import { listPractices } from "@/lib/queries";
+import { getCorpusStats, listPractices } from "@/lib/queries";
 import { PracticeCard } from "@/components/PracticeCard";
 
 export const dynamic = "force-dynamic";
@@ -13,27 +12,12 @@ const EXAMPLE_SEARCHES = [
 ];
 
 export default async function HomePage() {
-  const [trendingRes, earlyRes, recentRes, statsRes] = await Promise.all([
+  const [trendingRes, earlyRes, recentRes, stats] = await Promise.all([
     listPractices({ sort: "evidenced", limit: 6, includeDrafts: true }),
     listPractices({ trendStage: "early_signal", sort: "newest", limit: 4, includeDrafts: true }),
     listPractices({ sort: "newest", limit: 6, includeDrafts: true }),
-    query<{
-      docs: string;
-      obs: string;
-      practices: string;
-      sources: string;
-      last_ingest: Date | null;
-    }>(
-      `SELECT
-         (SELECT COUNT(*)::text FROM documents) AS docs,
-         (SELECT COUNT(*)::text FROM observations WHERE review_status <> 'rejected') AS obs,
-         (SELECT COUNT(*)::text FROM practices WHERE publication_status IN ('published', 'draft')) AS practices,
-         (SELECT COUNT(*)::text FROM sources WHERE is_enabled = TRUE) AS sources,
-         (SELECT MAX(last_successful_at) FROM sources) AS last_ingest`
-    ),
+    getCorpusStats(),
   ]);
-
-  const stats = statsRes.rows[0];
   const lastUpdated = stats?.last_ingest
     ? new Date(stats.last_ingest).toLocaleDateString("en-GB", {
         day: "numeric",
@@ -93,7 +77,7 @@ export default async function HomePage() {
       >
         {[
           { label: "Discovered practices", value: stats?.practices ?? "0" },
-          { label: "Grounded observations", value: stats?.obs ?? "0" },
+          { label: "Grounded observations", value: stats?.valid_obs ?? "0" },
           { label: "Documents analysed", value: stats?.docs ?? "0" },
           { label: "Active source feeds", value: stats?.sources ?? "0" },
           { label: "Last intelligence update", value: lastUpdated },

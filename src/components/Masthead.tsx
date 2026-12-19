@@ -5,7 +5,7 @@ export function Masthead() {
     <header className="hs-masthead">
       <div className="hs-container hs-masthead-inner">
         <Link href="/" className="hs-wordmark">
-          How software is built
+          Builder Trends
           <span className="hs-wordmark-tag">PILOT v1.0</span>
         </Link>
         <nav className="hs-nav" aria-label="Primary navigation">

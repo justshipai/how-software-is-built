@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/db/pool";
 import { formatPgVector, generateEmbedding, isLlmConfigured } from "@/pipeline/llm";
-import { mapPracticeRow, type PracticeRowDb } from "@/lib/queries";
+import { listPractices, mapPracticeRow, type PracticeRowDb } from "@/lib/queries";
+import { isSnapshotMode } from "@/lib/snapshot";
 
 export async function GET(req: NextRequest) {
   try {
@@ -10,6 +11,18 @@ export async function GET(req: NextRequest) {
 
     if (!q) {
       return NextResponse.json({ query: "", items: [], mode: "empty" });
+    }
+
+    if (isSnapshotMode()) {
+      const res = await listPractices({ search: q, limit, includeDrafts: true });
+      return NextResponse.json({
+        query: q,
+        mode: "keyword",
+        items: res.items.map((p) => ({
+          ...p,
+          matchReason: "Workflow & description match",
+        })),
+      });
     }
 
     // Hybrid search: combine pgvector semantic similarity (when embeddings available) + PostgreSQL full-text search

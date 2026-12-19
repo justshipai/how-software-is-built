@@ -1,10 +1,10 @@
 {
-  "name": "how-software-is-built",
+  "name": "builder-trends",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && cp -r .next/static .next/standalone/.next/static",
     "start": "next start",
     "lint": "eslint",
     "db:migrate": "tsx src/db/migrate.ts",
@@ -14,6 +14,7 @@
     "resolve": "tsx src/cli/resolve.ts",
     "trends": "tsx src/cli/trends.ts",
     "synthesise": "tsx src/cli/synthesise.ts",
+    "snapshot:export": "tsx src/cli/export-snapshot.ts",
     "evaluate": "tsx src/cli/evaluate.ts",
     "test": "vitest run",
     "test:watch": "vitest"

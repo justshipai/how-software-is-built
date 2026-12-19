@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { query } from "@/db/pool";
+import { isSnapshotMode, loadCorpusSnapshot } from "@/lib/snapshot";
 
 export const dynamic = "force-dynamic";
 
@@ -10,21 +11,29 @@ export const metadata: Metadata = {
 };
 
 export default async function MethodologyPage() {
-  const sourcesRes = await query<{
-    name: string;
-    source_family: string;
-    reliability_tier: string;
-    historical_availability: string | null;
-    doc_count: string;
-  }>(
-    `SELECT s.name, s.source_family, s.reliability_tier, s.historical_availability,
-            COUNT(d.id)::text AS doc_count
-     FROM sources s
-     LEFT JOIN documents d ON d.source_id = s.id
-     WHERE s.is_enabled = TRUE
-     GROUP BY s.id
-     ORDER BY COUNT(d.id) DESC`
-  );
+  const rows = isSnapshotMode()
+    ? loadCorpusSnapshot().sources.map((s) => ({
+        ...s,
+        doc_count: String(s.doc_count),
+      }))
+    : (
+        await query<{
+          name: string;
+          source_family: string;
+          reliability_tier: string;
+          historical_availability: string | null;
+          doc_count: string;
+        }>(
+          `SELECT s.name, s.source_family, s.reliability_tier, s.historical_availability,
+                  COUNT(d.id)::text AS doc_count
+           FROM sources s
+           LEFT JOIN documents d ON d.source_id = s.id
+           WHERE s.is_enabled = TRUE
+           GROUP BY s.id
+           ORDER BY COUNT(d.id) DESC`
+        )
+      ).rows;
+  const sourcesRes = { rows };
 
   return (
     <div className="hs-container" style={{ maxWidth: "880px" }}>
@@ -32,7 +41,7 @@ export default async function MethodologyPage() {
         Methodology &amp; evidence standards
       </h1>
       <p className="hs-hero-sub">
-        How software is built tracks specific, repeatable activities grounded in
+        Builder Trends tracks specific, repeatable activities grounded in
         attributable public evidence. We never fabricate historical series or
         conflate observation growth with market-wide adoption.
       </p>

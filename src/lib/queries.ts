@@ -1,4 +1,5 @@
 import { query } from "@/db/pool";
+import { isSnapshotMode, loadCorpusSnapshot } from "./snapshot";
 import type {
   AdoptionStage,
   Discipline,
@@ -103,6 +104,64 @@ export function mapPracticeRow(
 export async function listPractices(
   filters: PracticeListFilters = {}
 ): Promise<{ items: Practice[]; total: number }> {
+  if (isSnapshotMode()) {
+    const snap = loadCorpusSnapshot();
+    let list = snap.practices.filter((p) =>
+      filters.includeDrafts
+        ? p.publicationStatus !== "merged" && p.publicationStatus !== "unpublished"
+        : p.publicationStatus === "published"
+    );
+
+    if (filters.discipline && filters.discipline !== "all") {
+      list = list.filter((p) => p.disciplines.includes(filters.discipline as Discipline));
+    }
+    if (filters.trendStage && filters.trendStage !== "all") {
+      list = list.filter((p) => p.trendStage === filters.trendStage);
+    }
+    if (filters.adoptionStage && filters.adoptionStage !== "all") {
+      list = list.filter((p) => p.highestAdoptionStage === filters.adoptionStage);
+    }
+    if (filters.technologyType && filters.technologyType !== "all") {
+      list = list.filter((p) => p.technologyType === filters.technologyType);
+    }
+    if (filters.search && filters.search.trim().length > 0) {
+      const q = filters.search.trim().toLowerCase();
+      const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
+      list = list.filter((p) => {
+        const hay = `${p.name} ${p.shortDescription} ${p.description} ${p.inputs.join(" ")} ${p.outputs.join(" ")} ${p.aliases.join(" ")}`.toLowerCase();
+        return hay.includes(q) || tokens.some((t) => hay.includes(t));
+      });
+    }
+
+    list = [...list].sort((a, b) => {
+      switch (filters.sort) {
+        case "newest":
+          return (b.firstObservedAt ?? b.createdAt).localeCompare(
+            a.firstObservedAt ?? a.createdAt
+          );
+        case "evidenced":
+          return (
+            b.independentSourceCount - a.independentSourceCount ||
+            b.observationCount - a.observationCount
+          );
+        case "fastest":
+          return (b.growth90d ?? -999) - (a.growth90d ?? -999);
+        case "alphabetical":
+          return a.name.localeCompare(b.name);
+        default:
+          return (
+            (b.momentumScore ?? -1) - (a.momentumScore ?? -1) ||
+            b.independentSourceCount - a.independentSourceCount ||
+            b.observationCount - a.observationCount
+          );
+      }
+    });
+
+    const limit = Math.min(filters.limit ?? 50, 200);
+    const offset = Math.max(filters.offset ?? 0, 0);
+    return { items: list.slice(offset, offset + limit), total: list.length };
+  }
+
   const where: string[] = [];
   const params: unknown[] = [];
   let idx = 1;
@@ -201,6 +260,10 @@ export async function listPractices(
 export async function getPracticeTrendSnapshots(
   practiceId: string
 ): Promise<TrendSnapshot[]> {
+  if (isSnapshotMode()) {
+    return loadCorpusSnapshot().trends.filter((t) => t.practiceId === practiceId);
+  }
+
   const res = await query<{
     practice_id: string;
     period_start: string;
@@ -248,4 +311,38 @@ export async function getPracticeTrendSnapshots(
     methodologyVersion: r.methodology_version,
     coverageVersion: r.coverage_version,
   }));
+}
+
+export async function getCorpusStats() {
+  if (isSnapshotMode()) {
+    const s = loadCorpusSnapshot().stats;
+    return {
+      docs: String(s.docs),
+      relevant_docs: String(s.relevantDocs),
+      valid_obs: String(s.validObs),
+      practices: String(s.practices),
+      sources: String(s.sources),
+      pending_review: String(s.pendingReview),
+      last_ingest: s.lastIngest ? new Date(s.lastIngest) : null,
+    };
+  }
+  const res = await query<{
+    docs: string;
+    relevant_docs: string;
+    valid_obs: string;
+    practices: string;
+    sources: string;
+    pending_review: string;
+    last_ingest: Date | null;
+  }>(
+    `SELECT
+       (SELECT COUNT(*)::text FROM documents) AS docs,
+       (SELECT COUNT(*)::text FROM documents WHERE relevance_status = 'relevant') AS relevant_docs,
+       (SELECT COUNT(*)::text FROM observations WHERE review_status <> 'rejected') AS valid_obs,
+       (SELECT COUNT(*)::text FROM practices WHERE publication_status IN ('published', 'draft')) AS practices,
+       (SELECT COUNT(*)::text FROM sources WHERE is_enabled = TRUE) AS sources,
+       (SELECT COUNT(*)::text FROM review_queue WHERE status = 'pending') AS pending_review,
+       (SELECT MAX(last_successful_at) FROM sources) AS last_ingest`
+  );
+  return res.rows[0];
 }

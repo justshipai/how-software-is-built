@@ -13,7 +13,41 @@ import { NoveltyFeedback } from "@/components/NoveltyFeedback";
 
 export const dynamic = "force-dynamic";
 
+import { isSnapshotMode, loadCorpusSnapshot } from "@/lib/snapshot";
+
 async function loadPracticeBySlug(slug: string) {
+  if (isSnapshotMode()) {
+    const snap = loadCorpusSnapshot();
+    const practice = snap.practices.find((p) => p.slug === slug);
+    if (!practice) return null;
+    const observations = snap.observations
+      .filter((o) => o.practice_id === practice.id)
+      .map((o) => ({
+        ...o,
+        published_at: o.published_at ? new Date(o.published_at) : null,
+      }));
+    const tools = snap.tools
+      .filter((t) => t.practice_id === practice.id)
+      .slice(0, 12);
+    const related = snap.practices
+      .filter(
+        (p) =>
+          p.id !== practice.id &&
+          p.disciplines.some((d) => practice.disciplines.includes(d))
+      )
+      .slice(0, 5)
+      .map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        name: p.name,
+        short_description: p.shortDescription,
+        disciplines: p.disciplines,
+        observation_count: p.observationCount,
+      }));
+    const trends = snap.trends.filter((t) => t.practiceId === practice.id);
+    return { practice, observations, tools, related, trends };
+  }
+
   const redir = await query<{ slug: string }>(
     `SELECT p.slug
      FROM practice_slug_redirects r
@@ -129,6 +163,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (isSnapshotMode()) {
+    const p = loadCorpusSnapshot().practices.find((x) => x.slug === slug);
+    if (!p) return { title: "Practice not found" };
+    return { title: p.name, description: p.shortDescription };
+  }
   const res = await query<{ name: string; short_description: string }>(
     `SELECT name, short_description FROM practices WHERE slug = $1 LIMIT 1`,
     [slug]
