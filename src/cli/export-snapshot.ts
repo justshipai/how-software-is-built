@@ -3,16 +3,12 @@ import path from "node:path";
 import { closePool, query } from "@/db/pool";
 import { mapPracticeRow, type PracticeRowDb } from "@/lib/queries";
 
-/**
- * Exports the live PostgreSQL intelligence corpus (practices, grounded observations,
- * versioned trend snapshots, tools, sources, collections, categories, and cost ledger)
- * into data/corpus-snapshot.json so stateless Cloud Run deployments serve 100% real,
- * attributable evidence without requiring an always-on managed SQL instance.
- */
 async function main() {
   const [
     practicesRes,
     aliasesRes,
+    redirectsRes,
+    relationshipsRes,
     categoriesRes,
     practiceCatsRes,
     observationsRes,
@@ -24,11 +20,22 @@ async function main() {
     costRes,
     countsRes,
   ] = await Promise.all([
-    query<PracticeRowDb>(
-      `SELECT * FROM practices WHERE publication_status <> 'merged' ORDER BY independent_source_count DESC, observation_count DESC`
+    query<PracticeRowDb & { what_were_learning?: string }>(
+      `SELECT * FROM practices WHERE publication_status = 'published' ORDER BY observation_count DESC, independent_source_count DESC, name ASC`
     ),
     query<{ practice_id: string; alias: string }>(
       `SELECT practice_id, alias FROM practice_aliases ORDER BY alias`
+    ),
+    query<{ old_slug: string; target_slug: string }>(
+      `SELECT r.old_slug, p.slug AS target_slug
+       FROM practice_slug_redirects r
+       JOIN practices p ON p.id = r.target_practice_id
+       WHERE p.publication_status = 'published'`
+    ),
+    query<{ from_practice_id: string; to_practice_id: string; strength: string }>(
+      `SELECT from_practice_id, to_practice_id, strength::text
+       FROM practice_relationships
+       ORDER BY strength DESC`
     ),
     query<{ id: string; slug: string; name: string; discipline: string }>(
       `SELECT id, slug, name, discipline FROM categories WHERE is_proposed = FALSE ORDER BY discipline, name`
@@ -41,11 +48,14 @@ async function main() {
       practice_id: string;
       candidate_name: string;
       description: string;
+      example_headline: string | null;
+      what_they_did: string | null;
       practitioner_name: string | null;
       practitioner_role: string | null;
       organisation_name: string | null;
       evidence_type: string;
       adoption_stage: string;
+      is_vendor_content: boolean;
       supporting_excerpt: string;
       source_url: string;
       published_at: Date | null;
@@ -56,17 +66,22 @@ async function main() {
       source_family: string;
       document_title: string;
     }>(
-      `SELECT o.id, po.practice_id, o.candidate_name, o.description, o.practitioner_name,
-              o.practitioner_role, o.organisation_name, o.evidence_type,
-              o.adoption_stage, o.supporting_excerpt, o.source_url,
-              o.published_at, o.reported_outcome, o.extraction_confidence,
-              o.tools, s.name AS source_name, s.source_family, d.title AS document_title
+      `SELECT o.id, po.practice_id, o.candidate_name, o.description,
+              o.example_headline, o.what_they_did,
+              o.practitioner_name, o.practitioner_role, o.organisation_name,
+              o.evidence_type, o.adoption_stage, o.is_vendor_content,
+              o.supporting_excerpt, o.source_url, o.published_at,
+              o.reported_outcome, o.extraction_confidence, o.tools,
+              s.name AS source_name, s.source_family, d.title AS document_title
        FROM practice_observations po
        JOIN observations o ON o.id = po.observation_id
        JOIN documents d ON d.id = o.document_id
        JOIN sources s ON s.id = d.source_id
-       WHERE o.review_status <> 'rejected'
-       ORDER BY o.published_at DESC NULLS LAST, o.extracted_at DESC`
+       JOIN practices p ON p.id = po.practice_id
+       WHERE p.publication_status = 'published'
+         AND o.duplicate_group_id IS NULL
+         AND o.review_status <> 'rejected'
+       ORDER BY o.is_vendor_content ASC, o.published_at DESC NULLS LAST, o.extracted_at DESC`
     ),
     query<{
       practice_id: string;
@@ -79,6 +94,8 @@ async function main() {
       `SELECT pt.practice_id, t.name, t.slug, t.official_url, pt.observation_count, pt.independent_source_count
        FROM practice_tools pt
        JOIN tools t ON t.id = pt.tool_id
+       JOIN practices p ON p.id = pt.practice_id
+       WHERE p.publication_status = 'published'
        ORDER BY pt.observation_count DESC, t.name ASC`
     ),
     query<{
@@ -99,13 +116,15 @@ async function main() {
       methodology_version: string;
       coverage_version: string;
     }>(
-      `SELECT practice_id, period_start::text, period_end::text, bucket_granularity,
-              raw_observation_count, normalised_observation_rate, eligible_corpus_count,
-              practitioner_count, independent_source_count, implementation_count,
-              adoption_evidence_count, momentum_score, growth_rate, confidence_score,
-              methodology_version, coverage_version
-       FROM trend_snapshots
-       ORDER BY period_start ASC`
+      `SELECT ts.practice_id, ts.period_start::text, ts.period_end::text, ts.bucket_granularity,
+              ts.raw_observation_count, ts.normalised_observation_rate, ts.eligible_corpus_count,
+              ts.practitioner_count, ts.independent_source_count, ts.implementation_count,
+              ts.adoption_evidence_count, ts.momentum_score, ts.growth_rate, ts.confidence_score,
+              ts.methodology_version, ts.coverage_version
+       FROM trend_snapshots ts
+       JOIN practices p ON p.id = ts.practice_id
+       WHERE p.publication_status = 'published'
+       ORDER BY ts.period_start ASC`
     ),
     query<{
       id: string;
@@ -175,8 +194,8 @@ async function main() {
       `SELECT
          (SELECT COUNT(*)::text FROM documents) AS docs,
          (SELECT COUNT(*)::text FROM documents WHERE relevance_status = 'relevant') AS relevant_docs,
-         (SELECT COUNT(*)::text FROM observations WHERE review_status <> 'rejected') AS valid_obs,
-         (SELECT COUNT(*)::text FROM practices WHERE publication_status IN ('published', 'draft')) AS practices,
+         (SELECT COUNT(*)::text FROM observations WHERE duplicate_group_id IS NULL AND review_status <> 'rejected') AS valid_obs,
+         (SELECT COUNT(*)::text FROM practices WHERE publication_status = 'published') AS practices,
          (SELECT COUNT(*)::text FROM sources WHERE is_enabled = TRUE) AS sources,
          (SELECT COUNT(*)::text FROM review_queue WHERE status = 'pending') AS pending_review,
          (SELECT MAX(last_successful_at) FROM sources) AS last_ingest`
@@ -197,6 +216,18 @@ async function main() {
     catsByPractice.set(c.practice_id, arr);
   }
 
+  const redirects: Record<string, string> = {};
+  for (const r of redirectsRes.rows) {
+    redirects[r.old_slug] = r.target_slug;
+  }
+
+  const relatedByPractice: Record<string, string[]> = {};
+  for (const rel of relationshipsRes.rows) {
+    const arr = relatedByPractice[rel.from_practice_id] ?? [];
+    arr.push(rel.to_practice_id);
+    relatedByPractice[rel.from_practice_id] = arr;
+  }
+
   const snapshot = {
     exportedAt: new Date().toISOString(),
     stats: {
@@ -210,13 +241,16 @@ async function main() {
         ? countsRes.rows[0].last_ingest.toISOString()
         : null,
     },
-    practices: practicesRes.rows.map((r) =>
-      mapPracticeRow(
+    redirects,
+    relatedByPractice,
+    practices: practicesRes.rows.map((r) => ({
+      ...mapPracticeRow(
         r,
         aliasesByPractice.get(r.id) ?? [],
         catsByPractice.get(r.id) ?? []
-      )
-    ),
+      ),
+      whatWereLearning: r.what_were_learning ?? "",
+    })),
     observations: observationsRes.rows.map((o) => ({
       ...o,
       published_at: o.published_at ? o.published_at.toISOString() : null,
@@ -262,7 +296,7 @@ async function main() {
   const outPath = path.join(outDir, "corpus-snapshot.json");
   fs.writeFileSync(outPath, JSON.stringify(snapshot, null, 2));
   console.log(
-    `Exported real corpus snapshot to ${outPath} (${snapshot.practices.length} practices, ${snapshot.observations.length} observations, ${snapshot.trends.length} trend snapshots).`
+    `Exported real corpus snapshot to ${outPath} (${snapshot.practices.length} published practices, ${snapshot.observations.length} deduplicated examples, ${Object.keys(redirects).length} redirects).`
   );
 }
 

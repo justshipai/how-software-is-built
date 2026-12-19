@@ -2,6 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Practice, TrendSnapshot } from "./types";
 
+export interface SnapshotPractice extends Practice {
+  whatWereLearning?: string;
+}
+
 export interface CorpusSnapshot {
   exportedAt: string;
   stats: {
@@ -13,17 +17,22 @@ export interface CorpusSnapshot {
     pendingReview: number;
     lastIngest: string | null;
   };
-  practices: Practice[];
+  redirects?: Record<string, string>;
+  relatedByPractice?: Record<string, string[]>;
+  practices: SnapshotPractice[];
   observations: Array<{
     id: string;
     practice_id: string;
     candidate_name: string;
     description: string;
+    example_headline?: string | null;
+    what_they_did?: string | null;
     practitioner_name: string | null;
     practitioner_role: string | null;
     organisation_name: string | null;
     evidence_type: string;
     adoption_stage: string;
+    is_vendor_content?: boolean;
     supporting_excerpt: string;
     source_url: string;
     published_at: string | null;
@@ -89,17 +98,12 @@ export function isSnapshotMode(): boolean {
 
 export function loadCorpusSnapshot(): CorpusSnapshot {
   if (cachedSnapshot) return cachedSnapshot;
-  const candidates = [
-    path.resolve(process.cwd(), "data/corpus-snapshot.json"),
-    path.resolve(__dirname, "../../data/corpus-snapshot.json"),
-  ];
-  for (const filePath of candidates) {
-    if (fs.existsSync(filePath)) {
-      cachedSnapshot = JSON.parse(
-        fs.readFileSync(filePath, "utf8")
-      ) as CorpusSnapshot;
-      return cachedSnapshot;
-    }
+  const filePath = path.join(process.cwd(), "data", "corpus-snapshot.json");
+  if (fs.existsSync(filePath)) {
+    cachedSnapshot = JSON.parse(
+      fs.readFileSync(filePath, "utf8")
+    ) as CorpusSnapshot;
+    return cachedSnapshot;
   }
-  throw new Error("Corpus snapshot not found at data/corpus-snapshot.json");
+  throw new Error(`Corpus snapshot not found at ${filePath}`);
 }

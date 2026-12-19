@@ -1,40 +1,36 @@
 import Link from "next/link";
-import { getCorpusStats, listPractices } from "@/lib/queries";
+import { listPractices } from "@/lib/queries";
 import { PracticeCard } from "@/components/PracticeCard";
 
 export const dynamic = "force-dynamic";
 
 const EXAMPLE_SEARCHES = [
-  "How are teams replacing PRDs?",
-  "Parallel coding agents",
-  "Generating evals from traces",
-  "Design tokens from live sites",
+  "Triage customer feedback",
+  "Run coding agents in parallel",
+  "Extract design tokens",
+  "Prototype with production components",
 ];
 
 export default async function HomePage() {
-  const [trendingRes, earlyRes, recentRes, stats] = await Promise.all([
-    listPractices({ sort: "evidenced", limit: 6, includeDrafts: true }),
-    listPractices({ trendStage: "early_signal", sort: "newest", limit: 4, includeDrafts: true }),
-    listPractices({ sort: "newest", limit: 6, includeDrafts: true }),
-    getCorpusStats(),
-  ]);
-  const lastUpdated = stats?.last_ingest
-    ? new Date(stats.last_ingest).toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
-    : "Initial pilot";
+  const [tractionRes, recentRes, productRes, designRes, engRes] =
+    await Promise.all([
+      listPractices({ sort: "evidenced", limit: 6 }),
+      listPractices({ sort: "newest", limit: 6 }),
+      listPractices({ discipline: "product", sort: "evidenced", limit: 3 }),
+      listPractices({ discipline: "design", sort: "evidenced", limit: 3 }),
+      listPractices({ discipline: "engineering", sort: "evidenced", limit: 3 }),
+    ]);
 
   return (
     <div className="hs-container">
-      {/* 6.1 Hero */}
+      {/* Hero */}
       <section className="hs-hero">
-        <h1 className="hs-hero-title">Discover new ways to build software.</h1>
+        <h1 className="hs-hero-title">
+          How software is being built is changing.
+        </h1>
         <p className="hs-hero-sub">
-          Explore the granular, emerging practices, workflows, and techniques
-          changing how product managers, designers, and engineers work—grounded
-          in attributable public evidence.
+          Discover how product managers, designers and engineers are using AI in
+          their everyday work. Real examples from real practitioners.
         </p>
 
         <form action="/explore" method="GET" className="hs-search-form">
@@ -42,7 +38,7 @@ export default async function HomePage() {
             type="search"
             name="q"
             className="hs-search-input"
-            placeholder="Search by activity, workflow, problem, or tool..."
+            placeholder="Search by activity, workflow, problem or tool..."
             aria-label="Search emerging software practices"
           />
           <button type="submit" className="hs-btn-primary">
@@ -51,7 +47,9 @@ export default async function HomePage() {
         </form>
 
         <div className="hs-example-chips">
-          <span style={{ fontSize: "0.8rem", color: "var(--hs-muted)" }}>Try:</span>
+          <span style={{ fontSize: "0.8rem", color: "var(--hs-muted)" }}>
+            Try:
+          </span>
           {EXAMPLE_SEARCHES.map((q) => (
             <Link
               key={q}
@@ -64,45 +62,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Live Intelligence Telemetry Strip */}
-      <div
-        className="hs-sheet"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-          gap: "1px",
-          background: "var(--hs-rule)",
-          marginBottom: "32px",
-        }}
-      >
-        {[
-          { label: "Discovered practices", value: stats?.practices ?? "0" },
-          { label: "Grounded observations", value: stats?.valid_obs ?? "0" },
-          { label: "Documents analysed", value: stats?.docs ?? "0" },
-          { label: "Active source feeds", value: stats?.sources ?? "0" },
-          { label: "Last intelligence update", value: lastUpdated },
-        ].map((item) => (
-          <div
-            key={item.label}
-            style={{ background: "var(--hs-surface)", padding: "14px 18px" }}
-          >
-            <div style={{ fontSize: "0.75rem", color: "var(--hs-muted)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-              {item.label}
-            </div>
-            <div className="hs-mono" style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--hs-navy)", marginTop: "2px" }}>
-              {item.value}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* 6.2 Trending / Most Evidenced Practices */}
-      <section className="hs-section">
+      {/* What's gaining traction */}
+      <section className="hs-section" style={{ marginTop: "20px" }}>
         <div className="hs-section-head">
           <div>
-            <h2 className="hs-section-title">Highest-momentum &amp; evidenced practices</h2>
+            <h2 className="hs-section-title">What&apos;s gaining traction</h2>
             <p className="hs-section-sub">
-              Specific activities observed across independent practitioners, repositories, and publications.
+              Practices showing up across multiple independent teams and sources.
             </p>
           </div>
           <Link href="/explore" className="hs-btn-secondary">
@@ -110,123 +76,112 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {trendingRes.items.length > 0 ? (
-          <div className="hs-card-grid">
-            {trendingRes.items.map((p) => (
-              <PracticeCard key={p.id} practice={p} />
-            ))}
-          </div>
-        ) : (
-          <div className="hs-sheet hs-sheet-pad" style={{ color: "var(--hs-muted)" }}>
-            Practice extraction is currently running. Refresh shortly to view newly discovered practices.
-          </div>
-        )}
+        <div className="hs-card-grid">
+          {tractionRes.items.map((p) => (
+            <PracticeCard key={p.id} practice={p} />
+          ))}
+        </div>
       </section>
 
-      {/* 6.3 Early Signals */}
-      {earlyRes.items.length > 0 && (
-        <section className="hs-section">
-          <div className="hs-section-head">
-            <div>
-              <h2 className="hs-section-title">Early signals</h2>
-              <p className="hs-section-sub">
-                Credible emerging activities with limited historical volume—surfaced without inventing growth percentages.
-              </p>
-            </div>
-            <Link href="/explore?trend=early_signal" className="hs-btn-secondary">
-              View all early signals →
-            </Link>
-          </div>
-          <div className="hs-card-grid">
-            {earlyRes.items.map((p) => (
-              <PracticeCard key={p.id} practice={p} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 6.4 Recently Discovered */}
+      {/* Recently spotted */}
       {recentRes.items.length > 0 && (
         <section className="hs-section">
           <div className="hs-section-head">
             <div>
-              <h2 className="hs-section-title">Recently discovered</h2>
+              <h2 className="hs-section-title">Recently spotted</h2>
               <p className="hs-section-sub">
-                Chronological feed of the newest granular practices entering the database.
+                New ways of working that practitioners have started sharing.
               </p>
             </div>
             <Link href="/explore?sort=newest" className="hs-btn-secondary">
-              Browse newest →
+              See more recent →
             </Link>
           </div>
-          <div className="hs-table-wrap">
-            <table className="hs-table">
-              <thead>
-                <tr>
-                  <th>Practice</th>
-                  <th>Disciplines</th>
-                  <th>Highest signal</th>
-                  <th>First observed</th>
-                  <th>Evidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recentRes.items.map((p) => (
-                  <tr key={p.id}>
-                    <td>
-                      <Link
-                        href={`/practices/${p.slug}`}
-                        style={{ fontWeight: 600, color: "var(--hs-navy)", textDecoration: "none" }}
-                      >
-                        {p.name}
-                      </Link>
-                      <div style={{ fontSize: "0.82rem", color: "var(--hs-muted)", marginTop: "2px" }}>
-                        {p.shortDescription}
-                      </div>
-                    </td>
-                    <td>
-                      <div className="hs-badges">
-                        {p.disciplines.map((d) => (
-                          <span key={d} className={`hs-badge hs-badge-${d}`}>
-                            {d}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="hs-mono" style={{ fontSize: "0.8rem" }}>
-                      {p.highestAdoptionStage.replace("_", " ")}
-                    </td>
-                    <td className="hs-mono" style={{ fontSize: "0.8rem", color: "var(--hs-muted)" }}>
-                      {p.firstObservedAt
-                        ? new Date(p.firstObservedAt).toLocaleDateString("en-GB", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })
-                        : "—"}
-                    </td>
-                    <td className="hs-mono" style={{ fontSize: "0.82rem" }}>
-                      {p.observationCount} obs · {p.independentSourceCount} src
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="hs-card-grid">
+            {recentRes.items.map((p) => (
+              <PracticeCard key={p.id} practice={p} />
+            ))}
           </div>
         </section>
       )}
 
-      {/* 6.5 Changing Ways of Working */}
+      {/* Product */}
+      {productRes.items.length > 0 && (
+        <section className="hs-section">
+          <div className="hs-section-head">
+            <div>
+              <h2 className="hs-section-title">Product</h2>
+              <p className="hs-section-sub">
+                How product managers are handling discovery, specs and customer feedback.
+              </p>
+            </div>
+            <Link href="/explore?discipline=product" className="hs-btn-secondary">
+              All product practices →
+            </Link>
+          </div>
+          <div className="hs-card-grid">
+            {productRes.items.map((p) => (
+              <PracticeCard key={p.id} practice={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Design */}
+      {designRes.items.length > 0 && (
+        <section className="hs-section">
+          <div className="hs-section-head">
+            <div>
+              <h2 className="hs-section-title">Design</h2>
+              <p className="hs-section-sub">
+                How designers are prototyping, auditing systems and working closer to code.
+              </p>
+            </div>
+            <Link href="/explore?discipline=design" className="hs-btn-secondary">
+              All design practices →
+            </Link>
+          </div>
+          <div className="hs-card-grid">
+            {designRes.items.map((p) => (
+              <PracticeCard key={p.id} practice={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Engineering */}
+      {engRes.items.length > 0 && (
+        <section className="hs-section">
+          <div className="hs-section-head">
+            <div>
+              <h2 className="hs-section-title">Engineering</h2>
+              <p className="hs-section-sub">
+                How engineers are running agents, testing changes and reviewing code.
+              </p>
+            </div>
+            <Link href="/explore?discipline=engineering" className="hs-btn-secondary">
+              All engineering practices →
+            </Link>
+          </div>
+          <div className="hs-card-grid">
+            {engRes.items.map((p) => (
+              <PracticeCard key={p.id} practice={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Changing ways of working */}
       <section className="hs-section">
         <div className="hs-section-head">
           <div>
             <h2 className="hs-section-title">Changing ways of working</h2>
             <p className="hs-section-sub">
-              Editorial comparisons showing how established activities are evolving alongside emerging workflows.
+              Where established habits are giving way to new workflows.
             </p>
           </div>
           <Link href="/collections" className="hs-btn-secondary">
-            View collections →
+            Browse collections →
           </Link>
         </div>
 
@@ -238,7 +193,7 @@ export default async function HomePage() {
                 <div style={{ fontSize: "0.72rem", color: "var(--hs-muted)", textTransform: "uppercase" }}>
                   Established approach
                 </div>
-                <strong style={{ display: "block", marginTop: "4px" }}>Written requirements</strong>
+                <strong style={{ display: "block", marginTop: "4px" }}>Written specs</strong>
                 <div className="hs-mono" style={{ fontSize: "0.78rem", color: "var(--hs-muted)", marginTop: "4px" }}>
                   PRD → Design → Build
                 </div>
@@ -247,14 +202,14 @@ export default async function HomePage() {
                 <div style={{ fontSize: "0.72rem", color: "var(--hs-cobalt)", textTransform: "uppercase" }}>
                   Emerging approach
                 </div>
-                <strong style={{ display: "block", marginTop: "4px" }}>Functional specifications</strong>
+                <strong style={{ display: "block", marginTop: "4px" }}>Working prototypes</strong>
                 <div className="hs-mono" style={{ fontSize: "0.78rem", color: "var(--hs-cobalt)", marginTop: "4px" }}>
                   Prototype → Test → Refine
                 </div>
               </div>
             </div>
             <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--hs-ink-2)" }}>
-              Some teams are experimenting with executable prototypes alongside or ahead of written PRDs to validate interactions before engineering handoff.
+              Product managers and designers are building interactive prototypes with real UI components before writing long requirements docs.
             </p>
           </div>
 
@@ -265,7 +220,7 @@ export default async function HomePage() {
                 <div style={{ fontSize: "0.72rem", color: "var(--hs-muted)", textTransform: "uppercase" }}>
                   Established approach
                 </div>
-                <strong style={{ display: "block", marginTop: "4px" }}>Single linear branch</strong>
+                <strong style={{ display: "block", marginTop: "4px" }}>One branch at a time</strong>
                 <div className="hs-mono" style={{ fontSize: "0.78rem", color: "var(--hs-muted)", marginTop: "4px" }}>
                   Checkout → Edit → PR
                 </div>
@@ -274,14 +229,14 @@ export default async function HomePage() {
                 <div style={{ fontSize: "0.72rem", color: "var(--hs-cobalt)", textTransform: "uppercase" }}>
                   Emerging approach
                 </div>
-                <strong style={{ display: "block", marginTop: "4px" }}>Isolated parallel worktrees</strong>
+                <strong style={{ display: "block", marginTop: "4px" }}>Parallel agent worktrees</strong>
                 <div className="hs-mono" style={{ fontSize: "0.78rem", color: "var(--hs-cobalt)", marginTop: "4px" }}>
                   Worktrees → Agents → Review
                 </div>
               </div>
             </div>
             <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--hs-ink-2)" }}>
-              Engineers are using Git worktrees and disposable environments to supervise multiple independent coding agents without branch collisions.
+              Developers are spinning up isolated Git worktrees so several coding agents can work on separate tasks concurrently without clashing.
             </p>
           </div>
         </div>

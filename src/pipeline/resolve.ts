@@ -11,15 +11,15 @@ import {
 } from "./llm";
 import { slugify } from "./text-utils";
 
-const RESOLUTION_SYSTEM_PROMPT = `You are a taxonomy and entity-resolution specialist for a platform tracking granular software development practices.
+const RESOLUTION_SYSTEM_PROMPT = `You are an editorial entity-resolution specialist for Builder Trends.
 
-Your task is to decide whether a newly extracted observation describes the SAME underlying practice as one of the candidate existing practices, or represents a DISTINCT new practice.
+Your task is to match a newly extracted observation against existing canonical practices BEFORE creating a new one.
 
-ANTI-OVER-MERGING RULE (CRITICAL):
-- Over-merging destroys the value of the product.
-- Two practices are the SAME only if they share the same core activity, comparable inputs, method, and outputs, differing mainly in terminology or tool choice (e.g. "Turning prototypes into acceptance criteria" and "Generating acceptance criteria from functional prototypes").
-- Two practices are DISTINCT if they target different inputs, outputs, or workflow stages (e.g. "Generating prototypes from research transcripts" is DISTINCT from "Generating acceptance criteria from prototypes").
-- If uncertain between attaching and creating new, choose "needs_review".
+MATCHING & SEPARATION RULES:
+- Different implementations of the SAME activity should be attached to the existing canonical practice (e.g. "Triage customer feedback using n8n" attaches to "Triage customer feedback"; "Running Claude Code in Git worktrees" attaches to "Run coding agents in parallel").
+- Activities with DIFFERENT objectives MUST remain separate even if they share a domain (e.g. "Run AI-led customer interviews" is distinct from "Synthesise customer research findings"; "Generate eval datasets from traces" is distinct from "Evaluate AI responses with automated judges").
+- When creating a new canonical practice, use a concise, tool-independent activity name in UK English sentence case (3–7 words).
+- If genuinely uncertain, choose "needs_review".
 
 Decisions:
 - "attach": Same underlying practice as target_practice_id.

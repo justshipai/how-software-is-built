@@ -2,80 +2,55 @@ import { z } from "zod";
 import { getPool } from "@/db/pool";
 import { callStructuredLlm } from "./llm";
 
-const ProfileSynthesisSchema = z.object({
-  short_description: z.string().min(20).max(200),
-  description: z.string().min(80).max(1600),
-  what_it_changes: z.string().min(40).max(900),
-  workflow: z
+const EditorialSynthesisSchema = z.object({
+  short_description: z.string().min(20).max(220),
+  description: z.string().min(60).max(1200),
+  what_were_learning: z.string().max(900).nullable().optional().default(null),
+  examples: z
     .array(
       z.object({
-        step: z.number().int().min(1).max(12),
-        title: z.string().min(4).max(100),
-        detail: z.string().min(10).max(320),
-        variant: z.string().max(60).optional(),
+        observation_id: z.string().uuid(),
+        headline: z.string().min(8).max(120),
+        what_they_did: z.string().min(20).max(420),
       })
     )
-    .min(2)
-    .max(8),
-  benefits: z
-    .array(
-      z.object({
-        claim: z.string().min(10).max(320),
-        claimType: z
-          .string()
-          .transform((s): "reported_outcome" | "potential_benefit" =>
-            s.toLowerCase().includes("report") ? "reported_outcome" : "potential_benefit"
-          ),
-        supportingObservationIds: z.array(z.string()).min(1),
-      })
-    )
-    .max(6)
-    .default([]),
-  limitations: z
-    .array(
-      z.object({
-        claim: z.string().min(10).max(320),
-        claimType: z
-          .string()
-          .transform((s): "documented_challenge" | "trade_off" =>
-            s.toLowerCase().includes("trade") ? "trade_off" : "documented_challenge"
-          ),
-        supportingObservationIds: z.array(z.string()).min(1),
-      })
-    )
-    .max(6)
     .default([]),
 });
 
-const SYNTHESIS_SYSTEM_PROMPT = `You are a technical editor writing neutral, evidence-grounded practice profiles for a research intelligence platform ("How software is built").
+const SYNTHESIS_SYSTEM_PROMPT = `You are a curious, knowledgeable practitioner writing for Builder Trends, an industry publication sharing real, interesting ways product managers, designers and engineers are changing how software is built.
 
-CRITICAL RULES:
-1. Write in plain UK English for an informed professional audience (product managers, designers, engineers). Avoid marketing hype, SaaS jargon, or vague generalities.
-2. Every claim in benefits and limitations MUST reference only the exact observation IDs provided in the input. NEVER invent outcomes, metrics, or company names.
-3. Distinguish "reported_outcome" (explicitly reported in an observation) from "potential_benefit" (implied by the workflow design).
-4. "description" should be 100–200 words explaining what the practice is, its purpose, and when teams use it.
-5. "workflow" should describe a clear 3–6 step representative workflow derived strictly from the observations.
-6. "what_it_changes" should explain which existing activities it augments, replaces, or introduces, and implications for collaboration, quality, and ownership.
+TONE OF VOICE (CRITICAL):
+- Write in plain UK English, sentence case, short sentences and everyday language.
+- NEVER use em dashes (—) or en dashes (–) as punctuation. Use commas, full stops or parentheses instead.
+- NEVER use corporate jargon, academic phrasing, or AI-generated filler ("enhance workflow efficiency", "streamline", "leverage", "utilising", "paradigm shift").
+- Be specific. Explain what is genuinely interesting or different about how people are doing this work.
+- For "short_description": 1–2 punchy, concrete sentences (max 200 chars). Example: "Rather than waiting for one coding agent to finish, developers are running several at once, each working on a different task."
+- For "description": A short, conversational 2–3 sentence introduction explaining how this activity is changing and why someone might find it worth exploring.
+- For "what_were_learning": Interesting patterns, differences between approaches, trade-offs and lessons emerging across the examples. Return null if there is only 1 example or nothing genuinely substantive to say yet.
+- For "examples": For each provided observation_id, write an approachable "headline" (sentence case, e.g. "Running three Claude Code sessions on separate Git worktrees") and a crisp "what_they_did" (1–3 plain sentences explaining what the person or team actually built or did, without inventing results or tools not in the source).
 
-Return JSON matching:
+Return strictly valid JSON matching:
 {
-  "short_description": "1-sentence plain-English summary (20-200 chars)",
-  "description": "100-200 word explanation",
-  "what_it_changes": "What existing work this changes (40-900 chars)",
-  "workflow": [{ "step": 1, "title": "...", "detail": "..." }],
-  "benefits": [{ "claim": "...", "claimType": "reported_outcome" | "potential_benefit", "supportingObservationIds": ["uuid"] }],
-  "limitations": [{ "claim": "...", "claimType": "documented_challenge" | "trade_off", "supportingObservationIds": ["uuid"] }]
+  "short_description": "...",
+  "description": "...",
+  "what_were_learning": string | null,
+  "examples": [
+    { "observation_id": "uuid", "headline": "...", "what_they_did": "..." }
+  ]
 }`;
+
+function stripEmDashes(text: string): string {
+  return text.replace(/\s*[—–]\s*/g, ", ").replace(/\s+/g, " ").trim();
+}
 
 export async function synthesisePracticeProfiles(options?: {
   limit?: number;
   minObservations?: number;
 }): Promise<{ updated: number; published: number; costUsd: number }> {
   const pool = getPool();
-  const limit = options?.limit ?? 40;
+  const limit = options?.limit ?? 80;
   const minObs = options?.minObservations ?? 1;
 
-  // Only regenerate when profile_version = 0 or meaningful new observations have arrived
   const practicesRes = await pool.query<{
     id: string;
     name: string;
@@ -85,10 +60,10 @@ export async function synthesisePracticeProfiles(options?: {
   }>(
     `SELECT id, name, short_description, disciplines, observation_count
      FROM practices
-     WHERE publication_status IN ('draft', 'in_review', 'published')
+     WHERE publication_status = 'published'
        AND observation_count >= $1
        AND (profile_version = 0 OR observation_count >= profile_observation_count + 2)
-     ORDER BY independent_source_count DESC, observation_count DESC
+     ORDER BY observation_count DESC, independent_source_count DESC
      LIMIT $2`,
     [minObs, limit]
   );
@@ -98,7 +73,7 @@ export async function synthesisePracticeProfiles(options?: {
   let totalCostUsd = 0;
 
   const queue = [...practicesRes.rows];
-  const concurrency = 4;
+  const concurrency = 6;
   const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
     while (queue.length > 0) {
       const p = queue.shift();
@@ -109,43 +84,47 @@ export async function synthesisePracticeProfiles(options?: {
           candidate_name: string;
           description: string;
           method: string | null;
-          inputs: string[];
-          outputs: string[];
-          replaces: string[];
           tools: string[];
           adoption_stage: string;
           evidence_type: string;
+          is_vendor_content: boolean;
+          practitioner_name: string | null;
+          organisation_name: string | null;
           reported_outcome: string | null;
           supporting_excerpt: string;
+          document_title: string;
         }>(
-          `SELECT o.id, o.candidate_name, o.description, o.method, o.inputs, o.outputs,
-                  o.replaces, o.tools, o.adoption_stage, o.evidence_type,
-                  o.reported_outcome, o.supporting_excerpt
+          `SELECT o.id, o.candidate_name, o.description, o.method, o.tools,
+                  o.adoption_stage, o.evidence_type, o.is_vendor_content,
+                  o.practitioner_name, o.organisation_name, o.reported_outcome,
+                  o.supporting_excerpt, d.title AS document_title
            FROM practice_observations po
            JOIN observations o ON o.id = po.observation_id
-           WHERE po.practice_id = $1 AND o.review_status <> 'rejected'
+           JOIN documents d ON d.id = o.document_id
+           WHERE po.practice_id = $1
+             AND o.duplicate_group_id IS NULL
+             AND o.review_status <> 'rejected'
            ORDER BY o.extraction_confidence DESC, o.published_at DESC NULLS LAST
            LIMIT 12`,
           [p.id]
         );
 
         if (obsRes.rows.length === 0) continue;
-        const validIds = new Set(obsRes.rows.map((o) => o.id));
 
         const userPrompt = `Practice: ${p.name}
 Disciplines: ${p.disciplines.join(", ")}
 Current summary: ${p.short_description}
 
-Supporting observations (${obsRes.rows.length}):
+Documented examples (${obsRes.rows.length}):
 ${obsRes.rows
   .map(
-    (o) => `- Observation ID: ${o.id}
-  Candidate: ${o.candidate_name}
+    (o) => `- observation_id: ${o.id}
+  Source title: ${o.document_title}
+  Practitioner: ${o.practitioner_name ?? "Unknown"} (${o.organisation_name ?? "Independent"})
+  Origin: ${o.is_vendor_content ? "Vendor or template" : "Independent practitioner"}
+  Usage evidence: ${o.adoption_stage} (${o.evidence_type})
+  Tools: ${o.tools.join(", ") || "None named"}
   Description: ${o.description}
-  Method: ${o.method ?? "—"}
-  Inputs: ${o.inputs.join(", ") || "—"} | Outputs: ${o.outputs.join(", ") || "—"} | Replaces: ${o.replaces.join(", ") || "—"}
-  Tools: ${o.tools.join(", ") || "—"}
-  Adoption stage: ${o.adoption_stage} (${o.evidence_type})
   Reported outcome: ${o.reported_outcome ?? "None reported"}
   Excerpt: "${o.supporting_excerpt}"`
   )
@@ -156,51 +135,45 @@ ${obsRes.rows
           operation: "synthesis",
           systemPrompt: SYNTHESIS_SYSTEM_PROMPT,
           userPrompt,
-          schema: ProfileSynthesisSchema,
+          schema: EditorialSynthesisSchema,
         });
         totalCostUsd += res.costUsd;
 
-        const cleanBenefits = res.data.benefits
-          .map((b) => ({
-            ...b,
-            supportingObservationIds: b.supportingObservationIds.filter((id) =>
-              validIds.has(id)
-            ),
-          }))
-          .filter((b) => b.supportingObservationIds.length > 0);
-
-        const cleanLimitations = res.data.limitations
-          .map((l) => ({
-            ...l,
-            supportingObservationIds: l.supportingObservationIds.filter((id) =>
-              validIds.has(id)
-            ),
-          }))
-          .filter((l) => l.supportingObservationIds.length > 0);
+        const whatWereLearning =
+          obsRes.rows.length >= 2 && res.data.what_were_learning
+            ? stripEmDashes(res.data.what_were_learning)
+            : "";
 
         await pool.query(
           `UPDATE practices
            SET short_description = $1,
                description = $2,
-               what_it_changes = $3,
-               workflow = $4,
-               benefits = $5,
-               limitations = $6,
+               what_were_learning = $3,
                profile_version = profile_version + 1,
                profile_observation_count = observation_count,
-               publication_status = 'published',
                updated_at = NOW()
-           WHERE id = $7`,
+           WHERE id = $4`,
           [
-            res.data.short_description.trim(),
-            res.data.description.trim(),
-            res.data.what_it_changes.trim(),
-            JSON.stringify(res.data.workflow),
-            JSON.stringify(cleanBenefits),
-            JSON.stringify(cleanLimitations),
+            stripEmDashes(res.data.short_description),
+            stripEmDashes(res.data.description),
+            whatWereLearning,
             p.id,
           ]
         );
+
+        for (const ex of res.data.examples) {
+          await pool.query(
+            `UPDATE observations
+             SET example_headline = $1, what_they_did = $2
+             WHERE id = $3`,
+            [
+              stripEmDashes(ex.headline),
+              stripEmDashes(ex.what_they_did),
+              ex.observation_id,
+            ]
+          );
+        }
+
         updated++;
         published++;
       } catch (err) {

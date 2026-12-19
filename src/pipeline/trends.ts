@@ -204,13 +204,14 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
          COUNT(DISTINCT o.id)::text AS raw_count,
          COUNT(DISTINCT COALESCE(NULLIF(o.organisation_name, ''), NULLIF(o.practitioner_name, ''), o.id::text))::text AS practitioner_count,
          COUNT(DISTINCT d.source_id)::text AS source_count,
-         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage = 'implementation')::text AS impl_count,
-         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage IN ('repeated_use', 'organisational_adoption'))::text AS adopt_count
+         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage IN ('implemented', 'implementation'))::text AS impl_count,
+         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage IN ('regularly_used', 'adopted_by_team', 'repeated_use', 'organisational_adoption'))::text AS adopt_count
        FROM practice_observations po
        JOIN observations o ON o.id = po.observation_id
        JOIN documents d ON d.id = o.document_id
        WHERE po.practice_id = $1
          AND o.published_at IS NOT NULL
+         AND o.duplicate_group_id IS NULL
          AND o.review_status <> 'rejected'
        GROUP BY 1, 2
        ORDER BY 1 ASC`,
@@ -272,15 +273,15 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
          COUNT(DISTINCT o.id)::text AS total_obs,
          COUNT(DISTINCT d.source_id)::text AS ind_sources,
          COUNT(DISTINCT COALESCE(NULLIF(o.organisation_name, ''), NULLIF(o.practitioner_name, ''), o.id::text))::text AS practitioners,
-         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage = 'implementation')::text AS impl_count,
-         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage IN ('repeated_use', 'organisational_adoption'))::text AS adopt_count,
+         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage IN ('implemented', 'implementation'))::text AS impl_count,
+         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage IN ('regularly_used', 'adopted_by_team', 'repeated_use', 'organisational_adoption'))::text AS adopt_count,
          MIN(o.published_at) AS first_obs,
          COUNT(DISTINCT o.id) FILTER (WHERE o.published_at >= $2::timestamptz)::text AS recent_90_obs,
          COUNT(DISTINCT o.id) FILTER (WHERE o.published_at >= $3::timestamptz AND o.published_at < $2::timestamptz)::text AS prior_90_obs
        FROM practice_observations po
        JOIN observations o ON o.id = po.observation_id
        JOIN documents d ON d.id = o.document_id
-       WHERE po.practice_id = $1 AND o.review_status <> 'rejected'`,
+       WHERE po.practice_id = $1 AND o.duplicate_group_id IS NULL AND o.review_status <> 'rejected'`,
       [practiceId, d90, d180]
     );
 

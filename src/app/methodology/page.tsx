@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Methodology",
   description:
-    "How practices are discovered, evidence is classified across five adoption levels, and momentum is normalised against corpus coverage.",
+    "How Builder Trends identifies practices, classifies real-world evidence, and avoids overclaiming adoption.",
 };
 
 export default async function MethodologyPage() {
@@ -33,73 +33,76 @@ export default async function MethodologyPage() {
            ORDER BY COUNT(d.id) DESC`
         )
       ).rows;
-  const sourcesRes = { rows };
 
   return (
-    <div className="hs-container" style={{ maxWidth: "880px" }}>
+    <div className="hs-container" style={{ maxWidth: "860px" }}>
       <h1 className="hs-hero-title" style={{ fontSize: "2rem" }}>
-        Methodology &amp; evidence standards
+        How Builder Trends works
       </h1>
       <p className="hs-hero-sub">
-        Builder Trends tracks specific, repeatable activities grounded in
-        attributable public evidence. We never fabricate historical series or
-        conflate observation growth with market-wide adoption.
+        Every practice on this site is grounded in real public examples. We
+        separate people demonstrating an idea from teams using it in production,
+        and we never invent historical charts when data is thin.
       </p>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <section className="hs-sheet hs-sheet-pad">
-          <h2 className="hs-section-title" style={{ fontSize: "1.25rem" }}>
-            1. The atomic unit: a granular practice
+          <h2 className="hs-section-title" style={{ fontSize: "1.2rem" }}>
+            1. What counts as a practice
           </h2>
           <p style={{ color: "var(--hs-ink-2)", marginBottom: 0 }}>
-            Every entry must describe an identifiable, repeatable activity
-            expressible as <em>perform an activity using a particular method to
-            achieve an outcome</em>. Broad industry themes (such as &ldquo;AI
-            prototyping&rdquo; or &ldquo;agentic engineering&rdquo;) and bare
-            tool mentions are programmatically rejected before resolution.
+            A practice is a specific, repeatable activity that a product manager,
+            designer or engineer would recognise, independent of any single tool
+            or vendor. Different implementations of the same activity live
+            together as examples under one practice. Different activities stay
+            separate.
           </p>
         </section>
 
         <section className="hs-sheet hs-sheet-pad">
-          <h2 className="hs-section-title" style={{ fontSize: "1.25rem" }}>
-            2. Five-level evidence classification
+          <h2 className="hs-section-title" style={{ fontSize: "1.2rem" }}>
+            2. How we classify evidence
           </h2>
           <p style={{ color: "var(--hs-ink-2)" }}>
-            Talking about a technique is not the same as shipping it or using it
-            routinely. Every extracted observation is classified on a five-level
-            adoption scale:
+            A workflow template, a product launch post and an engineer writing
+            about six months of production use are very different signals. Each
+            example is classified into one of five plain-English categories:
           </p>
-          <ol style={{ margin: 0, paddingLeft: "20px", color: "var(--hs-ink-2)" }}>
-            <li><strong>Level 1 · Attention:</strong> Discussion, prediction, or expression of interest.</li>
-            <li><strong>Level 2 · Experimentation:</strong> A practitioner describes trying the practice.</li>
-            <li><strong>Level 3 · Implementation:</strong> A working repository, skill file, workflow template, or live demonstration exists.</li>
-            <li><strong>Level 4 · Repeated use:</strong> A practitioner reports using the workflow regularly.</li>
-            <li><strong>Level 5 · Organisational adoption:</strong> Evidence of integration into a team&apos;s established process.</li>
-          </ol>
+          <ul style={{ margin: 0, paddingLeft: "20px", color: "var(--hs-ink-2)", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <li><strong>Demonstrated:</strong> Someone has shown how something can work (for example a template, repository or walkthrough).</li>
+            <li><strong>Experimented with:</strong> Someone has tried it in a meaningful context.</li>
+            <li><strong>Implemented:</strong> Someone has put it into practice in their work.</li>
+            <li><strong>Regularly used:</strong> There is evidence of sustained day-to-day usage.</li>
+            <li><strong>Adopted by a team:</strong> There is evidence of wider organisational adoption.</li>
+          </ul>
+          <p style={{ color: "var(--hs-ink-2)", marginTop: "12px", marginBottom: 0 }}>
+            We also distinguish vendor-produced templates and announcements from
+            independent practitioner accounts, and deduplicate syndicated posts
+            referring to the same underlying implementation so nothing is
+            double-counted.
+          </p>
         </section>
 
         <section className="hs-sheet hs-sheet-pad">
-          <h2 className="hs-section-title" style={{ fontSize: "1.25rem" }}>
-            3. Corpus normalisation &amp; early signals
+          <h2 className="hs-section-title" style={{ fontSize: "1.2rem" }}>
+            3. Trends and early signals
           </h2>
           <p style={{ color: "var(--hs-ink-2)", marginBottom: 0 }}>
-            Raw mention counts are misleading whenever new feeds are added. Each
-            monthly trend snapshot records both raw observation volume and a
-            normalised rate relative to eligible corpus documents published in
-            the same period. Practices with small baselines (for example, 1 → 4
-            observations) are labelled as <strong>Early signals</strong> with
-            percentage growth explicitly withheld rather than showing inflated
-            growth claims.
+            We only describe a practice as growing when there is comparable
+            historical evidence normalised against the size of our corpus.
+            Adding new publications will never manufacture fake growth. When
+            history is limited, we label the practice as an early signal rather
+            than showing a misleading percentage.
           </p>
         </section>
 
         <section className="hs-sheet">
           <div className="hs-sheet-tint">
-            <h2 className="hs-section-title" style={{ fontSize: "1.2rem", marginBottom: "2px" }}>
-              4. Active source coverage
+            <h2 className="hs-section-title" style={{ fontSize: "1.15rem", marginBottom: "2px" }}>
+              4. Current sources ({rows.length})
             </h2>
             <p className="hs-section-sub" style={{ fontSize: "0.85rem" }}>
-              Live document counts currently indexed across configured source families.
+              Public feeds, repositories and practitioner publications we monitor.
             </p>
           </div>
           <div className="hs-table-wrap" style={{ border: "none" }}>
@@ -107,18 +110,16 @@ export default async function MethodologyPage() {
               <thead>
                 <tr>
                   <th>Source</th>
-                  <th>Family</th>
-                  <th>Historical coverage</th>
-                  <th>Documents</th>
+                  <th>Type</th>
+                  <th>Documents indexed</th>
                 </tr>
               </thead>
               <tbody>
-                {sourcesRes.rows.map((s) => (
+                {rows.map((s) => (
                   <tr key={s.name}>
                     <td style={{ fontWeight: 500 }}>{s.name}</td>
-                    <td className="hs-mono" style={{ fontSize: "0.8rem" }}>{s.source_family}</td>
                     <td style={{ fontSize: "0.85rem", color: "var(--hs-muted)" }}>
-                      {s.historical_availability ?? "Recent"}
+                      {s.source_family.replace("_", " ")}
                     </td>
                     <td className="hs-mono">{s.doc_count}</td>
                   </tr>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { PracticeCard } from "./PracticeCard";
+import { EVIDENCE_STAGE_LABEL, PracticeCard } from "./PracticeCard";
 import type { Practice } from "@/lib/types";
 
 interface ExploreClientProps {
@@ -26,10 +26,8 @@ export function ExploreClient({
   const searchParams = useSearchParams();
 
   const [discipline, setDiscipline] = useState(searchParams.get("discipline") || "all");
-  const [trend, setTrend] = useState(searchParams.get("trend") || "all");
   const [adoption, setAdoption] = useState(searchParams.get("adoption") || "all");
-  const [technology, setTechnology] = useState(searchParams.get("technology") || "all");
-  const [sort, setSort] = useState(searchParams.get("sort") || "momentum");
+  const [sort, setSort] = useState(searchParams.get("sort") || "evidenced");
   const [queryText, setQueryText] = useState(searchParams.get("q") || "");
   const [view, setView] = useState<"cards" | "table">("cards");
 
@@ -40,10 +38,8 @@ export function ExploreClient({
   useEffect(() => {
     const params = new URLSearchParams();
     if (discipline !== "all") params.set("discipline", discipline);
-    if (trend !== "all") params.set("trend", trend);
     if (adoption !== "all") params.set("adoption", adoption);
-    if (technology !== "all") params.set("technology", technology);
-    if (sort !== "momentum") params.set("sort", sort);
+    if (sort !== "evidenced") params.set("sort", sort);
     if (queryText.trim()) params.set("q", queryText.trim());
 
     const qs = params.toString();
@@ -53,13 +49,9 @@ export function ExploreClient({
     setLoading(true);
 
     const endpoint =
-      queryText.trim() &&
-      discipline === "all" &&
-      trend === "all" &&
-      adoption === "all" &&
-      technology === "all"
+      queryText.trim() && discipline === "all" && adoption === "all"
         ? `/api/search?q=${encodeURIComponent(queryText.trim())}`
-        : `/api/practices?${params.toString()}&includeDrafts=true&limit=100`;
+        : `/api/practices?${params.toString()}&limit=100`;
 
     fetch(endpoint, { signal: controller.signal })
       .then((r) => r.json())
@@ -73,7 +65,7 @@ export function ExploreClient({
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [discipline, trend, adoption, technology, sort, queryText, router]);
+  }, [discipline, adoption, sort, queryText, router]);
 
   return (
     <div className="hs-sheet">
@@ -96,8 +88,8 @@ export function ExploreClient({
         <input
           type="search"
           className="hs-search-input"
-          style={{ height: "36px", maxWidth: "300px", fontSize: "0.875rem" }}
-          placeholder="Search practices, workflows, tools..."
+          style={{ height: "36px", maxWidth: "320px", fontSize: "0.875rem" }}
+          placeholder="Search practices, workflows or tools..."
           value={queryText}
           onChange={(e) => setQueryText(e.target.value)}
           aria-label="Search practices"
@@ -105,43 +97,16 @@ export function ExploreClient({
 
         <select
           className="hs-select"
-          value={trend}
-          onChange={(e) => setTrend(e.target.value)}
-          aria-label="Filter by trend stage"
-        >
-          <option value="all">All trend stages</option>
-          <option value="accelerating">Accelerating</option>
-          <option value="emerging">Emerging</option>
-          <option value="early_signal">Early signal</option>
-          <option value="established">Established</option>
-          <option value="stable">Stable</option>
-          <option value="declining">Declining</option>
-        </select>
-
-        <select
-          className="hs-select"
           value={adoption}
           onChange={(e) => setAdoption(e.target.value)}
-          aria-label="Filter by adoption stage"
+          aria-label="Filter by usage evidence"
         >
-          <option value="all">All adoption levels</option>
-          <option value="organisational_adoption">L5 · Organisational adoption</option>
-          <option value="repeated_use">L4 · Repeated use</option>
-          <option value="implementation">L3 · Implementation</option>
-          <option value="experimentation">L2 · Experimentation</option>
-          <option value="attention">L1 · Attention</option>
-        </select>
-
-        <select
-          className="hs-select"
-          value={technology}
-          onChange={(e) => setTechnology(e.target.value)}
-          aria-label="Filter by technology type"
-        >
-          <option value="all">All technologies</option>
-          <option value="ai_enabled">AI-enabled</option>
-          <option value="non_ai">Non-AI</option>
-          <option value="hybrid">Hybrid</option>
+          <option value="all">All usage levels</option>
+          <option value="adopted_by_team">Adopted by a team</option>
+          <option value="regularly_used">Regularly used</option>
+          <option value="implemented">Implemented</option>
+          <option value="experimented_with">Experimented with</option>
+          <option value="demonstrated">Demonstrated</option>
         </select>
 
         <select
@@ -150,16 +115,14 @@ export function ExploreClient({
           onChange={(e) => setSort(e.target.value)}
           aria-label="Sort practices"
         >
-          <option value="momentum">Sort: Momentum</option>
-          <option value="evidenced">Sort: Most evidenced</option>
-          <option value="newest">Sort: Newly discovered</option>
-          <option value="fastest">Sort: Fastest growing</option>
-          <option value="alphabetical">Sort: A–Z</option>
+          <option value="evidenced">Most examples</option>
+          <option value="newest">Recently spotted</option>
+          <option value="alphabetical">A to Z</option>
         </select>
 
-        <div style={{ marginLeft: "auto", display: "flex", gap: "6px", alignItems: "center" }}>
-          <span className="hs-mono" style={{ fontSize: "0.8rem", color: "var(--hs-muted)" }}>
-            {loading ? "Updating…" : `${total} practice${total === 1 ? "" : "s"}`}
+        <div style={{ marginLeft: "auto", display: "flex", gap: "8px", alignItems: "center" }}>
+          <span style={{ fontSize: "0.84rem", color: "var(--hs-muted)" }}>
+            {loading ? "Updating..." : `${total} ${total === 1 ? "practice" : "practices"}`}
           </span>
           <button
             type="button"
@@ -173,8 +136,7 @@ export function ExploreClient({
 
       {items.length === 0 ? (
         <div className="hs-sheet-pad" style={{ color: "var(--hs-muted)" }}>
-          No evidence-backed practices match your current filters. We never
-          generate fictional practices to satisfy a query.
+          No documented practices match those filters yet.
         </div>
       ) : view === "cards" ? (
         <div className="hs-card-grid" style={{ border: "none" }}>
@@ -189,9 +151,8 @@ export function ExploreClient({
               <tr>
                 <th>Practice</th>
                 <th>Disciplines</th>
-                <th>Trend</th>
-                <th>Highest evidence</th>
-                <th>Observations</th>
+                <th>Strongest evidence</th>
+                <th>Examples</th>
                 <th>Sources</th>
               </tr>
             </thead>
@@ -205,7 +166,7 @@ export function ExploreClient({
                     >
                       {p.name}
                     </Link>
-                    <div style={{ fontSize: "0.82rem", color: "var(--hs-muted)", marginTop: "2px" }}>
+                    <div style={{ fontSize: "0.84rem", color: "var(--hs-muted)", marginTop: "2px" }}>
                       {p.shortDescription}
                     </div>
                   </td>
@@ -218,11 +179,8 @@ export function ExploreClient({
                       ))}
                     </div>
                   </td>
-                  <td className="hs-mono" style={{ fontSize: "0.8rem" }}>
-                    {p.trendStage.replace("_", " ")}
-                  </td>
-                  <td className="hs-mono" style={{ fontSize: "0.8rem" }}>
-                    {p.highestAdoptionStage.replace("_", " ")}
+                  <td style={{ fontSize: "0.85rem" }}>
+                    {EVIDENCE_STAGE_LABEL[p.highestAdoptionStage] ?? "Demonstrated"}
                   </td>
                   <td className="hs-mono">{p.observationCount}</td>
                   <td className="hs-mono">{p.independentSourceCount}</td>

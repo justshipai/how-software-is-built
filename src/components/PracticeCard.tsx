@@ -1,23 +1,38 @@
 import Link from "next/link";
 import type { Practice } from "@/lib/types";
 
-const TREND_LABEL: Record<string, string> = {
-  early_signal: "Early signal",
-  emerging: "Emerging",
-  accelerating: "Accelerating",
-  established: "Established",
-  stable: "Stable",
-  declining: "Declining",
-  insufficient_data: "Early evidence",
+export const EVIDENCE_STAGE_LABEL: Record<string, string> = {
+  demonstrated: "Demonstrated",
+  experimented_with: "Experimented with",
+  implemented: "Implemented",
+  regularly_used: "Regularly used",
+  adopted_by_team: "Adopted by a team",
+  // Legacy fallbacks
+  attention: "Demonstrated",
+  experimentation: "Experimented with",
+  implementation: "Implemented",
+  repeated_use: "Regularly used",
+  organisational_adoption: "Adopted by a team",
 };
 
-const ADOPTION_SHORT: Record<string, string> = {
-  attention: "L1 · Attention",
-  experimentation: "L2 · Experimentation",
-  implementation: "L3 · Implementation",
-  repeated_use: "L4 · Repeated use",
-  organisational_adoption: "L5 · Organisational",
-};
+function formatSignalLabel(practice: Practice): string | null {
+  if (practice.trendStage === "accelerating" || practice.trendStage === "emerging") {
+    return "Growing interest";
+  }
+  if (practice.trendStage === "early_signal") {
+    return "Early signal";
+  }
+  return null;
+}
+
+function formatFirstSpotted(iso: string | null): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  return `First spotted ${d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+  })}`;
+}
 
 export function PracticeCard({
   practice,
@@ -26,12 +41,15 @@ export function PracticeCard({
   practice: Practice;
   matchReason?: string;
 }) {
-  const stageClass =
-    practice.trendStage === "accelerating"
-      ? "hs-badge hs-badge-accelerating"
-      : practice.trendStage === "early_signal" || practice.trendStage === "insufficient_data"
-        ? "hs-badge hs-badge-early"
-        : "hs-badge hs-badge-stage";
+  const signal = formatSignalLabel(practice);
+  const examplesLabel =
+    practice.observationCount === 1
+      ? "1 documented example"
+      : `${practice.observationCount} documented examples`;
+  const sourcesLabel =
+    practice.independentSourceCount > 1
+      ? `${practice.independentSourceCount} independent sources`
+      : formatFirstSpotted(practice.firstObservedAt);
 
   return (
     <Link href={`/practices/${practice.slug}`} className="hs-card">
@@ -42,18 +60,25 @@ export function PracticeCard({
               {d}
             </span>
           ))}
-          <span className={stageClass}>
-            {TREND_LABEL[practice.trendStage] ?? practice.trendStage}
-          </span>
+          {signal && (
+            <span
+              className={
+                signal === "Growing interest"
+                  ? "hs-badge hs-badge-accelerating"
+                  : "hs-badge hs-badge-early"
+              }
+            >
+              {signal}
+            </span>
+          )}
         </div>
         <h3 className="hs-card-title">{practice.name}</h3>
         <p className="hs-card-desc">{practice.shortDescription}</p>
         {matchReason && (
           <div
-            className="hs-mono"
             style={{
               marginTop: "8px",
-              fontSize: "0.75rem",
+              fontSize: "0.78rem",
               color: "var(--hs-cobalt)",
             }}
           >
@@ -63,19 +88,8 @@ export function PracticeCard({
       </div>
 
       <div className="hs-card-meta">
-        <span className="hs-mono">
-          {ADOPTION_SHORT[practice.highestAdoptionStage] ?? practice.highestAdoptionStage}
-        </span>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          {practice.growth90d !== null ? (
-            <span className="hs-mono hs-growth-pos">
-              {practice.growth90d >= 0 ? `+${practice.growth90d}%` : `${practice.growth90d}%`}
-            </span>
-          ) : null}
-          <span className="hs-mono">
-            {practice.observationCount} obs · {practice.independentSourceCount} src
-          </span>
-        </div>
+        <span>{examplesLabel}</span>
+        {sourcesLabel && <span>{sourcesLabel}</span>}
       </div>
     </Link>
   );
