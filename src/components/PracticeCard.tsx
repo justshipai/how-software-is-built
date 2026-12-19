@@ -59,10 +59,13 @@ export function PracticeCard({
   const adoptionText =
     EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated";
 
-  // Strict statistical credibility gate: only show sparkline when >= 3 monthly buckets AND >= 4 deduplicated examples
+  // Strict statistical credibility gate: only show sparkline when >= 3 active monthly buckets AND >= 4 deduplicated examples
+  const activeSparklineMonths = (meta?.sparkline ?? []).filter(
+    (p) => p.count > 0
+  ).length;
   const hasCredibleSparkline = Boolean(
     meta?.sparkline &&
-      meta.sparkline.length >= 3 &&
+      activeSparklineMonths >= 3 &&
       practice.observationCount >= 4
   );
 

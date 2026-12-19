@@ -58,16 +58,31 @@ export function parseFeedXml(xml: string, sourceSlug: string): RawDocument[] {
       extractTag(block, "content") ||
       extractTag(block, "description") ||
       extractTag(block, "summary") ||
+      extractTag(block, "itunes:summary") ||
       "";
     const bodyText = stripHtml(rawBody).slice(0, 8000);
 
+    // Extract up to 15 outbound http(s) links from raw HTML body for continuous source discovery
+    const outboundLinks: string[] = [];
+    const hrefRe = /href=["'](https?:\/\/[^"'#\s]+)["']/gi;
+    let m: RegExpExecArray | null;
+    while ((m = hrefRe.exec(rawBody)) !== null && outboundLinks.length < 15) {
+      outboundLinks.push(m[1]);
+    }
+
     const rawAuthor =
       extractTag(block, "dc:creator") ||
+      extractTag(block, "itunes:author") ||
       extractTag(block, "author") ||
       null;
     const authorName = rawAuthor
       ? stripHtml(extractTag(rawAuthor, "name") || rawAuthor).slice(0, 100)
       : null;
+
+    // Focus historical ingestion on Jan 2023 onwards
+    if (publishedAt && publishedAt < new Date("2023-01-01T00:00:00Z")) {
+      continue;
+    }
 
     docs.push({
       externalId: `${sourceSlug}:${stripHtml(guid).slice(0, 180)}`,
@@ -75,11 +90,12 @@ export function parseFeedXml(xml: string, sourceSlug: string): RawDocument[] {
       canonicalUrl: link.trim(),
       title,
       authorName: authorName || null,
-      sourceType: "article",
+      sourceType: sourceSlug.startsWith("podcast-") ? "transcript" : "article",
       publishedAt,
       contentText: `${title}\n\n${bodyText}`,
       metadata: {
         feedFormat: isAtom ? "atom" : "rss",
+        outboundLinks,
       },
     });
   }
@@ -92,12 +108,12 @@ export const rssAdapter: SourceAdapter = {
 
   async fetchDocuments(source: SourceRow, options?: { limitPerQuery?: number }): Promise<RawDocument[]> {
     const feedUrl = String(source.config.feedUrl || source.base_url);
-    const limit = options?.limitPerQuery ?? 30;
+    const limit = options?.limitPerQuery ?? 40;
 
     const res = await fetch(feedUrl, {
       headers: {
         Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml",
-        "User-Agent": "HowSoftwareIsBuilt/0.1 (research-feed-reader)",
+        "User-Agent": "BuilderTrends/1.0 (+https://buildertrends.cloud.run)",
       },
       signal: AbortSignal.timeout(20_000),
     });

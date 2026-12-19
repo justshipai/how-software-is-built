@@ -1,3 +1,5 @@
+import { fillContinuousPoints, formatMonthShort } from "@/lib/time-series";
+
 export interface SparklinePoint {
   period: string;
   count: number;
@@ -5,20 +7,22 @@ export interface SparklinePoint {
 
 /**
  * Lightweight inline SVG area sparkline rendered strictly from real dated
- * trend_snapshots (requires >= 2 monthly buckets; never fabricated).
+ * trend_snapshots on a continuous chronological monthly axis (never fabricated).
  */
 export function Sparkline({ points }: { points: SparklinePoint[] }) {
-  if (!points || points.length < 2) return null;
+  const series = fillContinuousPoints(points);
+  const activeCount = series.filter((p) => p.count > 0).length;
+  if (series.length < 2 || activeCount < 2) return null;
 
   const width = 260;
   const height = 46;
   const padX = 4;
   const padY = 6;
-  const maxVal = Math.max(...points.map((p) => p.count), 1);
+  const maxVal = Math.max(...series.map((p) => p.count), 1);
 
-  const coords = points.map((p, idx) => {
+  const coords = series.map((p, idx) => {
     const x =
-      padX + (idx / Math.max(points.length - 1, 1)) * (width - padX * 2);
+      padX + (idx / Math.max(series.length - 1, 1)) * (width - padX * 2);
     const y =
       height - padY - (p.count / maxVal) * (height - padY * 2);
     return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
@@ -30,8 +34,8 @@ export function Sparkline({ points }: { points: SparklinePoint[] }) {
 
   const areaPath = `${linePath} L ${coords[coords.length - 1].x} ${height} L ${coords[0].x} ${height} Z`;
 
-  const firstLabel = points[0].period.slice(0, 7);
-  const lastLabel = points[points.length - 1].period.slice(0, 7);
+  const firstLabel = formatMonthShort(series[0].period);
+  const lastLabel = formatMonthShort(series[series.length - 1].period);
 
   return (
     <div className="bt-sparkline-box" aria-hidden="true">

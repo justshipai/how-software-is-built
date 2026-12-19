@@ -1,9 +1,13 @@
 import { getPool } from "@/db/pool";
 import type { TrendStage } from "@/lib/types";
 import type { MomentumLabel } from "./validate-evidence";
+import {
+  buildContinuousMonthRange,
+  monthEndFromStart,
+} from "@/lib/time-series";
 
-export const METHODOLOGY_VERSION = "v2.0-credible-momentum";
-export const COVERAGE_VERSION = "p1-rebalanced";
+export const METHODOLOGY_VERSION = "v2.1-monitored-cohort-chronological";
+export const COVERAGE_VERSION = "p2-expanded-sources";
 
 export interface MonthlyBucket {
   periodStart: string; // YYYY-MM-DD
@@ -23,15 +27,15 @@ export interface CredibleMomentumEvaluation {
 }
 
 /**
- * Pure, testable trend calculation enforcing Chart-Label Agreement (Spec §3):
+ * Pure, testable trend calculation enforcing Chart-Label Agreement & Historical Integrity:
  * - Separates Momentum (is interest increasing?) from Adoption maturity.
- * - Requires >= 4 deduplicated observations across >= 2 independent sources
- *   AND >= 3 monthly buckets in the trailing 12-month window to show a chart
- *   or assign "gaining_traction" / "sustained_interest".
- * - "gaining_traction" requires a strictly upward slope between the earlier
- *   and recent halves of the trailing window (both in normalised rate >= +25%
- *   AND raw volume), so a flat (1,1,1,1) or declining chart is NEVER labelled
- *   as growing or gaining traction.
+ * - Calculated STRICTLY on the ongoing monitored source cohort (excluding targeted backfill)
+ *   so historical research enriches practice pages without manufacturing organic growth.
+ * - Requires >= 4 deduplicated monitored observations across >= 2 independent sources
+ *   AND >= 3 distinct active monthly buckets (rawCount > 0) in the trailing 12-month window
+ *   to show a chart or assign "gaining_traction" / "sustained_interest".
+ * - Evaluates slope over the continuous chronological monthly series (including zero months)
+ *   so multi-month gaps never distort momentum.
  */
 export function evaluateCredibleMomentum(params: {
   totalDeduplicatedObs: number;
@@ -45,11 +49,13 @@ export function evaluateCredibleMomentum(params: {
   const confidenceScore =
     Math.round((volumeFactor * 0.55 + sourceFactor * 0.45) * 1000) / 1000;
 
+  const activeMonths = trailing12mBuckets.filter((b) => b.rawCount > 0).length;
+
   // Minimum evidence gate for any historical trend chart
   const hasCredibleChart =
     totalDeduplicatedObs >= 4 &&
     independentSources >= 2 &&
-    trailing12mBuckets.length >= 3;
+    activeMonths >= 3;
 
   if (!hasCredibleChart) {
     const isEarlySignal = totalDeduplicatedObs >= 2 || independentSources >= 2;
@@ -63,7 +69,7 @@ export function evaluateCredibleMomentum(params: {
         : null,
       confidenceScore,
       earlySignalNote:
-        "Too few dated examples across separate months to plot a reliable trend line yet.",
+        "Too few dated examples across separate months in the monitored cohort to plot a reliable trend line yet.",
     };
   }
 
@@ -165,8 +171,10 @@ export function computeSmoothedGrowth(
 
 /**
  * Recomputes versioned monthly trend snapshots strictly within the trailing 18 months
- * (preventing 2018 repository outliers from distorting modern trend charts) and updates
- * practice-level momentum_label separately from highest_adoption_stage.
+ * on the CONSISTENT MONITORED SOURCE COHORT (excluding targeted historical backfill so
+ * historical research enriches practice pages without fabricating organic growth).
+ * Writes continuous calendar months (with 0 for quiet months) so every chart has a true
+ * chronological time axis.
  */
 export async function recalculateAllTrends(now: Date = new Date()): Promise<{
   practicesUpdated: number;
@@ -177,11 +185,12 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
   // Clear old methodology snapshots for clean, reproducible recalculation
   await pool.query(`DELETE FROM trend_snapshots`);
 
-  // Trailing 18 months cutoff so ancient repos (e.g. 2018) don't stretch the chart axis
+  // Trailing 18 months cutoff so ancient repos don't stretch the chart axis
   const cutoff18m = new Date(now.getTime() - 550 * 86400_000).toISOString();
   const cutoff12m = new Date(now.getTime() - 370 * 86400_000).toISOString().slice(0, 10);
+  const currentMonthStart = `${now.toISOString().slice(0, 7)}-01`;
 
-  // Eligible corpus per month (only from active, enabled sources)
+  // Eligible corpus per month (strictly ongoing monitored cohort from active, enabled sources)
   const corpusRes = await pool.query<{ month_start: string; doc_count: string }>(
     `SELECT date_trunc('month', d.published_at)::date::text AS month_start,
             COUNT(*)::text AS doc_count
@@ -189,6 +198,7 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
      JOIN sources s ON s.id = d.source_id
      WHERE d.published_at IS NOT NULL
        AND d.published_at >= $1::timestamptz
+       AND d.collection_mode = 'monitored'
        AND s.is_enabled = TRUE
      GROUP BY 1`,
     [cutoff18m]
@@ -208,7 +218,6 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
   for (const { id: practiceId } of practicesRes.rows) {
     const monthlyRes = await pool.query<{
       month_start: string;
-      month_end: string;
       raw_count: string;
       practitioner_count: string;
       source_count: string;
@@ -217,7 +226,6 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
     }>(
       `SELECT
          date_trunc('month', o.published_at)::date::text AS month_start,
-         (date_trunc('month', o.published_at) + INTERVAL '1 month - 1 day')::date::text AS month_end,
          COUNT(DISTINCT o.id)::text AS raw_count,
          COUNT(DISTINCT COALESCE(NULLIF(o.implementing_organisation, ''), NULLIF(o.implementing_practitioner, ''), d.canonical_url))::text AS practitioner_count,
          COUNT(DISTINCT d.source_id)::text AS source_count,
@@ -229,60 +237,73 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
        WHERE po.practice_id = $1
          AND o.published_at IS NOT NULL
          AND o.published_at >= $2::timestamptz
+         AND o.collection_mode = 'monitored'
+         AND d.collection_mode = 'monitored'
          AND o.duplicate_group_id IS NULL
          AND o.review_status <> 'rejected'
-       GROUP BY 1, 2
+       GROUP BY 1
        ORDER BY 1 ASC`,
       [practiceId, cutoff18m]
     );
 
+    const byMonth = new Map(monthlyRes.rows.map((r) => [r.month_start, r]));
     const trailing12mBuckets: MonthlyBucket[] = [];
 
-    for (const row of monthlyRes.rows) {
-      const eligibleCorpus = corpusByMonth.get(row.month_start) ?? 1;
-      const rawCount = Number(row.raw_count);
-      const normRate = eligibleCorpus > 0 ? rawCount / eligibleCorpus : 0;
+    if (monthlyRes.rows.length > 0) {
+      const firstMonth = monthlyRes.rows[0].month_start;
+      const lastActiveMonth = monthlyRes.rows[monthlyRes.rows.length - 1].month_start;
+      const endMonth = lastActiveMonth > currentMonthStart ? lastActiveMonth : currentMonthStart;
+      const continuousMonths = buildContinuousMonthRange(firstMonth, endMonth);
 
-      await pool.query(
-        `INSERT INTO trend_snapshots (
-          practice_id, period_start, period_end, bucket_granularity,
-          raw_observation_count, normalised_observation_rate, eligible_corpus_count,
-          practitioner_count, independent_source_count, implementation_count,
-          adoption_evidence_count, methodology_version, coverage_version
-        ) VALUES ($1,$2,$3,'month',$4,$5,$6,$7,$8,$9,$10,$11,$12)
-        ON CONFLICT (practice_id, period_start, period_end, bucket_granularity, methodology_version)
-        DO UPDATE SET
-          raw_observation_count = EXCLUDED.raw_observation_count,
-          normalised_observation_rate = EXCLUDED.normalised_observation_rate,
-          eligible_corpus_count = EXCLUDED.eligible_corpus_count,
-          computed_at = NOW()`,
-        [
-          practiceId,
-          row.month_start,
-          row.month_end,
-          rawCount,
-          normRate,
-          eligibleCorpus,
-          Number(row.practitioner_count),
-          Number(row.source_count),
-          Number(row.impl_count),
-          Number(row.adopt_count),
-          METHODOLOGY_VERSION,
-          COVERAGE_VERSION,
-        ]
-      );
-      snapshotsWritten++;
+      for (const monthStart of continuousMonths) {
+        const row = byMonth.get(monthStart);
+        const eligibleCorpus = corpusByMonth.get(monthStart) ?? 1;
+        const rawCount = row ? Number(row.raw_count) : 0;
+        const normRate = eligibleCorpus > 0 ? rawCount / eligibleCorpus : 0;
+        const monthEnd = monthEndFromStart(monthStart);
 
-      if (row.month_start >= cutoff12m) {
-        trailing12mBuckets.push({
-          periodStart: row.month_start,
-          rawCount,
-          normalisedRate: normRate,
-          eligibleCorpus,
-        });
+        await pool.query(
+          `INSERT INTO trend_snapshots (
+            practice_id, period_start, period_end, bucket_granularity,
+            raw_observation_count, normalised_observation_rate, eligible_corpus_count,
+            practitioner_count, independent_source_count, implementation_count,
+            adoption_evidence_count, methodology_version, coverage_version
+          ) VALUES ($1,$2,$3,'month',$4,$5,$6,$7,$8,$9,$10,$11,$12)
+          ON CONFLICT (practice_id, period_start, period_end, bucket_granularity, methodology_version)
+          DO UPDATE SET
+            raw_observation_count = EXCLUDED.raw_observation_count,
+            normalised_observation_rate = EXCLUDED.normalised_observation_rate,
+            eligible_corpus_count = EXCLUDED.eligible_corpus_count,
+            computed_at = NOW()`,
+          [
+            practiceId,
+            monthStart,
+            monthEnd,
+            rawCount,
+            normRate,
+            eligibleCorpus,
+            row ? Number(row.practitioner_count) : 0,
+            row ? Number(row.source_count) : 0,
+            row ? Number(row.impl_count) : 0,
+            row ? Number(row.adopt_count) : 0,
+            METHODOLOGY_VERSION,
+            COVERAGE_VERSION,
+          ]
+        );
+        snapshotsWritten++;
+
+        if (monthStart >= cutoff12m) {
+          trailing12mBuckets.push({
+            periodStart: monthStart,
+            rawCount,
+            normalisedRate: normRate,
+            eligibleCorpus,
+          });
+        }
       }
     }
 
+    // Count monitored cohort observations strictly for momentum gating
     const totalsRes = await pool.query<{ total_obs: string; ind_sources: string }>(
       `SELECT COUNT(DISTINCT o.id)::text AS total_obs,
               COUNT(DISTINCT d.source_id)::text AS ind_sources
@@ -290,6 +311,8 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
        JOIN observations o ON o.id = po.observation_id
        JOIN documents d ON d.id = o.document_id
        WHERE po.practice_id = $1
+         AND o.collection_mode = 'monitored'
+         AND d.collection_mode = 'monitored'
          AND o.duplicate_group_id IS NULL
          AND o.review_status <> 'rejected'`,
       [practiceId]

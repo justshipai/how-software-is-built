@@ -11,6 +11,11 @@ import {
   CartesianGrid,
 } from "recharts";
 import type { TrendSnapshot } from "@/lib/types";
+import {
+  buildContinuousMonthRange,
+  formatMonthShort,
+  toMonthStart,
+} from "@/lib/time-series";
 
 interface MomentumChartProps {
   snapshots: TrendSnapshot[];
@@ -20,8 +25,10 @@ interface MomentumChartProps {
 export function MomentumChart({ snapshots, earlySignalNote }: MomentumChartProps) {
   const [metric, setMetric] = useState<"raw" | "normalised">("raw");
 
+  const activeSnapshots = (snapshots ?? []).filter((s) => s.rawObservationCount > 0);
+
   // Never fabricate a chart when historical data is insufficient (Spec §8.2 & §34)
-  if (!snapshots || snapshots.length < 2) {
+  if (!snapshots || activeSnapshots.length < 3) {
     return (
       <div
         className="hs-sheet hs-sheet-pad"
@@ -39,19 +46,33 @@ export function MomentumChart({ snapshots, earlySignalNote }: MomentumChartProps
         </div>
         <p style={{ margin: 0, fontSize: "0.9375rem", color: "var(--hs-ink-2)" }}>
           {earlySignalNote ||
-            "This practice has real, attributable evidence, but fewer than two distinct monthly observation buckets. Historical trend lines are withheld until sufficient time-series evidence is collected."}
+            "This practice has real, attributable evidence, but fewer than three distinct monthly observation buckets in the monitored cohort. Historical trend lines are withheld until sufficient time-series evidence is collected."}
         </p>
       </div>
     );
   }
 
-  const data = snapshots.map((s) => ({
-    period: s.periodStart.slice(0, 7),
-    raw: s.rawObservationCount,
-    normalisedPct: Math.round(s.normalisedObservationRate * 10000) / 100,
-    sources: s.independentSourceCount,
-    corpus: s.eligibleCorpusCount,
-  }));
+  // Build strictly chronological continuous monthly axis (no skipped months)
+  const byMonth = new Map<string, TrendSnapshot>();
+  for (const s of snapshots) {
+    byMonth.set(toMonthStart(s.periodStart), s);
+  }
+  const sortedMonths = [...byMonth.keys()].sort();
+  const continuousMonths = buildContinuousMonthRange(
+    sortedMonths[0],
+    sortedMonths[sortedMonths.length - 1]
+  );
+
+  const data = continuousMonths.map((monthStart) => {
+    const s = byMonth.get(monthStart);
+    return {
+      period: formatMonthShort(monthStart),
+      raw: s ? s.rawObservationCount : 0,
+      normalisedPct: s ? Math.round(s.normalisedObservationRate * 10000) / 100 : 0,
+      sources: s ? s.independentSourceCount : 0,
+      corpus: s ? s.eligibleCorpusCount : 0,
+    };
+  });
 
   return (
     <div className="hs-sheet">
@@ -70,7 +91,7 @@ export function MomentumChart({ snapshots, earlySignalNote }: MomentumChartProps
             Observed evidence trajectory
           </strong>
           <div style={{ fontSize: "0.8rem", color: "var(--hs-muted)" }}>
-            Based strictly on dated public observations — not market-wide adoption surveys.
+            Dated observations from the consistent monitored source cohort, not market-wide adoption surveys.
           </div>
         </div>
         <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>

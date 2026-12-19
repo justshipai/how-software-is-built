@@ -94,6 +94,7 @@ export default async function MethodologyPage() {
             <li><strong>Origin classification:</strong> Every example is tagged across seven origins (independent practitioner, company team account, vendor case study, vendor announcement, tutorial or demonstration, template or repository, or commentary). Templates, repos and announcements are capped at <em>Demonstrated</em>.</li>
             <li><strong>Deduplication:</strong> Multiple observations pointing to the same canonical URL or document within a practice are grouped so one implementation is never counted twice.</li>
             <li><strong>Outcome grounding:</strong> Reported outcomes must be grounded in the source text. Theoretical benefits on workflow templates or generic filler claims are stripped automatically.</li>
+            <li><strong>Ongoing monitoring vs targeted historical research:</strong> We separate consistent monitored sources from targeted historical backfill (Jan 2023 onwards). Historical research enriches practice pages and example counts, while momentum labels and trend charts are calculated strictly on the ongoing monitored cohort on a continuous chronological monthly axis.</li>
           </ul>
         </section>
 
@@ -107,7 +108,8 @@ export default async function MethodologyPage() {
             teams publish publicly more often than product and design teams, and
             many RSS feeds only expose recent entries rather than multi-year
             archives. We normalise monthly observation rates against active
-            corpus volume per month and withhold charts whenever history is thin.
+            monitored corpus volume per month, plot continuous calendar months
+            including quiet months, and withhold charts whenever history is thin.
           </p>
         </section>
 
