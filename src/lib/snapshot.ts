@@ -77,6 +77,7 @@ export interface CorpusSnapshot {
     reported_outcome: string | null;
     extraction_confidence: number;
     tools: string[];
+    collection_mode?: string;
     source_name: string;
     source_family: string;
     document_title: string;

@@ -82,6 +82,7 @@ async function main() {
       source_name: string;
       source_family: string;
       document_title: string;
+      collection_mode: string;
     }>(
       `SELECT o.id, po.practice_id, o.candidate_name, o.description,
               o.example_headline, o.what_they_did,
@@ -92,6 +93,7 @@ async function main() {
               o.adoption_stage, o.is_vendor_content,
               o.supporting_excerpt, o.source_url, o.published_at, o.discovered_at,
               o.reported_outcome, o.extraction_confidence, o.tools,
+              o.collection_mode,
               s.name AS source_name, s.source_family, d.title AS document_title
        FROM practice_observations po
        JOIN observations o ON o.id = po.observation_id

@@ -132,6 +132,7 @@ async function loadPracticeBySlug(slug: string) {
         source_name: string;
         source_family: string;
         document_title: string;
+        collection_mode?: string;
       }>(
         `SELECT o.id, o.candidate_name, o.description, o.example_headline, o.what_they_did,
                 o.source_author, o.source_publisher,
@@ -140,7 +141,7 @@ async function loadPracticeBySlug(slug: string) {
                 o.evidence_type, o.evidence_origin, o.commercial_affiliation,
                 o.adoption_stage, o.is_vendor_content,
                 o.supporting_excerpt, o.source_url, o.published_at,
-                o.reported_outcome, o.tools,
+                o.reported_outcome, o.tools, o.collection_mode,
                 s.name AS source_name, s.source_family, d.title AS document_title
          FROM practice_observations po
          JOIN observations o ON o.id = po.observation_id
@@ -566,6 +567,25 @@ export default async function PracticeDetailPage({
                 <dt style={{ color: "var(--bt-muted)" }}>Documented examples</dt>
                 <dd style={{ margin: 0, fontWeight: 700 }}>{observations.length}</dd>
               </div>
+              {(() => {
+                const backfillCount = observations.filter(
+                  (o) => o.collection_mode === "targeted_backfill"
+                ).length;
+                const monitoredCount = observations.length - backfillCount;
+                if (backfillCount === 0) return null;
+                return (
+                  <>
+                    <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
+                      <dt style={{ color: "var(--bt-muted)" }}>Monitored cohort</dt>
+                      <dd style={{ margin: 0, fontWeight: 600 }}>{monitoredCount}</dd>
+                    </div>
+                    <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
+                      <dt style={{ color: "var(--bt-muted)" }}>Historical research</dt>
+                      <dd style={{ margin: 0, fontWeight: 600 }}>{backfillCount}</dd>
+                    </div>
+                  </>
+                );
+              })()}
               <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
                 <dt style={{ color: "var(--bt-muted)" }}>Independent sources</dt>
                 <dd style={{ margin: 0, fontWeight: 700 }}>{practice.independentSourceCount}</dd>

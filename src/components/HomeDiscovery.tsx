@@ -3,7 +3,19 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Discipline, Practice } from "@/lib/types";
-import { PracticeCard, type PracticeCardMeta } from "./PracticeCard";
+import {
+  getMomentumKey,
+  hasCredibleChartForCard,
+  PracticeCard,
+  type PracticeCardMeta,
+} from "./PracticeCard";
+
+const MOMENTUM_TIER: Record<string, number> = {
+  gaining_traction: 3,
+  sustained_interest: 2,
+  early_signal: 1,
+  insufficient_data: 0,
+};
 
 interface HomeDiscoveryProps {
   practices: Practice[];
@@ -52,7 +64,20 @@ export function HomeDiscovery({ practices, metaById }: HomeDiscoveryProps) {
           b.independentSourceCount - a.independentSourceCount
         );
       }
-      // traction: prioritise multi-source practices with real sparkline/momentum
+      // traction: rank strictly by momentum tier, real monitored chart, and momentum score
+      const tierDiff =
+        (MOMENTUM_TIER[getMomentumKey(b)] ?? 0) -
+        (MOMENTUM_TIER[getMomentumKey(a)] ?? 0);
+      if (tierDiff !== 0) return tierDiff;
+
+      const chartDiff =
+        Number(hasCredibleChartForCard(b, metaById[b.id])) -
+        Number(hasCredibleChartForCard(a, metaById[a.id]));
+      if (chartDiff !== 0) return chartDiff;
+
+      const scoreDiff = (b.momentumScore ?? -1) - (a.momentumScore ?? -1);
+      if (scoreDiff !== 0) return scoreDiff;
+
       return (
         b.independentSourceCount - a.independentSourceCount ||
         b.observationCount - a.observationCount

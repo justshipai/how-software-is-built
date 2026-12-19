@@ -27,7 +27,17 @@ async function loadHomeExtras(): Promise<{
     const metaById: Record<string, PracticeCardMeta> = {};
 
     for (const p of snap.practices) {
-      metaById[p.id] = { sparkline: [], tools: [] };
+      metaById[p.id] = { sparkline: [], tools: [], monitoredCount: 0, backfillCount: 0 };
+    }
+    for (const o of snap.observations) {
+      if (!metaById[o.practice_id]) {
+        metaById[o.practice_id] = { sparkline: [], tools: [], monitoredCount: 0, backfillCount: 0 };
+      }
+      if (o.collection_mode === "targeted_backfill") {
+        metaById[o.practice_id].backfillCount = (metaById[o.practice_id].backfillCount ?? 0) + 1;
+      } else {
+        metaById[o.practice_id].monitoredCount = (metaById[o.practice_id].monitoredCount ?? 0) + 1;
+      }
     }
     for (const t of snap.trends) {
       if (!metaById[t.practiceId]) metaById[t.practiceId] = { sparkline: [], tools: [] };
@@ -56,7 +66,7 @@ async function loadHomeExtras(): Promise<{
     };
   }
 
-  const [trendsRes, toolsRes, colsRes] = await Promise.all([
+  const [trendsRes, toolsRes, colsRes, countsRes] = await Promise.all([
     query<{ practice_id: string; period_start: string; raw_observation_count: number }>(
       `SELECT practice_id, period_start::text, raw_observation_count
        FROM trend_snapshots
@@ -76,9 +86,26 @@ async function loadHomeExtras(): Promise<{
        GROUP BY c.id
        ORDER BY c.display_order ASC`
     ),
+    query<{ practice_id: string; collection_mode: string; cnt: string }>(
+      `SELECT po.practice_id, o.collection_mode, COUNT(DISTINCT o.id)::text AS cnt
+       FROM practice_observations po
+       JOIN observations o ON o.id = po.observation_id
+       WHERE o.duplicate_group_id IS NULL AND o.review_status <> 'rejected'
+       GROUP BY 1, 2`
+    ),
   ]);
 
   const metaById: Record<string, PracticeCardMeta> = {};
+  for (const c of countsRes.rows) {
+    if (!metaById[c.practice_id]) {
+      metaById[c.practice_id] = { sparkline: [], tools: [], monitoredCount: 0, backfillCount: 0 };
+    }
+    if (c.collection_mode === "targeted_backfill") {
+      metaById[c.practice_id].backfillCount = Number(c.cnt);
+    } else {
+      metaById[c.practice_id].monitoredCount = Number(c.cnt);
+    }
+  }
   for (const t of trendsRes.rows) {
     if (!metaById[t.practice_id]) metaById[t.practice_id] = { sparkline: [], tools: [] };
     metaById[t.practice_id].sparkline!.push({

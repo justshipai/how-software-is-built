@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-19T19:40:58.879Z",
+  "exportedAt": "2026-12-19T20:43:25.970Z",
   "stats": {
     "docs": 2377,
     "relevantDocs": 320,
@@ -6226,6 +6226,7 @@
         "GitHub Actions",
         "CodeQL"
       ],
+      "collection_mode": "monitored",
       "source_name": "The GitHub Blog (Engineering)",
       "source_family": "rss",
       "document_title": "Adding custom CodeQL queries to Code Scanning"
@@ -6260,6 +6261,7 @@
         "Adesy",
         "GitHub"
       ],
+      "collection_mode": "monitored",
       "source_name": "Design Systems Collective",
       "source_family": "rss",
       "document_title": "Meet the agent team behind our design system"
@@ -6292,6 +6294,7 @@
       "tools": [
         "GitHub Copilot"
       ],
+      "collection_mode": "monitored",
       "source_name": "The GitHub Blog (Engineering)",
       "source_family": "rss",
       "document_title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day"
@@ -6324,6 +6327,7 @@
       "tools": [
         "Copilot SDK"
       ],
+      "collection_mode": "monitored",
       "source_name": "The GitHub Blog (Engineering)",
       "source_family": "rss",
       "document_title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day"
@@ -6357,6 +6361,7 @@
         "Figma",
         "Claude Code"
       ],
+      "collection_mode": "monitored",
       "source_name": "Design Systems Collective",
       "source_family": "rss",
       "document_title": "Before I let AI build another button"
@@ -6391,6 +6396,7 @@
         "Docker",
         "Kubernetes"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Shared memory for Claude Code, Codex and Cursor — ClickHouse Loom - ClickHouse Loom"
@@ -6423,6 +6429,7 @@
       "tools": [
         "Signal Archive"
       ],
+      "collection_mode": "monitored",
       "source_name": "UX Collective",
       "source_family": "rss",
       "document_title": "Keeping a conversation honest"
@@ -6457,6 +6464,7 @@
         "VS Code",
         "GitHub Copilot Evals"
       ],
+      "collection_mode": "monitored",
       "source_name": "The GitHub Blog (Engineering)",
       "source_family": "rss",
       "document_title": "How to use evals to make GitHub Copilot more effective"
@@ -6490,6 +6498,7 @@
         "Slack",
         "CI"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "Building AI agents with Angie Jones"
@@ -6522,6 +6531,7 @@
       "tools": [
         "Design System Sync"
       ],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Hardcoded hex values are a code smell in modern CSS"
@@ -6552,6 +6562,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How Product, Design, and Engineering Teams Create a Shared Synthesis of Customer Research Findings"
@@ -6584,6 +6595,7 @@
       "tools": [
         "Cypress"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Visual testing in Cypress | Cypress Documentation"
@@ -6617,6 +6629,7 @@
         "Claude",
         "ChatGPT"
       ],
+      "collection_mode": "monitored",
       "source_name": "Product Talk (Teresa Torres)",
       "source_family": "rss",
       "document_title": "Discussion Guide: Product Discovery Can Start from a Solution, a Need, or an Outcome"
@@ -6647,6 +6660,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Talk (Teresa Torres)",
       "source_family": "rss",
       "document_title": "Product Discovery Can Start from a Solution, a Need, or an Outcome (Here's How)"
@@ -6677,6 +6691,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Talk (Teresa Torres)",
       "source_family": "rss",
       "document_title": "Product Discovery Can Start from a Solution, a Need, or an Outcome (Here's How)"
@@ -6707,6 +6722,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Talk (Teresa Torres)",
       "source_family": "rss",
       "document_title": "Product Discovery Can Start from a Solution, a Need, or an Outcome (Here's How)"
@@ -6737,6 +6753,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Talk (Teresa Torres)",
       "source_family": "rss",
       "document_title": "Product Discovery Can Start from a Solution, a Need, or an Outcome (Here's How)"
@@ -6767,6 +6784,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Design Systems Collective",
       "source_family": "rss",
       "document_title": "Your Agentic Design System Should Fix Yesterday’s Problems, Too"
@@ -6800,6 +6818,7 @@
         "Figma",
         "GitHub Actions"
       ],
+      "collection_mode": "monitored",
       "source_name": "Design Systems Collective",
       "source_family": "rss",
       "document_title": "Before an AI can build a screen, it needs a company to work in"
@@ -6832,6 +6851,7 @@
       "tools": [
         "AI"
       ],
+      "collection_mode": "monitored",
       "source_name": "UX Collective",
       "source_family": "rss",
       "document_title": "GTA 6 and what AI doesn’t design"
@@ -6864,6 +6884,7 @@
       "tools": [
         "AI"
       ],
+      "collection_mode": "monitored",
       "source_name": "UX Collective",
       "source_family": "rss",
       "document_title": "GTA 6 and what AI doesn’t design"
@@ -6894,6 +6915,7 @@
       "reported_outcome": null,
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Netflix TechBlog",
       "source_family": "rss",
       "document_title": "How Netflix Sees Inside GenAI Requests"
@@ -6926,6 +6948,7 @@
       "tools": [
         "Claude"
       ],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "The Roadmap to Becoming a Product Builder (PB)"
@@ -6958,6 +6981,7 @@
       "tools": [
         "Cypress"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Generate tests with cy.prompt | Cypress Documentation"
@@ -6990,6 +7014,7 @@
       "tools": [
         "Contract"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "One dev, a new language, three months: the story of Exact"
@@ -7022,6 +7047,7 @@
       "tools": [
         "Azure AI Search"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Filter Retrieval by Permission First - DEV Community"
@@ -7052,6 +7078,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Your Product Catalog Is a User Interface. Start Designing It Like One."
@@ -7082,6 +7109,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Debugging Mobile Applications On Real Devices"
@@ -7112,6 +7140,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Debugging Mobile Applications On Real Devices"
@@ -7144,6 +7173,7 @@
       "tools": [
         "TestMu AI"
       ],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Debugging Mobile Applications On Real Devices"
@@ -7176,6 +7206,7 @@
       "tools": [
         "TestMu AI"
       ],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Debugging Mobile Applications On Real Devices"
@@ -7206,6 +7237,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Debugging Mobile Applications On Real Devices"
@@ -7236,6 +7268,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Debugging Mobile Applications On Real Devices"
@@ -7270,6 +7303,7 @@
         "Shizuku",
         "ADB"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Getting started | LogSleuth"
@@ -7302,6 +7336,7 @@
       "tools": [
         "LintLang"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Scanner rules, file formats and CLI reference — LintLang"
@@ -7335,6 +7370,7 @@
         "Android Studio",
         "Firebase"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Android Device Streaming, powered by Firebase  |  Android Studio  |  Android Developers"
@@ -7367,6 +7403,7 @@
       "tools": [
         "Grad"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Grad – open-source post-training stack for developers"
@@ -7399,6 +7436,7 @@
       "tools": [
         "AI agents"
       ],
+      "collection_mode": "monitored",
       "source_name": "Lenny's Newsletter",
       "source_family": "rss",
       "document_title": "🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide"
@@ -7431,6 +7469,7 @@
       "tools": [
         "Codex"
       ],
+      "collection_mode": "monitored",
       "source_name": "Lenny's Newsletter",
       "source_family": "rss",
       "document_title": "🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide"
@@ -7463,6 +7502,7 @@
       "tools": [
         "Android Studio"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "View logs with Logcat  |  Android Studio  |  Android Developers"
@@ -7498,6 +7538,7 @@
         "npm",
         "git"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Superglass: 3D architecture diagrams AI agents can edit"
@@ -7530,6 +7571,7 @@
       "tools": [
         "proprietary models"
       ],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "🔵 CEO calls this “the hardest year in Canva’s history”"
@@ -7562,6 +7604,7 @@
       "tools": [
         "Claude Code"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Mu7ic/laravel-claude-skills — Agent Skills for Laravel and PostgreSQL: code review, N+1 audit, Pest tests, safe migrations, API scaffolding"
@@ -7594,6 +7637,7 @@
       "tools": [
         "Claude Code"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Mu7ic/laravel-claude-skills — Agent Skills for Laravel and PostgreSQL: code review, N+1 audit, Pest tests, safe migrations, API scaffolding"
@@ -7626,6 +7670,7 @@
       "tools": [
         "Claude Code"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Mu7ic/laravel-claude-skills — Agent Skills for Laravel and PostgreSQL: code review, N+1 audit, Pest tests, safe migrations, API scaffolding"
@@ -7658,6 +7703,7 @@
       "tools": [
         "Claude"
       ],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "The Ultimate Guide to Cutting Your AI Bill"
@@ -7690,6 +7736,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Audrey-cn/Oria — Oria · 光屿 | A local-first desktop workbench for coding agents. Run tasks in parallel Git worktrees, review diffs and verify files before delivery."
@@ -7722,6 +7769,7 @@
       "tools": [
         "OpenAI Codex"
       ],
+      "collection_mode": "monitored",
       "source_name": "Lenny's Newsletter",
       "source_family": "rss",
       "document_title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind."
@@ -7758,6 +7806,7 @@
         "gcloud CLI",
         "REST API"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Device Streaming API in Developer Device Platform  |  Google Cloud Documentation"
@@ -7790,6 +7839,7 @@
       "tools": [
         "Nova"
       ],
+      "collection_mode": "monitored",
       "source_name": "Dropbox Tech",
       "source_family": "rss",
       "document_title": "How Nova helps Dropbox connect AI token spend to measurable engineering ROI"
@@ -7823,6 +7873,7 @@
         "Chrome DevTools",
         "scrcpy"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Introduction | Holtdroid"
@@ -7855,6 +7906,7 @@
       "tools": [
         "gh secure"
       ],
+      "collection_mode": "monitored",
       "source_name": "The GitHub Blog (Engineering)",
       "source_family": "rss",
       "document_title": "Secure your repository in two minutes with gh secure"
@@ -7888,6 +7940,7 @@
         "ChatGPT",
         "Claude"
       ],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "The UX of Apps Inside AI Assistants"
@@ -7920,6 +7973,7 @@
       "tools": [
         "DS ARC"
       ],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "How To Make Your Design System Documentation AI-Ready"
@@ -7952,6 +8006,7 @@
       "tools": [
         "Keyboard Warrior"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "himanshu5trpth/keyboard-warrior — Audit HTML, JSX/TSX, Vue, and localhost apps for keyboard traps, broken modals, missing accessible names, CSS focus-ring suppression, and contrast failures, then forg"
@@ -7987,6 +8042,7 @@
         "OpenCode",
         "Cursor"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "AI coding agent notifications: what to send to your phone"
@@ -8019,6 +8075,7 @@
       "tools": [
         "Jira"
       ],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "I Agentified My Entire Customer Feedback Loop, with Atlassian Principal AI PM Avinoam Zelenko"
@@ -8051,6 +8108,7 @@
       "tools": [
         "work-ledger"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "work-ledger module - github.com/NelsonBrandao/work-ledger - Go Packages"
@@ -8081,6 +8139,7 @@
       "reported_outcome": "No model wins everywhere; some efforts cost significantly more for no gain.",
       "extraction_confidence": 0.85,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "🔵 Google’s Neon is winning, but its Apps are Under Attack"
@@ -8113,6 +8172,7 @@
       "tools": [
         "n8n"
       ],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "🔵 Google’s Neon is winning, but its Apps are Under Attack"
@@ -8146,6 +8206,7 @@
         "Android Debug Bridge",
         "Android Studio"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Run apps on a hardware device  |  Android Studio  |  Android Developers"
@@ -8179,6 +8240,7 @@
         "Applitools MCP Server",
         "Figma Dev Comparison"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design-to-Code Testing with Applitools MCP & Figma Baselines - Deterministic AI End-to-End Testing | Applitools"
@@ -8212,6 +8274,7 @@
         "Applitools MCP Server",
         "Figma Dev Comparison"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design-to-Code Testing with Applitools MCP & Figma Baselines - Deterministic AI End-to-End Testing | Applitools"
@@ -8242,6 +8305,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "How to run Product Analytics when your Users are Agents"
@@ -8275,6 +8339,7 @@
         "Review Buddy",
         "Stamp Buddy"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "How Ramp builds with AI"
@@ -8307,6 +8372,7 @@
       "tools": [
         "Review Buddy"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "How Ramp builds with AI"
@@ -8337,6 +8403,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Coalition",
       "source_family": "rss",
       "document_title": "When Shipping Stopped Meaning Launching"
@@ -8367,6 +8434,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "How Hims & Hers Uses Evals to Let AI Talk to Patients"
@@ -8397,6 +8465,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.85,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "How Hims & Hers Uses Evals to Let AI Talk to Patients"
@@ -8429,6 +8498,7 @@
       "tools": [
         "Inspect"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "Inside Ramp's AI Transformation"
@@ -8461,6 +8531,7 @@
       "tools": [
         "TestMu AI"
       ],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes"
@@ -8491,6 +8562,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.85,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Placeholder não é instrução: uma lição de UX no meu MVP"
@@ -8525,6 +8597,7 @@
         "Suno",
         "HyperFrames"
       ],
+      "collection_mode": "monitored",
       "source_name": "Lenny's Newsletter",
       "source_family": "rss",
       "document_title": "🎙️ How I AI: My late-2026 model bench + 5 AI video workflows I actually use"
@@ -8555,6 +8628,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Talk (Teresa Torres)",
       "source_family": "rss",
       "document_title": "Chs. 12 & 13: Managing Discovery Cycles & Showing Your Work"
@@ -8589,6 +8663,7 @@
         "Suno",
         "HyperFrames"
       ],
+      "collection_mode": "monitored",
       "source_name": "Lenny's Newsletter",
       "source_family": "rss",
       "document_title": "My AI video stack: 5 workflows with Gemini 4 Neon and Claude Opus 5.5"
@@ -8621,6 +8696,7 @@
       "tools": [
         "Tasklet"
       ],
+      "collection_mode": "monitored",
       "source_name": "Product Coalition",
       "source_family": "rss",
       "document_title": "Meet the Product Coalition agents"
@@ -8653,6 +8729,7 @@
       "tools": [
         "BlocSignal"
       ],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust"
@@ -8683,6 +8760,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Coalition",
       "source_family": "rss",
       "document_title": "EP113 Turning Proprietary Data Into a Product: Lessons from Benzinga's API Business with Tommy Cotter (Benzinga) and Jay Stansell"
@@ -8715,6 +8793,7 @@
       "tools": [
         "PRD-Generator"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Tencent/PRD-Generator — An AI agent skill that turns a one-line requirement into a complete PRD, a clickable HTML prototype, page-flow diagrams and automated quality checks."
@@ -8748,6 +8827,7 @@
         "Pursr QA Tool",
         "Playwright"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Godswill1234-ux/pursr-qa-tool — Pursr QA Tool: Visual QA, Browser Automation, Accessibility Audits, Screenshot Diffing, and MCP Tool"
@@ -8780,6 +8860,7 @@
       "tools": [
         "@skillland/validator"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "skillland-io/skills — Agent skills that validate, fix and build SKILL.md files with the Skillland validator. For Claude Code, Codex and Cursor."
@@ -8812,6 +8893,7 @@
       "tools": [
         "Claude"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "How Anthropic builds software in 2026 with Katelyn Lesse"
@@ -8844,6 +8926,7 @@
       "tools": [
         "Luova"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "paulilaaso/luova — Open-source alternative to Paper, Figma Make and Claude Design. An infinite AI canvas for designing and building with React + Tailwind. Runs with local LLMs and exports a Next.js pr"
@@ -8876,6 +8959,7 @@
       "tools": [
         "Microsoft Foundry"
       ],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "A FAANG PM's Guide to Practical AI Evals"
@@ -8908,6 +8992,7 @@
       "tools": [
         "Replit"
       ],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "🔵 Replit, Google and Vercel are betting on Agent Swarms"
@@ -8940,6 +9025,7 @@
       "tools": [
         "CodeScene"
       ],
+      "collection_mode": "monitored",
       "source_name": "Martin Fowler",
       "source_family": "rss",
       "document_title": "Fragments: November 20"
@@ -8972,6 +9058,7 @@
       "tools": [
         "AI model"
       ],
+      "collection_mode": "monitored",
       "source_name": "Nielsen Norman Group",
       "source_family": "rss",
       "document_title": "Can AI Generate Good Designs from Raw User Data?"
@@ -9004,6 +9091,7 @@
       "tools": [
         "@skillland/validator"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "skillland-io/skill-validator — Lint SKILL.md agent skills for Claude Code, Codex and Cursor. Every rule quotes the official source it relies on."
@@ -9036,6 +9124,7 @@
       "tools": [
         "Claude Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "8th Light | How I shipped 39 PRs to prod as a non-developer"
@@ -9068,6 +9157,7 @@
       "tools": [
         "Claude"
       ],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "Crash Course in Design for PMs"
@@ -9100,6 +9190,7 @@
       "tools": [
         "Eddie design system"
       ],
+      "collection_mode": "monitored",
       "source_name": "Brad Frost (Design Systems)",
       "source_family": "rss",
       "document_title": "Putting AI & Design Systems to work"
@@ -9132,6 +9223,7 @@
       "tools": [
         "feature flags"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "Software factories and code reviews with Harjot Gill"
@@ -9165,6 +9257,7 @@
         "TLA+",
         "Lean"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "Software factories and code reviews with Harjot Gill"
@@ -9197,6 +9290,7 @@
       "tools": [
         "agents"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "Software factories and code reviews with Harjot Gill"
@@ -9229,6 +9323,7 @@
       "tools": [
         "agents"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "Software factories and code reviews with Harjot Gill"
@@ -9262,6 +9357,7 @@
         "Slack",
         "npm"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Mastra Factory, the open-source software factory we use to build Mastra | Hacker News"
@@ -9295,6 +9391,7 @@
         "Node.js",
         "anotifier"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "anotifier documentation — install, commands, config"
@@ -9328,6 +9425,7 @@
         "GitHub Actions",
         "StarSling"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Launch HN: StarSling (YC P25) – Self-improving CI for agent-volume repos | Hacker News"
@@ -9358,6 +9456,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - RunanywhereAI/trnrt: The open LLM inference engine for AWS Trainium: NKI megakernels, 1M-token context, OpenAI-compatible API. By RunAnywhere."
@@ -9390,6 +9489,7 @@
       "tools": [
         "Tickloom"
       ],
+      "collection_mode": "monitored",
       "source_name": "Martin Fowler",
       "source_family": "rss",
       "document_title": "Deterministic Simulation Testing"
@@ -9420,6 +9520,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Meet AI 2027 Conference (Dec 1)"
@@ -9453,6 +9554,7 @@
         "Figma",
         "Storybook"
       ],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Meet AI 2027 Conference (Dec 1)"
@@ -9483,6 +9585,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Meet AI 2027 Conference (Dec 1)"
@@ -9515,6 +9618,7 @@
       "tools": [
         "GitHub's Annotation Toolkit"
       ],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "AI Sped Up The Build: How Can Accessibility Testing Keep Up?"
@@ -9548,6 +9652,7 @@
         "Claude",
         "ChatGPT"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "anupamchoudhari/enterprise-ai-evals — Write evals as a PRD for AI features in enterprise SaaS. A template, default bars by stakes, and conversation checks that catch the leak on turn 3."
@@ -9580,6 +9685,7 @@
       "tools": [
         "Tickloom"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Deterministic Simulation Testing"
@@ -9614,6 +9720,7 @@
         "Python SDK",
         "JavaScript SDK"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Convert agent traces into evaluation datasets - Microsoft Foundry | Microsoft Learn"
@@ -9648,6 +9755,7 @@
         "Visual Studio Code",
         "Microsoft 365 Agents Toolkit"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "MCP apps in Microsoft 365 Copilot - Build interactive UI widgets | Microsoft Learn"
@@ -9680,6 +9788,7 @@
       "tools": [
         "Claude"
       ],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "🔵 Anthropic is Coming for Everything"
@@ -9710,6 +9819,7 @@
       "reported_outcome": null,
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Coalition",
       "source_family": "rss",
       "document_title": "EP112 Why Adding Engineers Slows You Down: Escaping the Ticket Factory with Thanos Diacakis and Jay Stansell"
@@ -9740,6 +9850,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "pereiraevangelista2-sudo/product-discovery-kit — Kit de Product Discovery para IA: 8 skills e documentos vivos do Enquadramento ao PRD com rastreabilidade de evidências ([F] Fato, [I] Inferência, [O] "
@@ -9774,6 +9885,7 @@
         "Antigravity",
         "Cursor"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "pereiraevangelista2-sudo/product-discovery-kit — Kit de Product Discovery para IA: 8 skills e documentos vivos do Enquadramento ao PRD com rastreabilidade de evidências ([F] Fato, [I] Inferência, [O] "
@@ -9804,6 +9916,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Kapso – Iterative learning from enterprise data | Hacker News"
@@ -9834,6 +9947,7 @@
       "reported_outcome": "Review time drops, and the part of the job the specialist is good at stays where it was.",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Should You Actually Add AI To That? A Four-Question Audit For Product Teams"
@@ -9867,6 +9981,7 @@
         "Webflow",
         "WordPress"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Digital Product Catalog for Industry | Webwavers"
@@ -9899,6 +10014,7 @@
       "tools": [
         "Pots"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Pots – Open-source Grok Bot alternative, used by 6 startups for a month"
@@ -9931,6 +10047,7 @@
       "tools": [
         "Pots"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Pots – Open-source Grok Bot alternative, used by 6 startups for a month"
@@ -9961,6 +10078,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Airbnb Tech Blog",
       "source_family": "rss",
       "document_title": "Skipper, Airbnb’s embedded workflow engine, is now open source"
@@ -9993,6 +10111,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Our Looping Factory Cut DEV Page Load Time by 75% and Counting"
@@ -10025,6 +10144,7 @@
       "tools": [
         "PromptQA"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "PromptQA: test once with AI, replay without it | X2 Labs"
@@ -10057,6 +10177,7 @@
       "tools": [
         "website-builder-toolkit"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "tobiashaas/website-builder-toolkit — Agent skills for websites that fit one brand and don't read as AI-generated: wizard, brand profile, anti-slop audit, design, copy, accessibility (WCAG 2.2), verifi"
@@ -10089,6 +10210,7 @@
       "tools": [
         "PostHog"
       ],
+      "collection_mode": "monitored",
       "source_name": "PostHog Blog",
       "source_family": "rss",
       "document_title": "Self-Driving is out of beta (we finally fixed the pricing, too)"
@@ -10122,6 +10244,7 @@
         "Claude Code",
         "Codex"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "A ledger that outlives the logs · Anthony DiPerna"
@@ -10158,6 +10281,7 @@
         "Firecracker",
         "GKE Sandbox"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Run Claude Code and Codex Agents in Parallel"
@@ -10188,6 +10312,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "andrewalexeich/figma-to-vanilla — Figma to Vanilla is a collection of specialized AI Agent Skills for transforming Figma designs into accurate, responsive, and maintainable websites using native HTML,"
@@ -10220,6 +10345,7 @@
       "tools": [
         "Figma MCP"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "andrewalexeich/figma-to-vanilla — Figma to Vanilla is a collection of specialized AI Agent Skills for transforming Figma designs into accurate, responsive, and maintainable websites using native HTML,"
@@ -10252,6 +10378,7 @@
       "tools": [
         "aria-live"
       ],
+      "collection_mode": "monitored",
       "source_name": "Smashing Magazine",
       "source_family": "rss",
       "document_title": "Making Immersive LLM Chat Experiences More Accessible"
@@ -10285,6 +10412,7 @@
         "Figma",
         "ds-workflow"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Tuzibaobaobai/Agent-with-Figma-Design-System — Make AI coding agents (Codex, Cursor, Claude Code) follow your Figma design system: pinned design tokens, a reuse→extend→propose component registry, a CI"
@@ -10318,6 +10446,7 @@
         "Figma",
         "ds-workflow"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Tuzibaobaobai/Agent-with-Figma-Design-System — Make AI coding agents (Codex, Cursor, Claude Code) follow your Figma design system: pinned design tokens, a reuse→extend→propose component registry, a CI"
@@ -10350,6 +10479,7 @@
       "tools": [
         "Claude Code Desktop"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Pragmatic Engineer",
       "source_family": "rss",
       "document_title": "How software engineering is changing: a tale of two eras"
@@ -10382,6 +10512,7 @@
       "tools": [
         "JudgeMatrixSE"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "JudgeMatrixSE: A Tool for Evaluating, Reviewing, and Exporting Datasets for Software Engineering Studies"
@@ -10414,6 +10545,7 @@
       "tools": [
         "Momentic"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Momentic (YC W24) – Agents that catch bugs by using your app"
@@ -10446,6 +10578,7 @@
       "tools": [
         "GitHub Actions"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Leveraging Automations to Keep Smarter Healthy - The Smarter Project"
@@ -10480,6 +10613,7 @@
         "DuckLake",
         "Postgres"
       ],
+      "collection_mode": "monitored",
       "source_name": "PostHog Blog",
       "source_family": "rss",
       "document_title": "Why we're moving our warehouse product off DuckDB"
@@ -10510,6 +10644,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Best Practices for Tracking Product Design QA Findings Through Engineering Fixes and Re-Review"
@@ -10540,6 +10675,7 @@
       "reported_outcome": "Over 7,000 pull requests shipped by non-engineers",
       "extraction_confidence": 0.85,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "🔵 Reddit’s CEO warns Google’s “AI Mode does not drive traffic”"
@@ -10572,6 +10708,7 @@
       "tools": [
         "git"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "kagan-sh/kagan — Run Claude Code, Codex and other coding agents in parallel. One git worktree per thread, with the terminal and diff review in one window."
@@ -10605,6 +10742,7 @@
         "ai-code-review",
         "pstack"
       ],
+      "collection_mode": "monitored",
       "source_name": "Irrational Exuberance (Will Larson)",
       "source_family": "rss",
       "document_title": "Self-reinforcing quality / adopting verification pattern"
@@ -10639,6 +10777,7 @@
         "JavaScript",
         "TypeScript"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "LiteRT-LM Web API  |  Google AI Edge  |  Google for Developers"
@@ -10672,6 +10811,7 @@
         "Renode",
         "QEMU"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Simantic (YC F26) – Firmware Simulation for AI Agents"
@@ -10702,6 +10842,7 @@
       "reported_outcome": "They could have more confidence in what they built.",
       "extraction_confidence": 0.7,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Martin Fowler",
       "source_family": "rss",
       "document_title": "Why are good developers so wary of agentic development?"
@@ -10734,6 +10875,7 @@
       "tools": [
         "AI test case designer"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How I Test Every Release as a One-Person QA Team ── Splitting the Work Between AI, Maestro, and Manual Testing | AnotherBall Tech Blog"
@@ -10769,6 +10911,7 @@
         "Sentry",
         "Discord"
       ],
+      "collection_mode": "monitored",
       "source_name": "Sentry Engineering Blog",
       "source_family": "rss",
       "document_title": "How a beagle-shaped AI agent ships code to madewithvuejs.com"
@@ -10799,6 +10942,7 @@
       "reported_outcome": null,
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Claude Code Token Accounting From Transcripts: Replays, Cache Reads and Quota Weeks - Big Iron"
@@ -10832,6 +10976,7 @@
         "Rust",
         "SQLite"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "I over-engineered a board for humans and agents down to 4 MB, 3 MB RAM, 3 ms, 46 tokens — Emanuele Micheletti"
@@ -10862,6 +11007,7 @@
       "reported_outcome": "Faster validation of product ideas",
       "extraction_confidence": 0.85,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Growth (Aakash Gupta)",
       "source_family": "rss",
       "document_title": "How to steal your way to a hit product, with Mark Pincus (founder, Zynga)"
@@ -10895,6 +11041,7 @@
         "internal production tools",
         "Clips tool"
       ],
+      "collection_mode": "monitored",
       "source_name": "Netflix TechBlog",
       "source_family": "rss",
       "document_title": "Multi‑Ratio Video Resizing for Mobile Feed and Marketing"
@@ -10927,6 +11074,7 @@
       "tools": [
         "Supernova"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Introducing Supernova Agent: Design System Maintenance, Done from a Chat | Supernova.io"
@@ -10957,6 +11105,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Department of Product",
       "source_family": "rss",
       "document_title": "🔵 Anthropic Chief Warns a “Vulnerability Tsunami” Is Coming⁠"
@@ -10990,6 +11139,7 @@
         "Git",
         "Komla"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "kobbe-dev/komla — Desktop app for running Claude Code, Codex and other AI coding agents in parallel, each in its own git worktree, on your computer or over SSH"
@@ -11023,6 +11173,7 @@
         "Retasc",
         "MCP"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Issue tracker AI coding agents pull from over MCP - Retasc"
@@ -11056,6 +11207,7 @@
         "CATT",
         "Chromium"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - Coverage-Cat/consumer-agent-testing-tool: Consumer-agent surrogate testing for MCP servers, apps, browsers and APIs, with service-side outcome checks and sealed evidence"
@@ -11089,6 +11241,7 @@
         "OpenCode",
         "Cursor"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "PRD Generator: From Business Brief to Buildable Scope by Nandan Priyadarshi"
@@ -11125,6 +11278,7 @@
         "Cloudflare Clef",
         "OpenAI Decisions"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hamel Husain (AI Evals & Engineering)",
       "source_family": "rss",
       "document_title": "How To Use Decision Models for Evals"
@@ -11155,6 +11309,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Using AI to Delete Code: Agentic Tech Debt Cleanup at Uber"
@@ -11187,6 +11342,7 @@
       "tools": [
         "Signals"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Laminar (YC S24) – RL-trained model that finds errors in agent traces"
@@ -11220,6 +11376,7 @@
         "flow-1",
         "Signals"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Laminar (YC S24) – RL-trained model that finds errors in agent traces"
@@ -11250,6 +11407,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Product Coalition",
       "source_family": "rss",
       "document_title": "EP111 The Churn Hidden Inside Payment Adoption with Kevin Armstrong and Jay Stansell"
@@ -11280,6 +11438,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "SaaS Changelog Video Examples for Developers | ngram.com"
@@ -11312,6 +11471,7 @@
       "tools": [
         "Transformers.js"
       ],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Your Browser Can Do WHAT?! 5 AI Features That Actually Work"
@@ -11342,6 +11502,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Airbnb Tech Blog",
       "source_family": "rss",
       "document_title": "CASTLE: training natural language search before the first real query"
@@ -11374,6 +11535,7 @@
       "tools": [
         "FigmaLint"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design System Audits for AI: Where to Start and How to Run Your Own | Octahedroid"
@@ -11406,6 +11568,7 @@
       "tools": [
         "Unleash"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Feature flags for shipping change: rollouts, targeting, schedules and experiments"
@@ -11438,6 +11601,7 @@
       "tools": [
         "Greptile"
       ],
+      "collection_mode": "monitored",
       "source_name": "Proof of Concept (Peter Yang)",
       "source_family": "rss",
       "document_title": "The 4-Step Agentic Engineering Workflow I Use to Ship Real Apps | Micky Shimeles"
@@ -11470,6 +11634,7 @@
       "tools": [
         "Temporal"
       ],
+      "collection_mode": "monitored",
       "source_name": "PostHog Blog",
       "source_family": "rss",
       "document_title": "We built our own cloud agents runtime. Here's what we learned"
@@ -11502,6 +11667,7 @@
       "tools": [
         "git"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Yotech-AI/hersir — Desktop app where AI coding agents work your kanban board in parallel on Claude Code, Codex CLI or Gemini CLI: a Team Lead you chat with, builders, QA, DevOps and roles you add, lik"
@@ -11537,6 +11703,7 @@
         "FFmpeg",
         "FFprobe"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Turn Release Notes Into a Product Video With Claude Code — CoAnimator Blog"
@@ -11570,6 +11737,7 @@
         "git",
         "tmux"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to run coding agents in parallel · Agency"
@@ -11603,6 +11771,7 @@
         "PostHog",
         "Next.js"
       ],
+      "collection_mode": "monitored",
       "source_name": "PostHog Blog",
       "source_family": "rss",
       "document_title": "WTF is context engineering? (with real examples)"
@@ -11637,6 +11806,7 @@
         "Golang",
         "SQLite"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "plopezm/iworkflow — ADE (Agentic Development Environment): orchestrate and review parallel AI coding agents in isolated git worktrees. Mobile-first web UI built with Golang and SQLite"
@@ -11667,6 +11837,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "A Model-Driven Formalization of Prompt Patterns"
@@ -11697,6 +11868,7 @@
       "reported_outcome": "90.33% test script executability on ACU and 81.31% on ASDM",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "AutoHIL: LLM-Based ECU Functional Test Generation through Domain Knowledge Augmentation | Proceedings of the ACM on Software Engineering"
@@ -11729,6 +11901,7 @@
       "tools": [
         "Sauce Labs"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Live Mobile App Testing | Sauce Labs Documentation"
@@ -11763,6 +11936,7 @@
         "Snowflake",
         "Eppo"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Miro Feature-Flags (Miffy) Architectural Overview"
@@ -11797,6 +11971,7 @@
         "OpenAPI",
         "Redocly"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "generate-arazzo | Redocly"
@@ -11827,6 +12002,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "The Product Compass (Pawel Huryn)",
       "source_family": "rss",
       "document_title": "Building In Public: How to Get Your First 100/1,000/10,000 Users"
@@ -11859,6 +12035,7 @@
       "tools": [
         "Linear"
       ],
+      "collection_mode": "monitored",
       "source_name": "Irrational Exuberance (Will Larson)",
       "source_family": "rss",
       "document_title": "Trying the Software Factory pattern."
@@ -11889,6 +12066,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Shipping a 2.0: redesigning a ten-year-old product one milestone at a time | Nicolas Toulemont"
@@ -11923,6 +12101,7 @@
         "ReviewHog",
         "Codex"
       ],
+      "collection_mode": "monitored",
       "source_name": "PostHog Blog",
       "source_family": "rss",
       "document_title": "6-7 loops we use every day to make PostHog self-driving"
@@ -11960,6 +12139,7 @@
         "scikit-learn",
         "python-dotenv"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Build a Self-Evaluating AI System: Automated Testing and Evaluation Pipelines for LLM Applications"
@@ -11994,6 +12174,7 @@
         "Claude Desktop",
         "Postgres"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Team-Shared MCP Context Store: Tradeoffs and Setup"
@@ -12029,6 +12210,7 @@
         "Storybook",
         "Figma"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "christinevall/ds-base-ui — Playground repo for designers learning AI design system workflows: a small, real design system on Base UI and React, in Storybook and mirrored to Figma."
@@ -12063,6 +12245,7 @@
         "Herdr",
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "boadij/pi-herdsman — Asynchronous subagents and multi-agent orchestration for the Pi coding agent. Delegate background tasks, coordinate AI agent swarms and manage parallel development across Git work"
@@ -12093,6 +12276,7 @@
       "reported_outcome": null,
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "AI Agents in CI/CD: Security, Robustness, and Productivity | Andre Lustosa"
@@ -12125,6 +12309,7 @@
       "tools": [
         "Redocly CLI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Generate realistic Arazzo workflows with AI | Redocly"
@@ -12157,6 +12342,7 @@
       "tools": [
         "Qwen3-1.7B"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Three ways to put a small model into production | distil labs"
@@ -12190,6 +12376,7 @@
         "Slack",
         "Cosmos"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How a two-person engineering team handled 6× more product feedback and kept shipping | Augment Code"
@@ -12222,6 +12409,7 @@
       "tools": [
         "config-drift-checker"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "jameskomo/config-drift-checker — CI for your coding-agent setup (CLAUDE.md, skills, hooks): pinned baselines, a canary on every Claude Code release, model and version matrix, context-cost drift, self-"
@@ -12255,6 +12443,7 @@
         "GitHub Actions",
         "TestSprite"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Decide What to Regression-Test When Your App Ships Daily | TestSprite"
@@ -12288,6 +12477,7 @@
         "Claude Code",
         "Arnold"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How I Shipped to Production at Remote Without Being an Engineer | Remote"
@@ -12324,6 +12514,7 @@
         "Trello",
         "Linear"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How we expose a full project tracker over MCP (so agents can file and close issues) - DEV Community"
@@ -12357,6 +12548,7 @@
         "Claude desktop app",
         "Claude Code CLI"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "20prateeksingh/design-context-for-ai — Turn the product you design for into ready-made context for your AI tools: navigation mapped, key pages captured as editable snapshots, design tokens extracted f"
@@ -12392,6 +12584,7 @@
         "Claude Design",
         "Claude Code"
       ],
+      "collection_mode": "monitored",
       "source_name": "The Product Compass (Pawel Huryn)",
       "source_family": "rss",
       "document_title": "AI Prototyping in 2026: The PM Field Guide"
@@ -12422,6 +12615,7 @@
       "reported_outcome": "Speed followed from that.",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Shared context for AI coding agents | Upsun"
@@ -12456,6 +12650,7 @@
         "Figma",
         "Node"
       ],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Auto-generating Tailwind configs directly from Figma variables in CI"
@@ -12486,6 +12681,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Irrational Exuberance (Will Larson)",
       "source_family": "rss",
       "document_title": "Roadmap decisions rather than dates."
@@ -12516,6 +12712,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Specifying an AI Feature: Acceptance Criteria | rainz.ai"
@@ -12546,6 +12743,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Focused Remote Validation UX Case Study | Metricon"
@@ -12579,6 +12777,7 @@
         "Pydantic AI",
         "Logfire"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Airbnb's three-layer eval workflow with Pydantic AI and Logfire"
@@ -12611,6 +12810,7 @@
       "tools": [
         "HyperProbe"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "HyperProbe: AI On-Call Agent for Production Debugging"
@@ -12644,6 +12844,7 @@
         "Anima",
         "Figma"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Anima Figma Plugin: Design to code in Figma | Anima Help Center"
@@ -12677,6 +12878,7 @@
         "React Native",
         "TypeScript"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Push Notification Application | Salman's Developer Handbook"
@@ -12710,6 +12912,7 @@
         "BlazeMeter",
         "JMeter"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "A Guide to Geolocation Load Testing | Perforce BlazeMeter"
@@ -12740,6 +12943,7 @@
       "reported_outcome": null,
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Where Do AI Agents Fit in CI/CD Pipelines?"
@@ -12773,6 +12977,7 @@
         "Supapool CLI",
         "npm"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Supapool: Real Supabase for parallel coding agents"
@@ -12807,6 +13012,7 @@
         "Python",
         "ast"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Prompt Engineering Is Solved—Prompt Management Isn’t | Towards Data Science"
@@ -12840,6 +13046,7 @@
         "npm",
         "TypeScript"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "nicolasestrem/mcp-intermarche-drive — Browser-backed MCP server for Intermarché Drive product search and safe cart management"
@@ -12874,6 +13081,7 @@
         "DuckDB-WASM",
         "Transformers.js"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Agent MCP Studio - Browser-Based MCP Tool Builder"
@@ -12906,6 +13114,7 @@
       "tools": [
         "supaschema"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "What's included - supaschema"
@@ -12938,6 +13147,7 @@
       "tools": [
         "Screenpipe"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Screenpipe (YC S26) – Record how you work and turn that into agents"
@@ -12972,6 +13182,7 @@
         "OpenAiProvider",
         "Zod"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "AG2B – Client-Side AI Agent Runtime in the Browser"
@@ -13006,6 +13217,7 @@
         "Codex",
         "Claude"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: CodeAlmanac – Karpathy-style codebase wiki from your conversations"
@@ -13038,6 +13250,7 @@
       "tools": [
         "Shikigami"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Shikigami, run AI coding agents in parallel, each in a Git worktree"
@@ -13068,6 +13281,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Debugging Apps: A Practical React Native Guide | RapidNative"
@@ -13101,6 +13315,7 @@
         "Style Dictionary",
         "Node"
       ],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Generating Fluid Typography CSS Clamps from Static JSON Variables"
@@ -13134,6 +13349,7 @@
         "Remotion",
         "Bun"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Product demo videos from your changelog · ReDock"
@@ -13168,6 +13384,7 @@
         "GitHub",
         "CI/CD"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Product development lifecycle metrics: what to measure across product, design, and engineering"
@@ -13201,6 +13418,7 @@
         "SDKs",
         "OTel"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Agnost AI (YC S26) – Extract user feedback from agent conversations"
@@ -13234,6 +13452,7 @@
         "Figma",
         "Style Dictionary"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "dobzha/dobzha-storybook-ds-skill — Storybook design system Claude Skill — component scaffolding, codebase audits, Figma token sync, and enforced source-of-truth token mapping (React + TypeScript, fram"
@@ -13267,6 +13486,7 @@
         "Storybook",
         "Figma"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "dobzha/dobzha-storybook-ds-skill — Storybook design system Claude Skill — component scaffolding, codebase audits, Figma token sync, and enforced source-of-truth token mapping (React + TypeScript, fram"
@@ -13300,6 +13520,7 @@
         "moo",
         "git"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - heyito/moo: Git versions files. moo versions the machine."
@@ -13332,6 +13553,7 @@
       "tools": [
         "SkillMD"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "SKILL.md Format Reference: Fields and Lint Rules · SkillMD"
@@ -13364,6 +13586,7 @@
       "tools": [
         "supaschema"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "check - supaschema"
@@ -13394,6 +13617,7 @@
       "reported_outcome": null,
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "The eval-first PRD: why your spec should include test cases on day one | SFAI Labs"
@@ -13426,6 +13650,7 @@
       "tools": [
         "Playground"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Open-source sandbox for your product team | Hacker News"
@@ -13458,6 +13683,7 @@
       "tools": [
         "Noa"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "simota/Noa — Terminal for running coding agents in parallel: Claude Code, Codex and agy in their own git worktrees, the ones waiting on you on top, and separate agents review and verify a change befor"
@@ -13488,6 +13714,7 @@
       "reported_outcome": "increased the share of AI-only ERs by 14.7 percentage points compared to an iterative single-model workflow",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Multi-LLM Persona Generation for Virtual Focus Groups in Software Engineering: A Controlled, Multi-domain Study of Emotional Requirements Elicitation"
@@ -13522,6 +13749,7 @@
         "fake-clock",
         "SeededRNG"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How I test a game engine deterministically: fake clocks, seeded RNG, and golden schedules"
@@ -13555,6 +13783,7 @@
         "autofit2",
         "sentence-transformers"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - neospe/autofit2: Few-shot text classification in 50+ languages that detects and removes shortcuts the model learned. SetFit, Sentence Transformers, one JSON config"
@@ -13585,6 +13814,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "From Conversation to a Working Web App · SayCraft"
@@ -13619,6 +13849,7 @@
         "Claude Code",
         "Opus 4.8"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: eBook to audiobook narration with realistic AI voices"
@@ -13649,6 +13880,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Determinism in League of Legends: Implementation | Riot Games"
@@ -13686,6 +13918,7 @@
         "Great Question",
         "BuildBetter"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How we built an agent that turns customer feedback into shipped fixes"
@@ -13720,6 +13953,7 @@
         "Docker",
         "PostgreSQL"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - wolfoo2931/linkedrecords: A BaaS (Backend-as-a-Service) solution for web applications, inspired by the flexible nature of triplestores. Featuring real-time collaboration and serverless authorization 🔐"
@@ -13750,6 +13984,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Who Here Has Worked with Legacy? The Longer You Wait, the Worse It Gets"
@@ -13782,6 +14017,7 @@
       "tools": [
         "Zeplin"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Getting started with Approvals | Zeplin Help Center"
@@ -13814,6 +14050,7 @@
       "tools": [
         "Snyk"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Overview | Scan, fix, and prevent | Snyk User Docs"
@@ -13846,6 +14083,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: I am running 3 coding agents non-stop over the last 3 days. Here is how"
@@ -13878,6 +14116,7 @@
       "tools": [
         "skillscore"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "skillscore | Dart package"
@@ -13911,6 +14150,7 @@
         "Figma",
         "QML"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Introducing Qt's Figma Design System Extraction Skills for Developers"
@@ -13941,6 +14181,7 @@
       "reported_outcome": "around two thousand passing tests",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "A Month Building the Nova Programming Language with Claude Code: Where Autonomous Agents Break — Nova Blog"
@@ -13971,6 +14212,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Strangler Fig Pattern - Azure Architecture Center | Microsoft Learn"
@@ -14006,6 +14248,7 @@
         "CLI",
         "MCP"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Task tracker for coordinating multiple AI coding agents — Stuart Jeff"
@@ -14036,6 +14279,7 @@
       "reported_outcome": null,
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "How we're using Gemini Embeddings to build a smarter, community-driven feed on DEV"
@@ -14068,6 +14312,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Superset (YC P26) – IDE for the agents era"
@@ -14100,6 +14345,7 @@
       "tools": [
         "Reqflo"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "From OpenAPI spec to executable runbook in four steps - Reqflo"
@@ -14132,6 +14378,7 @@
       "tools": [
         "Haystack"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Haystack: let your agent see what it really changed"
@@ -14168,6 +14415,7 @@
         "Gemini CLI",
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "alamops/agetor — The harness orchestrator — a local-first kanban for running Claude Code, Codex, and other CLI coding agents in parallel, each in its own git worktree."
@@ -14202,6 +14450,7 @@
         "Google Doc",
         "Slack"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "A playbook to run an agent Build Club | DataRobot Blog"
@@ -14232,6 +14481,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design Review Process That Catches UI Bugs | OverlayQA"
@@ -14268,6 +14518,7 @@
         "Netlify",
         "Vite"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Code as a Design Material - Kyle Mayne"
@@ -14298,6 +14549,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Build a Brand Identity File for Your AI Agent: The Interview Method | MindStudio"
@@ -14328,6 +14580,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "d0whc3r/spec-kit-product — Generates PRFAQ, Lean PRD, stakeholder summaries, and technical designs from engineering specs"
@@ -14360,6 +14613,7 @@
       "tools": [
         "skill-linter"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "docs: README rewrite with sample run output + proposed CI workflow · ca1ecc5 · Teryslim/boltbook-skill-linter"
@@ -14390,6 +14644,7 @@
       "reported_outcome": "+21.90% retention rate",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Bringing an Industrial Cable Catalog to Mobile and Web — Juan Ayala"
@@ -14423,6 +14678,7 @@
         "Git",
         "Nimbalyst"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - nimbalyst/nimbalyst: Nimbalyst - The open-source visual workspace for Claude Code, Codex, and OpenCode. Run multiple coding agents in parallel, edit their work visually in markdown, mockups, and diagrams, and track tasks. Free, MIT-licensed desktop app for macOS, Windows, Linux, with mobile"
@@ -14455,6 +14711,7 @@
       "tools": [
         "GitHub"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building a new product design workflow"
@@ -14489,6 +14746,7 @@
         "DuckDB-WASM",
         "Transformers.js"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Agent MCP Studio – build multi-agent MCP systems in a browser tab"
@@ -14521,6 +14779,7 @@
       "tools": [
         "@redocly/cli"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "API contract testing from OpenAPI using Arazzo | Redocly"
@@ -14554,6 +14813,7 @@
         "Git",
         "Hermes Agent"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "hotcode-dev/zerofactory — Autonomous multi-agent software factory with parallel task dispatch, Kanban pipeline, isolated Git worktrees, and automated code review."
@@ -14591,6 +14851,7 @@
         "VoiceOver",
         "TalkBack"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "mrKanoh/wcag-accessibility-audit-skill — Claude Code skill for WCAG 2.1/2.2 accessibility reviews, remediation guidance, ARIA patterns, and manual test planning. English/Spanish."
@@ -14621,6 +14882,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.85,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Calibre-Labs/reforge-ai-evals — Open-source AI evals toolkit: skills that guide AI coding agents to write eval rubrics, eval datasets (User Input Grid), trace codes, code evaluators and LLM-as-a-judge"
@@ -14651,6 +14913,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Calibre-Labs/reforge-ai-evals — Open-source AI evals toolkit: skills that guide AI coding agents to write eval rubrics, eval datasets (User Input Grid), trace codes, code evaluators and LLM-as-a-judge"
@@ -14686,6 +14949,7 @@
         "npm",
         "Playwright"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - cashew-labs/libretto: The AI toolkit for building reliable browser automations"
@@ -14716,6 +14980,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Why Vibe Coding Fails | Hacker News"
@@ -14749,6 +15014,7 @@
         "Node",
         "designlang"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "Manavarya09/design-extract — Extract any website's complete design system with one command. DTCG tokens, semantic+primitive+composite, MCP server for Claude Code/Cursor/Windsurf, multi-platform emitte"
@@ -14779,6 +15045,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Manufacturing Product Catalogue Websites: How to Get It Right | Rudo"
@@ -14812,6 +15079,7 @@
         "Trigger.dev",
         "Arize"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building a Robust, Redundant Editorial Agent Team | Corvo Labs Blog"
@@ -14844,6 +15112,7 @@
       "tools": [
         "Claude Skills"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "10 Best AI Tools for Design Systems Automation 2026"
@@ -14877,6 +15146,7 @@
         "WebGPU",
         "@huggingface/transformers"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - kessler/gemma-gem: Gemma Gem runs Google&#39;s Gemma 4 model entirely on-device via WebGPU — no API keys, no cloud, no data leaving your machine."
@@ -14909,6 +15179,7 @@
       "tools": [
         "repo-autopilot"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "bkmashiro/repo-autopilot"
@@ -14941,6 +15212,7 @@
       "tools": [
         "figma-kiwi-protocol"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - allan-simon/figma-kiwi-protocol: MCP/Skills/CLI/libs to Decode Figma&#39;s binary Kiwi wire protocol:  extract scenegraph, SVGs, and CSS from WebSocket frames, bypassing REST API rate limits."
@@ -14975,6 +15247,7 @@
         "OpenAI Codex",
         "Google Gemini CLI"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "mantacron/manta — 20 AI agents in your git workflow. Secrets, injection flaws and unsafe migrations are blocked at commit; performance, coverage and the rest are reviewed at push. Research → Plan → Im"
@@ -15005,6 +15278,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "From engineering practice to training data: a systematic method for automatically generating SFT data in AI engineering | Hualin Luan"
@@ -15038,6 +15312,7 @@
         "Jira",
         "OverlayQA"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Jira + Design QA Integration: The Complete Workflow | OverlayQA"
@@ -15070,6 +15345,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Paseo – Open-source coding agent interface (desktop, mobile, CLI)"
@@ -15104,6 +15380,7 @@
         "Claude Code",
         "Codex"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - patoles/agent-flow: Real-time visualization of Claude Code agent orchestration — see your agents think, branch, and coordinate as they work."
@@ -15140,6 +15417,7 @@
         "Drizzle",
         "Postgres"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Optio – Orchestrate AI coding agents in K8s to go from ticket to PR"
@@ -15172,6 +15450,7 @@
       "tools": [
         "Zowl"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How I generate 40 task PRDs from a single document — Zowl Blog"
@@ -15206,6 +15485,7 @@
         "Docker",
         "SQLite"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Cq – Stack Overflow for AI coding agents"
@@ -15241,6 +15521,7 @@
         "Hermes",
         "SQLite"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - yoloshii/ClawMem: On-device memory layer for AI agents. Claude Code, OpenClaw and Hermes. Hooks + MCP server + hybrid RAG search."
@@ -15275,6 +15556,7 @@
         "OpenLIT",
         "OpenTelemetry"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to monitor LLMs in production with Grafana Cloud,OpenLIT, and OpenTelemetry | Grafana Labs"
@@ -15307,6 +15589,7 @@
       "tools": [
         "ConfigCat"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Canary Releases with Feature Flags: How to Roll Out from 1% to 100% | ConfigCat Blog"
@@ -15337,6 +15620,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Ask HN: How are you doing technical interviews in the age of Claude&#x2F;ChatGPT? | Hacker News"
@@ -15367,6 +15651,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "The 'Feature Fake': Testing Demand Without Wasting Engineering Time — Sense & Respond Learning"
@@ -15404,6 +15689,7 @@
         "Celery",
         "Docker"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Replacing $50k manual forensic audits with a deterministic .py engine | Hacker News"
@@ -15436,6 +15722,7 @@
       "tools": [
         "Claude Code"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Simple plugin to get Claude Code to listen to you"
@@ -15468,6 +15755,7 @@
       "tools": [
         "cicaddy"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to develop agentic workflows in a CI pipeline with cicaddy | Red Hat Developer"
@@ -15500,6 +15788,7 @@
       "tools": [
         "Prism"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Prism (YC P25) – Workspace and API to generate and edit videos"
@@ -15534,6 +15823,7 @@
         "Codex",
         "OpenCode"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "shinpr/nautilus — Repository-based product discovery for Cursor, Codex, and OpenCode. Turn product questions into testable hypotheses, prototypes, and evidence-backed PRDs."
@@ -15568,6 +15858,7 @@
         "Git",
         "git worktrees"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: ChatML - Run Claude Code Parallel Sessions in a Desktop app"
@@ -15603,6 +15894,7 @@
         "tmux",
         "pnpm"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Designing in parallel (or a designer discovers worktrees) — Maximillian Piras"
@@ -15636,6 +15928,7 @@
         "adb",
         "Android Emulator"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Capture and read bug reports  |  Android Studio  |  Android Developers"
@@ -15672,6 +15965,7 @@
         "simctl",
         "WebRTC"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Mobile Dev Without a Desktop: Remote Device Control"
@@ -15705,6 +15999,7 @@
         "Docker",
         "LLM judge"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - foundatron/octopusgarden: A Dark Software factory"
@@ -15739,6 +16034,7 @@
         "Cowork",
         "Claude Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Improving skill-creator: Test, measure, and refine Agent Skills | Claude by Anthropic"
@@ -15773,6 +16069,7 @@
         "Playwright",
         "GitHub Actions"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Shipyard | How to automate visual diffs for PRs with Claude Code, Playwright, and GitHub Actions"
@@ -15807,6 +16104,7 @@
         "HubSpot",
         "Peakflo"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: 20x – Open-source agent orchestrator for Linear/HubSpot tasks"
@@ -15839,6 +16137,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: 20x – Open-source agent orchestrator for Linear/HubSpot tasks"
@@ -15869,6 +16168,7 @@
       "reported_outcome": "reducing platform migration effort by 80–90%",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How we built a custom CI/CD for flexibility and vendor independence - Enliven Systems"
@@ -15899,6 +16199,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "LazyGravity – I made my phone control Antigravity so I never leave bed | Hacker News"
@@ -15931,6 +16232,7 @@
       "tools": [
         "Emdash"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Emdash – Open-source agentic development environment"
@@ -15968,6 +16270,7 @@
         "Airtable",
         "Jira"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Competitor Feature Tracking Automation With Visualping"
@@ -16001,6 +16304,7 @@
         "Weaviate",
         "query-agent-benchmarking"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - weaviate/query-agent-benchmarking: Tools for various benchmarking scenarios of Weaviate&#39;s Query Agent."
@@ -16034,6 +16338,7 @@
         "Replay Figma Plugin",
         "Replay Headless API"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Automate Design Token Extraction from Figma Using Replay | Replay Blog"
@@ -16064,6 +16369,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Metric Trees for Product Teams: From HEART to AARRR and Beyond - KPI Tree"
@@ -16097,6 +16403,7 @@
         "Rust",
         "Amp Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building Sema: A Lisp with LLM Primitives, Built with AI Agents - Helge Sverre"
@@ -16129,6 +16436,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How I develop multiple features at once with AI agents and git worktrees | Peter Fulop"
@@ -16159,6 +16467,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Medium"
@@ -16191,6 +16500,7 @@
       "tools": [
         "Protodash"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Deep: How Stripe builds prototypes in the browser"
@@ -16223,6 +16533,7 @@
       "tools": [
         "claudelint"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "pdugan20/claudelint — A linter for Claude Code projects. Validates CLAUDE.md files, skills, settings, hooks, MCP servers, and plugins."
@@ -16256,6 +16567,7 @@
         "Arazzo",
         "OpenAPI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Designing with workflows: Using Arazzo and OpenAPI for better API collaboration - Speaker Deck"
@@ -16289,6 +16601,7 @@
         "Cursor",
         "V0"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building Earmark: How a Two-Person Team Turned Meetings into Finished Work"
@@ -16321,6 +16634,7 @@
       "tools": [
         "issy"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Introducing issy: AI-native Issue Tracking | Michael Tromba"
@@ -16356,6 +16670,7 @@
         "Codex CLI",
         "BEADS"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - dsifry/metaswarm: A self-improving multi-agent orchestration framework for Claude Code, Gemini CLI, and Codex CLI — 18 agents, 13 skills, 15 commands, TDD enforcement, quality gates, spec-driven development"
@@ -16388,6 +16703,7 @@
       "tools": [
         "MCPJam"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Playground to Test Skills and MCP"
@@ -16422,6 +16738,7 @@
         "OpenAI ChatGPT",
         "Google Gemini"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Evaluating the Effectiveness of AI-Generated Test Cases for Industrial Applications"
@@ -16455,6 +16772,7 @@
         "Google Chrome",
         "Microsoft Edge"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "The client-side AI stack  |  web.dev"
@@ -16490,6 +16808,7 @@
         "Goose",
         "Visual Studio Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "MCP Apps - Bringing UI Capabilities To MCP Clients | Model Context Protocol Blog"
@@ -16525,6 +16844,7 @@
         "React",
         "Tailwind CSS"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - vibeflowing-inc/vibe_figma: Figma to React Converter"
@@ -16559,6 +16879,7 @@
         "React",
         "Tailwind CSS"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - vibeflowing-inc/vibe_figma: Figma to React Converter"
@@ -16591,6 +16912,7 @@
       "tools": [
         "SEOmator"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "seo-skills/seo-audit-skill — A comprehensive SEO audit command-line tool with 332 audit rules across 20 categories. Analyze any website for SEO best practices, Core Web Vitals, security headers, struc"
@@ -16623,6 +16945,7 @@
       "tools": [
         "Node.js"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "albertsikkema/figma-make-extractor — Extract source code, design tokens, and assets from Figma Make (.make) files"
@@ -16656,6 +16979,7 @@
         "Node.js",
         "npm"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "albertsikkema/figma-make-extractor — Extract source code, design tokens, and assets from Figma Make (.make) files"
@@ -16690,6 +17014,7 @@
         "Cursor",
         "Mintlify"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Ultimate Guide to Automating Design System Updates | UXPin"
@@ -16722,6 +17047,7 @@
       "tools": [
         "BrowserStack App Automate"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Perform Network Simulation on Real Devices | BrowserStack"
@@ -16754,6 +17080,7 @@
       "tools": [
         "BrowserStack App Automate"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Perform Network Simulation on Real Devices | BrowserStack"
@@ -16786,6 +17113,7 @@
       "tools": [
         "Claude Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Executable Markdown files with Unix pipes | Hacker News"
@@ -16821,6 +17149,7 @@
         "Playwright",
         "Puppeteer"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Geolocation and Timezone Testing"
@@ -16854,6 +17183,7 @@
         "Azul Code Inventory",
         "OpenRewrite"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Automate Safe Removal of Unused Code - Azul | Better Java Performance, Superior Java Support"
@@ -16884,6 +17214,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Kurisu – Statistical dashboard in a single HTML file"
@@ -16914,6 +17245,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Symbolic Circuit Distillation: prove program to LLM circuit equivalence"
@@ -16947,6 +17279,7 @@
         "Git",
         "Agentastic.dev"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Agentastic.dev is Ghostty and Git worktrees = multi-agent CC/Codex IDE"
@@ -16979,6 +17312,7 @@
       "tools": [
         "Superset"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Superset – Terminal to run 10 parallel coding agents"
@@ -17011,6 +17345,7 @@
       "tools": [
         "Superset"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Superset – Terminal to run 10 parallel coding agents"
@@ -17047,6 +17382,7 @@
         "PostgreSQL",
         "GitHub"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Chart Preview – Preview environments for Helm charts on every PR | Hacker News"
@@ -17077,6 +17413,7 @@
       "reported_outcome": "a more efficient team, better shared skills, and an enriched work environment",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Coding Dojos: The Underrated Workshop That Actually Transforms Development Teams | by Bertrand Magnien | Accor - Tech & Digital | Medium"
@@ -17112,6 +17449,7 @@
         "Cursor",
         "GitHub Actions"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Ask HN: How are you LLM-coding in an established code base?"
@@ -17147,6 +17485,7 @@
         "Playwright",
         "Jupyter"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Launch HN: BrowserBook (YC F24) – IDE for deterministic browser automation | Hacker News"
@@ -17180,6 +17519,7 @@
         "Open Policy Agent",
         "Rego"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Cupcake – Better performance and security for coding agents (via OPA)"
@@ -17210,6 +17550,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Superset – Run 10 parallel coding agents on your machine"
@@ -17243,6 +17584,7 @@
         "adb",
         "BridgeLink"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "From Office-Bound Devices to Global Access: The BridgeLink Story · Case files"
@@ -17275,6 +17617,7 @@
       "tools": [
         "InjectionNext"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Medium"
@@ -17305,6 +17648,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Cancer diagnosis makes for an interesting RL environment for LLMs | Hacker News"
@@ -17338,6 +17682,7 @@
         "Claude",
         "GitHub Actions"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Why AI code fails differently: What I learned talking to 200 engineering teams | Hacker News"
@@ -17370,6 +17715,7 @@
       "tools": [
         "Liquibase Secure"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Change Automation: Technical Overview | Liquibase"
@@ -17402,6 +17748,7 @@
       "tools": [
         "Propolis"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Launch HN: Propolis (YC X25) – Browser agents that QA your web app autonomously"
@@ -17434,6 +17781,7 @@
       "tools": [
         "Figma Design Extractor"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "hellenic-development/figma-extractor — Figma Design Extractor - Extract design tokens and specifications from Figma files as markdown with CSS variables for easy AI-powered implementation."
@@ -17464,6 +17812,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Engineering a Scalable Prompt Library: From Architecture to Code | Paul Serban"
@@ -17494,6 +17843,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Testing Geo-Based Applications: A Developer’s Guide - Nixcoders"
@@ -17527,6 +17877,7 @@
         "Slack",
         "GitHub"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "dx-corp/agent-pm — Agent PM: OpenAI Agents-powered product management orchestrator with automated PRDs, tickets, and comms."
@@ -17560,6 +17911,7 @@
         "GitHub AutoMaintainer",
         "Homebrew"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "I've created an automated Github Maintainer - DEV Community"
@@ -17592,6 +17944,7 @@
       "tools": [
         "Git"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "lulu-sk/CodexFlow — CodexFlow is a unified desktop workbench for AI coding agents (Codex/Claude/Gemini/Antigravity/Grok Build) across Windows and WSL. Organize chats by project, run parallel tasks via"
@@ -17624,6 +17977,7 @@
       "tools": [
         "Pluqqy"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Pluqqy – Terminal based context management tool for AI coding"
@@ -17657,6 +18011,7 @@
         "Arazzo Engine",
         "arazzo-generator"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building Reliable API Workflows with Arazzo"
@@ -17689,6 +18044,7 @@
       "tools": [
         "vue-markdown-render"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Progressive Mermaid and streaming diff code blocks – 100x faster render | Hacker News"
@@ -17721,6 +18077,7 @@
       "tools": [
         "MoAI ADK"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "modu-ai/moai-adk — Agentic development kit for Claude Code — one moai skill runs plan → implement → verify → independent review → land. NeXT-Flow card ledger, parallel lanes in git worktrees, safety h"
@@ -17754,6 +18111,7 @@
         "Claude Code",
         "MoAI ADK"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "modu-ai/moai-adk — Agentic development kit for Claude Code — one moai skill runs plan → implement → verify → independent review → land. NeXT-Flow card ledger, parallel lanes in git worktrees, safety h"
@@ -17786,6 +18144,7 @@
       "tools": [
         "Bitbucket Pipelines"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "1 Billion Build Minutes Later: How we reinvented CI/CD at Atlassian - Inside Atlassian"
@@ -17820,6 +18179,7 @@
         "fast-check",
         "node:assert"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Finding Bugs in a Coding Agent with Lightweight DST"
@@ -17852,6 +18212,7 @@
       "tools": [
         "Notion"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How we do product discovery at Swarmia | Swarmia"
@@ -17884,6 +18245,7 @@
       "tools": [
         "Builder Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Production-grade AI Prototyping"
@@ -17916,6 +18278,7 @@
       "tools": [
         "Skilfut"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Skilfut – 138 UI components to help devs build faster and prettier"
@@ -17946,6 +18309,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How I use a metrics tree to align, prioritize, and track progress - LogRocket Blog"
@@ -17979,6 +18343,7 @@
         "Git",
         "Go"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Search code, repositories, users, issues, pull requests..."
@@ -18011,6 +18376,7 @@
       "tools": [
         "GitHub Actions"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Shift-left DevSecOps with GitHub Actions - Donny Schreiber"
@@ -18045,6 +18411,7 @@
         "GitHub",
         "Docker"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Gensee – Free AI Agent Optimization and Deployment"
@@ -18078,6 +18445,7 @@
         "GitHub",
         "Docker"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Gensee – Free AI Agent Optimization and Deployment"
@@ -18108,6 +18476,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "From Prompts to Templates: A Systematic Prompt Template Analysis for Real-world LLMapps | Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering"
@@ -18142,6 +18511,7 @@
         "GitHub Copilot",
         "Playwright"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "From Manual Testing to AI-Generated Automation"
@@ -18175,6 +18545,7 @@
         "ADB",
         "Android Debug Bridge"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Get Android & iOS Device Logs (ADB Logcat, Xcode Console, Log Apps)"
@@ -18207,6 +18578,7 @@
       "tools": [
         "Vibe Kanban"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Vibe Kanban – Kanban board to manage your AI coding agents"
@@ -18239,6 +18611,7 @@
       "tools": [
         "figtree-cli"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "tortastudios/figtree-cli — Extract design tokens from Figma and convert them into code without plugins or Dev Mode required."
@@ -18271,6 +18644,7 @@
       "tools": [
         "Claude Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How we're shipping faster with Claude Code and Git Worktrees | Blog | incident.io"
@@ -18303,6 +18677,7 @@
       "tools": [
         "Atlas"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "What Are Changesets in Atlas? | Atlas"
@@ -18335,6 +18710,7 @@
       "tools": [
         "feature flags"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Progressive rollouts: Gradual feature releases"
@@ -18367,6 +18743,7 @@
       "tools": [
         "SonarQube"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Refactoring cross-project code duplication in an industrial software product line: A case study from RDW"
@@ -18403,6 +18780,7 @@
         "Humanloop",
         "Braintrust"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Ask HN: What tools are you using for AI evals? Everything feels half-baked"
@@ -18436,6 +18814,7 @@
         "Python",
         "Claude Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "This Python script analyzes your local Claude Code conversation logs to track token usage, costs, and provide detailed breakdowns by model and time period (7/30/60 days), automatically exporting data to timestamped CSV files for   historical tracking. Since Claude Code may purge local logs after an "
@@ -18468,6 +18847,7 @@
       "tools": [
         "Posthog"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How we separate deploy and release · Resend"
@@ -18501,6 +18881,7 @@
         "Google’s App Engine",
         "MaxMind’s GeoLite2 database"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How M-Lab Determines User Location and Selects Servers - M-Lab"
@@ -18535,6 +18916,7 @@
         "Asyncio",
         "Temporal"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "mcp-agent/examples/mcp_agent_server at main · lastmile-ai/mcp-agent"
@@ -18567,6 +18949,7 @@
       "tools": [
         "Opusense AI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Launch HN: Opusense (YC P25) – AI assistant for construction inspectors on site | Hacker News"
@@ -18603,6 +18986,7 @@
         "Cloudflare Worker",
         "Nuxt3"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: What Would Paul Graham Write? An experiment in personality extension"
@@ -18635,6 +19019,7 @@
       "tools": [
         "wispbit"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Build your own AI code reviewer | Hacker News"
@@ -18668,6 +19053,7 @@
         "CircleCI",
         "IDE with MCP support"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Use AI to resolve CI test failures with zero guesswork - CircleCI"
@@ -18698,6 +19084,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Strangler pattern implementation for safe microservices transition - CircleCI"
@@ -18733,6 +19120,7 @@
         "Cline",
         "Playwright"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Web-eval-agent – Let the coding agent debug itself"
@@ -18769,6 +19157,7 @@
         "Cline",
         "Windsurf"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Web-eval-agent – Let the coding agent debug itself"
@@ -18803,6 +19192,7 @@
         "Claude",
         "Gemini"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Lessons Learned Writing a Book Collaboratively with LLMs | Hacker News"
@@ -18835,6 +19225,7 @@
       "tools": [
         "@rivet-dev/agentos"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - rivet-dev/agentos: Tiny, fast, Linux-compatible sandboxes. Powered by WebAssembly."
@@ -18870,6 +19261,7 @@
         "pnpm",
         "cargo"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - rivet-dev/agentos: Tiny, fast, Linux-compatible sandboxes. Powered by WebAssembly."
@@ -18902,6 +19294,7 @@
       "tools": [
         "stale"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "5 GitHub Actions every maintainer needs to know - The GitHub Blog"
@@ -18935,6 +19328,7 @@
         "orra",
         "Node.js"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - orra-dev/agent-fragile-to-prod-guide: Guide: from fragile multi-agent app to prod ready with orra - code and resources."
@@ -18965,6 +19359,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Prompt Management from First Principles - Arize AI"
@@ -18997,6 +19392,7 @@
       "tools": [
         "subl"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hacker News (Algolia Search)",
       "source_family": "hacker_news",
       "document_title": "Show HN: Open-source LLM observability tool for lazy devs"
@@ -19031,6 +19427,7 @@
         "Builder Code",
         "VS Code"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Visual Copilot - The Best Figma to Code Plugin"
@@ -19066,6 +19463,7 @@
         "Figma",
         "VS Code"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Visual Copilot - The Best Figma to Code Plugin"
@@ -19096,6 +19494,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Unmoderated Usability Testing Guide: Tools, Steps & Insights"
@@ -19130,6 +19529,7 @@
         "ONNX Runtime Web",
         "WebGPU"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - tantara/transformers.js-chrome: Chrome extension for running Generative AI in your browser locally"
@@ -19164,6 +19564,7 @@
         "Python",
         "Ruby on Rails"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "codeforamerica/asap_pdf — This app helps you to manage your PDF accessibility audit workflows."
@@ -19198,6 +19599,7 @@
         "Node.js",
         "Google Chrome"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "JustasMonkev/mcp-accessibility-scanner — An MCP (Model Context Protocol) server for performing accessibility audits on webpages using axe-core."
@@ -19232,6 +19634,7 @@
         "Lovable",
         "Figma"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Turn Figma into working apps without coding (Designer –> Production)"
@@ -19266,6 +19669,7 @@
         "hypermod.io",
         "codemod.com"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Refactoring with Codemods to Automate API Changes"
@@ -19300,6 +19704,7 @@
         "WebAssembly",
         "WebGPU"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Build a local and offline-capable chatbot with WebLLM  |  web.dev"
@@ -19333,6 +19738,7 @@
         "Dembrandt",
         "Playwright"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Blackpaper: Dembrandt - Automated Design Token Extraction from Websites | Open Source CLI"
@@ -19368,6 +19774,7 @@
         "PIL",
         "Pytest-xdist"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Screenshot testing as a multi-aspect type of automated dynamic verification for web applications"
@@ -19400,6 +19807,7 @@
       "tools": [
         "Multi-Agent ChatLab"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Helping Multi-Agent AI Experimentation — Benjamin Tseng"
@@ -19430,6 +19838,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design Token-Based UI Architecture"
@@ -19462,6 +19871,7 @@
       "tools": [
         "GitLab CI/CD"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Empowering Developers with Self-Serve GitLab CI/CD Templates"
@@ -19495,6 +19905,7 @@
         "BEAM",
         "Erlang"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "When I worked at Discord, we used BEAM hot code loading pretty extensively, buil... | Hacker News"
@@ -19527,6 +19938,7 @@
       "tools": [
         "React"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Workshops and research streamlined sales tools and reduce 90% printing costs. — Duncan Nguyen"
@@ -19560,6 +19972,7 @@
         "Hephaestus",
         "large language models"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building AI Agents to Automate Software Test Case Creation | NVIDIA Technical Blog"
@@ -19593,6 +20006,7 @@
         "Hephaestus",
         "large language models"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building AI Agents to Automate Software Test Case Creation | NVIDIA Technical Blog"
@@ -19623,6 +20037,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Managing Approved Materials List with designers | Community"
@@ -19653,6 +20068,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Applying SOLID principles for the refactoring of legacy code: An experience report"
@@ -19683,6 +20099,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Product Discovery Series (I): How we developed our Product Discovery Framework at Adevinta Spain"
@@ -19717,6 +20134,7 @@
         "Make.com",
         "Notion"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: AI as a Mini-Product Manager | Hacker News"
@@ -19749,6 +20167,7 @@
       "tools": [
         "PR Agent"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Open-source pull request review agent | Hacker News"
@@ -19779,6 +20198,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Launch HN: Hamming (YC S24) – Automated Testing for Voice Agents | Hacker News"
@@ -19812,6 +20232,7 @@
         "CatalogBank dataset",
         "DocumentLabeler annotation tool"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "CatalogBank: A Structured and Interoperable Catalog Dataset with a Semi-Automatic Annotation Tool DocumentLabeler for Engineering System Design - Personal Website"
@@ -19845,6 +20266,7 @@
         "Quant Ranger",
         "GitHub Actions"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How QuantCo automatically keeps hundreds of repositories up-to-date | QuantCo Engineering Blog"
@@ -19882,6 +20304,7 @@
         "Logcat",
         "Compose Live Edit"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Android Developers Blog: Android Device Streaming, powered by Firebase, is now in Beta"
@@ -19912,6 +20335,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Getting user feedback at every stage of the design process"
@@ -19944,6 +20368,7 @@
       "tools": [
         "Jam"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Browser debugging tool an ex-Cloudflare team has been building for 4yrs | Hacker News"
@@ -19976,6 +20401,7 @@
       "tools": [
         "Semgrep"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - patched-codes/patchwork: Agentic AI framework for enterprise workflow automation."
@@ -20009,6 +20435,7 @@
         "Selenium",
         "OpenAI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - thetaris/testup-ai-driver"
@@ -20042,6 +20469,7 @@
         "Selenium",
         "OpenAI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - thetaris/testup-ai-driver"
@@ -20076,6 +20504,7 @@
         "OpenAI API",
         "GitHub"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - CaptureFlow/captureflow-py: CaptureFlow - LLM-powered code maintenance that delivers reliable results."
@@ -20108,6 +20537,7 @@
       "tools": [
         "ragas"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - vibrantlabsai/ragas: Supercharge Your LLM Application Evaluations 🚀"
@@ -20145,6 +20575,7 @@
         "Apple Reminders",
         "iCloud"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "ReminderSync for Obsidian — Markdown tasks in Apple Reminders"
@@ -20178,6 +20609,7 @@
         "Playwright",
         "Skyvern"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - Skyvern-AI/skyvern: Automate browser based workflows with AI"
@@ -20211,6 +20643,7 @@
         "FoundationDB",
         "Antithesis"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Deterministic Simulation Testing for Our Entire SaaS - WarpStream"
@@ -20241,6 +20674,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Fix a Bug: Tests, Hypotheses, Timeboxes"
@@ -20271,6 +20705,7 @@
       "reported_outcome": "helped us to gain insights more quickly from our audiences",
       "extraction_confidence": 1,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "The ABC's Playbook for Unmoderated Testing - ABC"
@@ -20303,6 +20738,7 @@
       "tools": [
         "FigJam"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How we engineer feedback at Figma with eng crits | Tech Report"
@@ -20337,6 +20773,7 @@
         "Tree-sitter",
         "LSP"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Leaping – Open-source debugging with LLMs | Hacker News"
@@ -20370,6 +20807,7 @@
         "bd tail",
         "Capture SDK"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "bd tail: magical real-time streaming of device telemetry - bitdrift Blog"
@@ -20400,6 +20838,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design Token Governance for Multi-Brand Platforms"
@@ -20430,6 +20869,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Unveiling the Life Cycle of User Feedback: Best Practices from Software Practitioners | Proceedings of the IEEE/ACM 46th International Conference on Software Engineering"
@@ -20463,6 +20903,7 @@
         "Miro",
         "Trello"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Research Synthesis - Tanzu"
@@ -20497,6 +20938,7 @@
         "YOLO-based granular analysis model",
         "CNN-based design comparison model"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "An Ensemble Approach for Visual Testing of Web Applications"
@@ -20527,6 +20969,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Logging on Embedded Devices | Interrupt"
@@ -20559,6 +21002,7 @@
       "tools": [
         "Slack"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Automate user feedback collection"
@@ -20591,6 +21035,7 @@
       "tools": [
         "AutoGen Studio"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "AutoGen Studio: Interactively Explore Multi-Agent Workflows | AutoGen 0.2"
@@ -20621,6 +21066,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Embracing the Strangler Fig pattern for legacy modernization [Part one] | Thoughtworks"
@@ -20654,6 +21100,7 @@
         "logkitten",
         "Node.js"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "wix-incubator/logkitten"
@@ -20686,6 +21133,7 @@
       "tools": [
         "Figma"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Synthesizing Tools For Auditing Accessibility"
@@ -20716,6 +21164,7 @@
       "reported_outcome": "by tuning only 0.5% additional parameters, these methods may achieve comparable or higher performance than full fine-tuning",
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "An Empirical Study of Parameter-Efficient Fine-Tuning Methods for Pre-Trained Code Models"
@@ -20746,6 +21195,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "GitHub - langfuse/langfuse: 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud."
@@ -20779,6 +21229,7 @@
         "Android Studio",
         "Kotlin"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Android Developers Blog: Deep dive into Live Edit for Jetpack Compose UI"
@@ -20811,6 +21262,7 @@
       "tools": [
         "Temporal"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Using Temporal to Scale Data Synchronization at PeerDB"
@@ -20843,6 +21295,7 @@
       "tools": [
         "Conveyor"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Conveyor: One-Tool-Fits-All Continuous Software Deployment at Meta | USENIX"
@@ -20876,6 +21329,7 @@
         "Reflect",
         "OpenAI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Reflect – create end-to-end tests using AI prompts | Hacker News"
@@ -20906,6 +21360,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Testing Sites And Apps With Blind Users: A Cheat Sheet — Smashing Magazine"
@@ -20939,6 +21394,7 @@
         "GitHub Actions",
         "OpenAI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "PR Summary using Open AI and Github actions - DEV Community"
@@ -20972,6 +21428,7 @@
         "GitHub Actions",
         "OpenAI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "AI Powered Automatic PR Body Generator - DEV Community"
@@ -21004,6 +21461,7 @@
       "tools": [
         "n8n"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Speeding up the code-test cycle for Java developers | Hacker News"
@@ -21034,6 +21492,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to employ unmoderated usability testing - LogRocket Blog"
@@ -21068,6 +21527,7 @@
         "Microsoft Teams",
         "Microsoft Word"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Leveraging AI to Extract Customer Personas from Real-Life Interviews | drew:ux"
@@ -21102,6 +21562,7 @@
         "Docker",
         "Docker Compose"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Use Docker and NS-3 to Create Realistic Network Simulations | CMU Software Engineering Institute"
@@ -21137,6 +21598,7 @@
         "fly.io",
         "temporal.io"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Serverless CI with Podman, Firecracker, fly.io Machines, and temporal.io - WunderGraph"
@@ -21167,6 +21629,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Launch HN: Vellum (YC W23) – Dev Platform for LLM Apps | Hacker News"
@@ -21197,6 +21660,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Integrating accessibility compliance into your software development process"
@@ -21231,6 +21695,7 @@
         "CLI",
         "Spectral"
       ],
+      "collection_mode": "monitored",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Konfig: A Framework and Toolset for Generating SDKs for Your REST API | Hacker News"
@@ -21261,6 +21726,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "I Lost over $200k | Hacker News"
@@ -21293,6 +21759,7 @@
       "tools": [
         "Figmagic"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "mikaelvesavuori/figmagic — Figmagic is the missing piece between DevOps and design: Generate design tokens, export graphics, and extract design token-driven React components from your Figma documents."
@@ -21325,6 +21792,7 @@
       "tools": [
         "Figmagic"
       ],
+      "collection_mode": "monitored",
       "source_name": "GitHub Repositories & Agent Skills",
       "source_family": "github",
       "document_title": "mikaelvesavuori/figmagic — Figmagic is the missing piece between DevOps and design: Generate design tokens, export graphics, and extract design token-driven React components from your Figma documents."
@@ -21357,6 +21825,7 @@
       "tools": [
         "GitHub App"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Whiteboard — Code review for the 10,000-line PR"
@@ -21390,6 +21859,7 @@
         "Replit Cloud Agents",
         "GitHub"
       ],
+      "collection_mode": "monitored",
       "source_name": "Replit Blog",
       "source_family": "rss",
       "document_title": "Replit Cloud Agents can now review pull requests"
@@ -21423,6 +21893,7 @@
         "GitHub",
         "GitHub Copilot"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Review a pull request and address feedback with an agent"
@@ -21456,6 +21927,7 @@
         "GitLab Duo Code Review",
         "GitLab Duo Security Review"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Review code | The GitLab Handbook"
@@ -21490,6 +21962,7 @@
         "TypeSafe AI Jev",
         "Telegram"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Triage customer feedback and bugs with Jev, Data Tables and Telegram"
@@ -21520,6 +21993,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Merge Request Reviews | The GitLab Handbook"
@@ -21555,6 +22029,7 @@
         "Grafana",
         "Kibana"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Rollout Plan Process for Development | The GitLab Handbook"
@@ -21589,6 +22064,7 @@
         "OpenCode",
         "pushbag"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Send phone notifications from Codex and OpenCode"
@@ -21626,6 +22102,7 @@
         "GitHub",
         "Vercel Sandbox"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Software Factories on Vercel"
@@ -21660,6 +22137,7 @@
         "Figma",
         "JetBrains Connect"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Figma Connect | WebStorm Documentation"
@@ -21692,6 +22170,7 @@
       "tools": [
         "Codex Security"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building security review into your SDLC with Codex Security | OpenAI Developers"
@@ -21724,6 +22203,7 @@
       "tools": [
         "TestMu AI"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Run Live Interactive Testing on Real Devices with TestMu AI"
@@ -21757,6 +22237,7 @@
         "GitHub Actions",
         "coa"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Automate Changelog Videos with GitHub Actions and AI - DEV Community"
@@ -21790,6 +22271,7 @@
         "GitHub",
         "n8n"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Clean up stale GitHub repos, branches and pull requests with GitHub API"
@@ -21826,6 +22308,7 @@
         "jq",
         "curl"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Codex and Pi Phone Notifications with ntfy"
@@ -21858,6 +22341,7 @@
       "tools": [
         "invideo"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Turn release notes or a changelog into a video every week | invideo Docs"
@@ -21892,6 +22376,7 @@
         "Google Sheets",
         "Slack"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Collect customer feedback with WhatsApp, Google Sheets and Slack"
@@ -21922,6 +22407,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Synthesize User Research Findings into Product Opportunity Decisions"
@@ -21958,6 +22444,7 @@
         "promptfoo",
         "Arize Phoenix"
       ],
+      "collection_mode": "monitored",
       "source_name": "Sentry Engineering Blog",
       "source_family": "rss",
       "document_title": "Five things you can do with Sentry’s Agent Tracing"
@@ -21994,6 +22481,7 @@
         "n8n",
         "Google Gemini"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Audit Figma designs against your design system with Gemini and Slack"
@@ -22029,6 +22517,7 @@
         "Playwright",
         "WebKit"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design Cross-Browser and Device Testing Infrastructure — Frontend System Design"
@@ -22061,6 +22550,7 @@
       "tools": [
         "n8n"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Generate workflows from OpenAPI specs using an AI HTTP design endpoint"
@@ -22094,6 +22584,7 @@
         "vercel",
         "Flags SDK"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Rolling out a new feature"
@@ -22127,6 +22618,7 @@
         "VibeView",
         "TestFlight"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Run a remote usability test on your mobile app — VibeView Guides"
@@ -22160,6 +22652,7 @@
         "Ptah",
         "GitHub Action"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "CI | Ptah"
@@ -22192,6 +22685,7 @@
       "tools": [
         "TypeScript"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Migrate a Legacy Monolith Incrementally Without a Big-Bang Rewrite"
@@ -22222,6 +22716,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Design QA checklist and process: catch UI drift before merge"
@@ -22252,6 +22747,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to test an agent skill: triggers, behavior, safety, and real outputs | SkillForge Docs"
@@ -22282,6 +22778,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Research Synthesis Workshops for Cross-Functional Teams"
@@ -22317,6 +22814,7 @@
         "Google Gemini",
         "Google Stitch"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Design UI screens from chat with Google Stitch, Gemini, Telegram and Sheets"
@@ -22347,6 +22845,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to Test Geo-Dependent Web Apps Without Leaving Your Desk"
@@ -22381,6 +22880,7 @@
         "OpenAI",
         "Google Docs"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Generate competitive analysis reports with Figranium, OpenAI and Google Docs"
@@ -22414,6 +22914,7 @@
         "ReviewService",
         "ReleaseService"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Review, Release & Governance | pikachu444/cae-material-platform | DeepWiki"
@@ -22447,6 +22948,7 @@
         "Git",
         "Docker"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How to run multiple AI coding agents in parallel"
@@ -22477,6 +22979,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Test Demand for a Developer Tool | Edmired"
@@ -22507,6 +23010,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Brand Discovery Interview Framework · MDRSS"
@@ -22540,6 +23044,7 @@
         "Dovetail",
         "Figjam"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Analyzing and synthesizing user research data | The GitLab Handbook"
@@ -22574,6 +23079,7 @@
         "Slack",
         "Mistral"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Review GitHub pull requests with Mistral and send decisions to Slack"
@@ -22604,6 +23110,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How Teams Review UI Changes From Non-Engineers | Frontman"
@@ -22634,6 +23141,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Extract Product Specs From PDFs With Full Traceability · Claro"
@@ -22666,6 +23174,7 @@
       "tools": [
         "Figma REST API"
       ],
+      "collection_mode": "monitored",
       "source_name": "DEV Community Practitioner Articles",
       "source_family": "devto",
       "document_title": "Why AI Keeps Generating the Wrong Design Tokens and How I Fixed It with Figma's API"
@@ -22703,6 +23212,7 @@
         "Notion",
         "Slack"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Get Douyin user published videos and first video details with JustOneAPI"
@@ -22740,6 +23250,7 @@
         "Notion",
         "Slack"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Get Xiaohongshu user published notes with JustOneAPI"
@@ -22770,6 +23281,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Build your evaluation pipeline  |  AI in Chrome  |  Chrome for Developers"
@@ -22805,6 +23317,7 @@
         "OpenAI GPT-4o",
         "n8n"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Review GitHub pull requests with GPT-4o and send feedback and Slack alerts"
@@ -22835,6 +23348,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Facilitate a cross-functional discovery alignment workshop Prompt Guide | SuperPM Blog | SuperPM"
@@ -22867,6 +23381,7 @@
       "tools": [
         "MLflow"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Testing and Refining Claude Code Skills with MLflow | MLflow"
@@ -22900,6 +23415,7 @@
         "GitHub Actions",
         "Codex"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Using skills to accelerate OSS maintenance | OpenAI Developers"
@@ -22934,6 +23450,7 @@
         "CRM",
         "helpdesk system"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Triage and reply to multilingual support tickets with Anthropic Claude"
@@ -22964,6 +23481,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Product Discovery Framework for Engineering Teams | Engineering Manager Tools"
@@ -22997,6 +23515,7 @@
         "evals-start",
         "error-discovery"
       ],
+      "collection_mode": "monitored",
       "source_name": "Hamel Husain (AI Evals & Engineering)",
       "source_family": "rss",
       "document_title": "Evals Skills for Coding Agents"
@@ -23032,6 +23551,7 @@
         "Slack",
         "n8n"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Review GitHub pull requests with AI and log results to PostgreSQL and Slack"
@@ -23067,6 +23587,7 @@
         "HubSpot",
         "Telegram"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Design scalable sync workflows with Data Tables, ProspectPro and HubSpot"
@@ -23102,6 +23623,7 @@
         "PostgreSQL",
         "Discord"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Route and analyze customer feedback with Qwen3-VL, Tally, PostgreSQL"
@@ -23136,6 +23658,7 @@
         "Telegram",
         "Google Gemini"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Design UI projects 🎨🖼️ with Google Stitch via Telegram using MCP and Gemini AI"
@@ -23166,6 +23689,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Wireframe Workshop Guide: Align Teams Fast | Miro"
@@ -23196,6 +23720,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Testing Agent Skills Systematically with Evals | OpenAI Developers"
@@ -23231,6 +23756,7 @@
         "ConvertAPI",
         "Google Drive"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Automated Feedaty Review Scraper 📈 using ScrapegraphAI & Gemini 3"
@@ -23266,6 +23792,7 @@
         "Slack",
         "Google Sheets"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Review GitHub pull requests and label them using OpenAI GPT-4o-mini and Slack"
@@ -23302,6 +23829,7 @@
         "Telegram",
         "n8n"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Automated Product Review Monitoring with Sentiment Analysis via Decodo, Gemini & Telegram"
@@ -23334,6 +23862,7 @@
       "tools": [
         "User Intuition"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "PRD From UX Findings: A Step-by-Step Guide in an AI Workflow"
@@ -23369,6 +23898,7 @@
         "Basic LLM Chain",
         "OpenAI Chat Model"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Daily Pull Request Summaries from GitHub to Telegram using GPT-4o-mini"
@@ -23405,6 +23935,7 @@
         "Google Sheets",
         "Microsoft Outlook"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Analyze customer feedback with Azure GPT-4, Jira tasks & Outlook reports from Monday.com"
@@ -23441,6 +23972,7 @@
         "Telegram",
         "n8n"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Automated Customer Feedback Triage with Gemini, Jotform, Google Sheets & Gmail Replies"
@@ -23478,6 +24010,7 @@
         "Google Sheets",
         "Slack"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Transform Support Tickets into AI Documentation with GPT-4, PDFs and Google Drive"
@@ -23512,6 +24045,7 @@
         "Google Sheets",
         "Gmail"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "AI-Powered Customer Feedback Collection with GPT-4o, Google Sheets & Slack Alerts"
@@ -23548,6 +24082,7 @@
         "RabbitMQ",
         "SQS"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Designing a Notification System - The Decision Logic and Push Delivery | Sandeep Swain"
@@ -23582,6 +24117,7 @@
         "OpenAI",
         "Anthropic"
       ],
+      "collection_mode": "monitored",
       "source_name": "n8n Public Workflow Templates",
       "source_family": "n8n",
       "document_title": "Automate Customer Feedback Analysis with Forms, AI, Google Sheets and WhatsApp"
@@ -23612,6 +24148,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.8,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Prompt Logging Without Leaking Sensitive Data | LogsAPI.com"
@@ -23646,6 +24183,7 @@
         "Llama model API",
         "Pydantic"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Building an AI Research Agent for Essay Writing - MarkTechPost"
@@ -23681,6 +24219,7 @@
         "Docker",
         "AWS Marketplace"
       ],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Show HN: Pruna AI – Inference Optimization Engine | Hacker News"
@@ -23711,6 +24250,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "How is digital accessibility measured?  |  web.dev"
@@ -23741,6 +24281,7 @@
       "reported_outcome": null,
       "extraction_confidence": 0.9,
       "tools": [],
+      "collection_mode": "targeted_backfill",
       "source_name": "Targeted Historical Research (2023+)",
       "source_family": "targeted_web",
       "document_title": "Brainstorm and prioritize solution ideas"

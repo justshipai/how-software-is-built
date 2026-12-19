@@ -36,6 +36,35 @@ function formatFirstSpotted(iso: string | null): string | null {
 export interface PracticeCardMeta {
   sparkline?: SparklinePoint[];
   tools?: string[];
+  monitoredCount?: number;
+  backfillCount?: number;
+}
+
+export function getMomentumKey(practice: SnapshotPractice | Practice): string {
+  return (
+    ("momentumLabel" in practice && practice.momentumLabel) ||
+    (practice.trendStage === "emerging" || practice.trendStage === "accelerating"
+      ? "gaining_traction"
+      : practice.trendStage === "stable"
+        ? "sustained_interest"
+        : practice.trendStage === "early_signal"
+          ? "early_signal"
+          : "insufficient_data")
+  );
+}
+
+export function hasCredibleChartForCard(
+  practice: SnapshotPractice | Practice,
+  meta?: PracticeCardMeta
+): boolean {
+  const momentumKey = getMomentumKey(practice);
+  if (momentumKey !== "gaining_traction" && momentumKey !== "sustained_interest") {
+    return false;
+  }
+  const activeSparklineMonths = (meta?.sparkline ?? []).filter(
+    (p) => p.count > 0
+  ).length;
+  return activeSparklineMonths >= 3 && practice.observationCount >= 4;
 }
 
 export function PracticeCard({
@@ -47,35 +76,28 @@ export function PracticeCard({
   matchReason?: string;
   meta?: PracticeCardMeta;
 }) {
-  const momentumKey =
-    ("momentumLabel" in practice && practice.momentumLabel) ||
-    (practice.trendStage === "emerging" || practice.trendStage === "accelerating"
-      ? "gaining_traction"
-      : practice.trendStage === "stable"
-        ? "sustained_interest"
-        : "early_signal");
-
+  const momentumKey = getMomentumKey(practice);
   const momentumText = MOMENTUM_LABEL_TEXT[momentumKey] ?? "Early signal";
   const adoptionText =
     EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated";
 
-  // Strict statistical credibility gate: only show sparkline when >= 3 active monthly buckets AND >= 4 deduplicated examples
-  const activeSparklineMonths = (meta?.sparkline ?? []).filter(
-    (p) => p.count > 0
-  ).length;
-  const hasCredibleSparkline = Boolean(
-    meta?.sparkline &&
-      activeSparklineMonths >= 3 &&
-      practice.observationCount >= 4
-  );
+  // Strict chart-label agreement: only show sparkline when momentum is established
+  // on the monitored cohort (>= 3 active months and >= 4 deduplicated examples).
+  const hasCredibleSparkline = hasCredibleChartForCard(practice, meta);
 
   const topTools = (meta?.tools ?? []).slice(0, 3);
   const examplesLabel =
     practice.observationCount === 1
       ? "1 example"
       : `${practice.observationCount} examples`;
+  const hasBackfillSplit = Boolean(
+    meta?.backfillCount && meta.backfillCount > 0 && meta.monitoredCount !== undefined
+  );
+  const splitNote = hasBackfillSplit
+    ? ` (${meta!.monitoredCount} monitored, ${meta!.backfillCount} historical)`
+    : "";
   const sourcesPart =
-    practice.independentSourceCount > 1
+    !hasBackfillSplit && practice.independentSourceCount > 1
       ? ` · ${practice.independentSourceCount} sources`
       : "";
   const spotted = formatFirstSpotted(practice.firstObservedAt);
@@ -140,11 +162,18 @@ export function PracticeCard({
       </div>
 
       <div className="bt-card-footer">
-        <span>
+        <span
+          title={
+            hasBackfillSplit
+              ? "Trend charts use the ongoing monitored cohort only. Historical research enriches examples without inflating momentum."
+              : undefined
+          }
+        >
           <strong style={{ color: "var(--bt-ink-2)", fontWeight: 600 }}>
             {adoptionText}
           </strong>{" "}
           · {examplesLabel}
+          {splitNote}
           {sourcesPart}
         </span>
         <span className="bt-card-cta">Explore →</span>
