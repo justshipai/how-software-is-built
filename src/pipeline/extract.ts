@@ -313,11 +313,15 @@ export async function runExtractionBatch(options?: {
   const runId = runRes.rows[0].id;
 
   const docsRes = await pool.query<DocumentForExtraction>(
-    `SELECT id, title, original_url, canonical_url, source_type,
-            author_name, author_handle, organisation_name, published_at, content_text
-     FROM documents
-     WHERE extraction_status = 'pending'
-     ORDER BY published_at DESC NULLS LAST, ingested_at DESC
+    `SELECT d.id, d.title, d.original_url, d.canonical_url, d.source_type,
+            d.author_name, d.author_handle, d.organisation_name, d.published_at, d.content_text
+     FROM documents d
+     JOIN sources s ON s.id = d.source_id
+     WHERE d.extraction_status = 'pending'
+     ORDER BY
+       CASE WHEN s.source_family = 'rss' AND ('product' = ANY(s.discipline_coverage) OR 'design' = ANY(s.discipline_coverage)) THEN 0 ELSE 1 END ASC,
+       d.published_at DESC NULLS LAST,
+       d.ingested_at DESC
      LIMIT $1`,
     [limit]
   );
@@ -334,7 +338,7 @@ export async function runExtractionBatch(options?: {
 
   try {
     const queue = [...docsRes.rows];
-    const concurrency = 6;
+    const concurrency = 8;
     const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
       while (queue.length > 0) {
         const doc = queue.shift();

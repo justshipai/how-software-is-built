@@ -32,6 +32,9 @@ const OVERLY_BROAD_THEMES = new Set([
 const ACTION_OR_WORKFLOW_INDICATORS =
   /\b(using|from|with|via|generating|replacing|extracting|running|converting|testing|creating|automating|simulating|maintaining|reviewing|investigating|detecting|updating|building|shipping|designing|prototyping|mapping|clustering|writing|auditing|reproducing)\b/i;
 
+const EVERGREEN_BASIC_PATTERNS =
+  /\b(git commit --amend|git merge to integrate|git rebase basics|git push|git pull|using git status)\b/i;
+
 export interface GranularityVerdict {
   passed: boolean;
   reasons: string[];
@@ -49,6 +52,10 @@ export function evaluatePracticeGranularity(candidate: {
 
   if (OVERLY_BROAD_THEMES.has(normalised)) {
     reasons.push(`Candidate name '${candidate.name}' is an overly broad industry theme.`);
+  }
+
+  if (EVERGREEN_BASIC_PATTERNS.test(candidate.name)) {
+    reasons.push(`Candidate '${candidate.name}' is a baseline evergreen command rather than an emerging practice.`);
   }
 
   const wordCount = normalised.split(" ").filter(Boolean).length;

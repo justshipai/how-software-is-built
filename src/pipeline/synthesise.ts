@@ -97,36 +97,42 @@ export async function synthesisePracticeProfiles(options?: {
   let published = 0;
   let totalCostUsd = 0;
 
-  for (const p of practicesRes.rows) {
-    const obsRes = await pool.query<{
-      id: string;
-      candidate_name: string;
-      description: string;
-      method: string | null;
-      inputs: string[];
-      outputs: string[];
-      replaces: string[];
-      tools: string[];
-      adoption_stage: string;
-      evidence_type: string;
-      reported_outcome: string | null;
-      supporting_excerpt: string;
-    }>(
-      `SELECT o.id, o.candidate_name, o.description, o.method, o.inputs, o.outputs,
-              o.replaces, o.tools, o.adoption_stage, o.evidence_type,
-              o.reported_outcome, o.supporting_excerpt
-       FROM practice_observations po
-       JOIN observations o ON o.id = po.observation_id
-       WHERE po.practice_id = $1 AND o.review_status <> 'rejected'
-       ORDER BY o.extraction_confidence DESC, o.published_at DESC NULLS LAST
-       LIMIT 12`,
-      [p.id]
-    );
+  const queue = [...practicesRes.rows];
+  const concurrency = 4;
+  const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+    while (queue.length > 0) {
+      const p = queue.shift();
+      if (!p) break;
+      try {
+        const obsRes = await pool.query<{
+          id: string;
+          candidate_name: string;
+          description: string;
+          method: string | null;
+          inputs: string[];
+          outputs: string[];
+          replaces: string[];
+          tools: string[];
+          adoption_stage: string;
+          evidence_type: string;
+          reported_outcome: string | null;
+          supporting_excerpt: string;
+        }>(
+          `SELECT o.id, o.candidate_name, o.description, o.method, o.inputs, o.outputs,
+                  o.replaces, o.tools, o.adoption_stage, o.evidence_type,
+                  o.reported_outcome, o.supporting_excerpt
+           FROM practice_observations po
+           JOIN observations o ON o.id = po.observation_id
+           WHERE po.practice_id = $1 AND o.review_status <> 'rejected'
+           ORDER BY o.extraction_confidence DESC, o.published_at DESC NULLS LAST
+           LIMIT 12`,
+          [p.id]
+        );
 
-    if (obsRes.rows.length === 0) continue;
-    const validIds = new Set(obsRes.rows.map((o) => o.id));
+        if (obsRes.rows.length === 0) continue;
+        const validIds = new Set(obsRes.rows.map((o) => o.id));
 
-    const userPrompt = `Practice: ${p.name}
+        const userPrompt = `Practice: ${p.name}
 Disciplines: ${p.disciplines.join(", ")}
 Current summary: ${p.short_description}
 
@@ -145,60 +151,67 @@ ${obsRes.rows
   )
   .join("\n\n")}`;
 
-    const res = await callStructuredLlm({
-      tier: "fast",
-      operation: "synthesis",
-      systemPrompt: SYNTHESIS_SYSTEM_PROMPT,
-      userPrompt,
-      schema: ProfileSynthesisSchema,
-    });
-    totalCostUsd += res.costUsd;
+        const res = await callStructuredLlm({
+          tier: "fast",
+          operation: "synthesis",
+          systemPrompt: SYNTHESIS_SYSTEM_PROMPT,
+          userPrompt,
+          schema: ProfileSynthesisSchema,
+        });
+        totalCostUsd += res.costUsd;
 
-    // Filter out any hallucinated observation IDs
-    const cleanBenefits = res.data.benefits
-      .map((b) => ({
-        ...b,
-        supportingObservationIds: b.supportingObservationIds.filter((id) =>
-          validIds.has(id)
-        ),
-      }))
-      .filter((b) => b.supportingObservationIds.length > 0);
+        const cleanBenefits = res.data.benefits
+          .map((b) => ({
+            ...b,
+            supportingObservationIds: b.supportingObservationIds.filter((id) =>
+              validIds.has(id)
+            ),
+          }))
+          .filter((b) => b.supportingObservationIds.length > 0);
 
-    const cleanLimitations = res.data.limitations
-      .map((l) => ({
-        ...l,
-        supportingObservationIds: l.supportingObservationIds.filter((id) =>
-          validIds.has(id)
-        ),
-      }))
-      .filter((l) => l.supportingObservationIds.length > 0);
+        const cleanLimitations = res.data.limitations
+          .map((l) => ({
+            ...l,
+            supportingObservationIds: l.supportingObservationIds.filter((id) =>
+              validIds.has(id)
+            ),
+          }))
+          .filter((l) => l.supportingObservationIds.length > 0);
 
-    await pool.query(
-      `UPDATE practices
-       SET short_description = $1,
-           description = $2,
-           what_it_changes = $3,
-           workflow = $4,
-           benefits = $5,
-           limitations = $6,
-           profile_version = profile_version + 1,
-           profile_observation_count = observation_count,
-           publication_status = 'published',
-           updated_at = NOW()
-       WHERE id = $7`,
-      [
-        res.data.short_description.trim(),
-        res.data.description.trim(),
-        res.data.what_it_changes.trim(),
-        JSON.stringify(res.data.workflow),
-        JSON.stringify(cleanBenefits),
-        JSON.stringify(cleanLimitations),
-        p.id,
-      ]
-    );
-    updated++;
-    published++;
-  }
+        await pool.query(
+          `UPDATE practices
+           SET short_description = $1,
+               description = $2,
+               what_it_changes = $3,
+               workflow = $4,
+               benefits = $5,
+               limitations = $6,
+               profile_version = profile_version + 1,
+               profile_observation_count = observation_count,
+               publication_status = 'published',
+               updated_at = NOW()
+           WHERE id = $7`,
+          [
+            res.data.short_description.trim(),
+            res.data.description.trim(),
+            res.data.what_it_changes.trim(),
+            JSON.stringify(res.data.workflow),
+            JSON.stringify(cleanBenefits),
+            JSON.stringify(cleanLimitations),
+            p.id,
+          ]
+        );
+        updated++;
+        published++;
+      } catch (err) {
+        console.error(
+          `Synthesis error on practice ${p.id} (${p.name}):`,
+          err instanceof Error ? err.message : err
+        );
+      }
+    }
+  });
+  await Promise.all(workers);
 
   return { updated, published, costUsd: totalCostUsd };
 }
