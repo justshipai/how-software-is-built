@@ -123,10 +123,11 @@ export default async function HomePage() {
       {/* Compact product-first header */}
       <section className="bt-intro-bar">
         <div>
-          <h1 className="bt-h1">How software is being built is changing.</h1>
+          <h1 className="bt-h1">Stay ahead of how software is built.</h1>
           <p className="bt-subtitle">
-            Discover how product managers, designers and engineers are using AI
-            in their everyday work. Real examples from real practitioners.
+            Discover emerging ways of working across product, design and
+            engineering. Learn what&apos;s working for others, what to try next
+            and how to stay relevant as AI reshapes your profession.
           </p>
         </div>
         <span className="bt-updated-pill">Updated {lastUpdated}</span>

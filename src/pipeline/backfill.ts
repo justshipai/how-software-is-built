@@ -340,18 +340,27 @@ async function searchLocalPendingCorpus(
   limit = 10
 ): Promise<Array<{ id: string; url: string; title: string; contentText: string; publishedAt: Date | null; authorName: string | null; sourceId: string; sourceName: string }>> {
   const pool = getPool();
-  const combinedTerms = queries
-    .flatMap((q) =>
+  // Build strict per-query AND groups joined by OR, so a document must match all
+  // significant words of at least one generated query (preventing loose OR drift)
+  const stopWords = new Set([
+    "with", "from", "using", "into", "that", "this", "your", "their", "about",
+    "how", "for", "and", "the", "software", "teams", "team", "workflow", "workflows",
+    "case", "study", "lessons", "learned", "tools", "tool",
+  ]);
+  const queryGroups = queries
+    .map((q) =>
       q
         .toLowerCase()
         .replace(/[^a-z0-9\s]/g, " ")
         .split(/\s+/)
-        .filter((w) => w.length >= 4)
+        .filter((w) => w.length >= 4 && !stopWords.has(w))
+        .slice(0, 4)
     )
-    .slice(0, 12);
+    .filter((words) => words.length >= 2)
+    .map((words) => `(${words.join(" & ")})`);
 
-  if (combinedTerms.length === 0) return [];
-  const orQuery = [...new Set(combinedTerms)].join(" OR ");
+  if (queryGroups.length === 0) return [];
+  const tsQueryExpr = queryGroups.join(" | ");
 
   const res = await pool.query<{
     id: string;
@@ -368,17 +377,18 @@ async function searchLocalPendingCorpus(
      FROM documents d
      JOIN sources s ON s.id = d.source_id
      WHERE d.published_at >= '2023-01-01'::timestamptz
+       AND s.source_family <> 'n8n'
        AND to_tsvector('english', d.title || ' ' || left(d.content_text, 2500))
-           @@ websearch_to_tsquery('english', $1)
+           @@ to_tsquery('english', $1)
        AND NOT EXISTS (
          SELECT 1 FROM observations o WHERE o.document_id = d.id
        )
      ORDER BY ts_rank(
        to_tsvector('english', d.title || ' ' || left(d.content_text, 2500)),
-       websearch_to_tsquery('english', $1)
+       to_tsquery('english', $1)
      ) DESC
      LIMIT $2`,
-    [orQuery, limit]
+    [tsQueryExpr, limit]
   );
 
   return res.rows.map((r) => ({
@@ -571,8 +581,9 @@ export async function backfillSinglePractice(
         continue;
       }
 
-      // Fetch original webpage (or use Exa/Tavily full text if already present)
-      const page = await fetchAndExtractWebPage(hit.url, 8000);
+      // Use Exa full text directly when rich (>= 800 chars), avoiding redundant HTML fetches
+      const hasRichProviderText = hit.provider === "exa" && hit.snippet.length >= 800;
+      const page = hasRichProviderText ? null : await fetchAndExtractWebPage(hit.url, 7000);
       const contentText = page?.contentText || hit.snippet;
       const title = page?.title || hit.title;
       const publishedAt = page?.publishedAt || hit.publishedAt;
