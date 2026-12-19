@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Practice } from "@/lib/types";
+import type { SnapshotPractice } from "@/lib/snapshot";
 import { Sparkline, type SparklinePoint } from "./Sparkline";
 
 export const EVIDENCE_STAGE_LABEL: Record<string, string> = {
@@ -7,24 +8,21 @@ export const EVIDENCE_STAGE_LABEL: Record<string, string> = {
   experimented_with: "Experimented with",
   implemented: "Implemented",
   regularly_used: "Regularly used",
-  adopted_by_team: "Adopted by a team",
+  adopted_by_team: "Adopted by teams",
   // Legacy fallbacks
   attention: "Demonstrated",
   experimentation: "Experimented with",
   implementation: "Implemented",
   repeated_use: "Regularly used",
-  organisational_adoption: "Adopted by a team",
+  organisational_adoption: "Adopted by teams",
 };
 
-function formatSignalLabel(practice: Practice): string | null {
-  if (practice.trendStage === "accelerating" || practice.trendStage === "emerging") {
-    return "Growing interest";
-  }
-  if (practice.trendStage === "early_signal") {
-    return "Early signal";
-  }
-  return null;
-}
+export const MOMENTUM_LABEL_TEXT: Record<string, string> = {
+  gaining_traction: "Gaining traction",
+  sustained_interest: "Sustained interest",
+  early_signal: "Early signal",
+  insufficient_data: "Early signal",
+};
 
 function formatFirstSpotted(iso: string | null): string | null {
   if (!iso) return null;
@@ -45,16 +43,33 @@ export function PracticeCard({
   matchReason,
   meta,
 }: {
-  practice: Practice;
+  practice: SnapshotPractice | Practice;
   matchReason?: string;
   meta?: PracticeCardMeta;
 }) {
-  const signal = formatSignalLabel(practice);
-  const hasSparkline = Boolean(meta?.sparkline && meta.sparkline.length >= 2);
+  const momentumKey =
+    ("momentumLabel" in practice && practice.momentumLabel) ||
+    (practice.trendStage === "emerging" || practice.trendStage === "accelerating"
+      ? "gaining_traction"
+      : practice.trendStage === "stable"
+        ? "sustained_interest"
+        : "early_signal");
+
+  const momentumText = MOMENTUM_LABEL_TEXT[momentumKey] ?? "Early signal";
+  const adoptionText =
+    EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated";
+
+  // Strict statistical credibility gate: only show sparkline when >= 3 monthly buckets AND >= 4 deduplicated examples
+  const hasCredibleSparkline = Boolean(
+    meta?.sparkline &&
+      meta.sparkline.length >= 3 &&
+      practice.observationCount >= 4
+  );
+
   const topTools = (meta?.tools ?? []).slice(0, 3);
   const examplesLabel =
     practice.observationCount === 1
-      ? "1 documented example"
+      ? "1 example"
       : `${practice.observationCount} examples`;
   const sourcesPart =
     practice.independentSourceCount > 1
@@ -73,17 +88,17 @@ export function PracticeCard({
               </span>
             ))}
           </div>
-          {signal && (
-            <span
-              className={
-                signal === "Growing interest"
-                  ? "hs-badge hs-badge-accelerating"
+          <span
+            className={
+              momentumKey === "gaining_traction"
+                ? "hs-badge hs-badge-accelerating"
+                : momentumKey === "sustained_interest"
+                  ? "hs-badge hs-badge-stage"
                   : "hs-badge hs-badge-early"
-              }
-            >
-              {signal}
-            </span>
-          )}
+            }
+          >
+            {momentumText}
+          </span>
         </div>
 
         <h3 className="bt-card-title">{practice.name}</h3>
@@ -104,7 +119,7 @@ export function PracticeCard({
       </div>
 
       <div className="bt-card-visual">
-        {hasSparkline ? (
+        {hasCredibleSparkline ? (
           <Sparkline points={meta!.sparkline!} />
         ) : topTools.length > 0 ? (
           <div className="bt-tools-strip" aria-label="Observed tools">
@@ -123,7 +138,10 @@ export function PracticeCard({
 
       <div className="bt-card-footer">
         <span>
-          {examplesLabel}
+          <strong style={{ color: "var(--bt-ink-2)", fontWeight: 600 }}>
+            {adoptionText}
+          </strong>{" "}
+          · {examplesLabel}
           {sourcesPart}
         </span>
         <span className="bt-card-cta">Explore →</span>

@@ -260,16 +260,18 @@ async function insertObservation(
   meta: { reviewStatus: string; model: string }
 ): Promise<string> {
   const pool = getPool();
+  const sourceAuthor = doc.author_name ?? doc.author_handle ?? null;
   const res = await pool.query<{ id: string }>(
     `INSERT INTO observations (
       document_id, candidate_name, description, disciplines, activity_category,
-      practitioner_name, practitioner_role, organisation_name,
+      source_author, implementing_practitioner, practitioner_name, practitioner_role,
+      implementing_organisation, organisation_name,
       evidence_type, adoption_stage, supporting_excerpt, source_url, published_at,
       inputs, outputs, method, replaces, tools, reported_outcome,
       extraction_confidence, evidence_specificity, review_status,
       extraction_model, prompt_version
     ) VALUES (
-      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24
+      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27
     ) RETURNING id`,
     [
       doc.id,
@@ -277,9 +279,12 @@ async function insertObservation(
       obs.description.trim(),
       obs.disciplines,
       obs.activity.trim(),
-      obs.practitioner_name ?? doc.author_name ?? doc.author_handle ?? null,
+      sourceAuthor,
+      obs.practitioner_name ?? null,
+      obs.practitioner_name ?? null,
       obs.practitioner_role ?? null,
-      obs.organisation_name ?? doc.organisation_name ?? null,
+      obs.organisation_name ?? null,
+      obs.organisation_name ?? null,
       obs.evidence_type,
       obs.adoption_stage,
       obs.supporting_excerpt.trim(),

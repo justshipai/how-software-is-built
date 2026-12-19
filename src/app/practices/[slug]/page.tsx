@@ -8,7 +8,14 @@ import {
   type PracticeRowDb,
 } from "@/lib/queries";
 import { isSnapshotMode, loadCorpusSnapshot } from "@/lib/snapshot";
-import { EVIDENCE_STAGE_LABEL } from "@/components/PracticeCard";
+import {
+  EVIDENCE_ORIGIN_LABEL,
+  type EvidenceOrigin,
+} from "@/pipeline/validate-evidence";
+import {
+  EVIDENCE_STAGE_LABEL,
+  MOMENTUM_LABEL_TEXT,
+} from "@/components/PracticeCard";
 import { MomentumChart } from "@/components/MomentumChart";
 import { NoveltyFeedback } from "@/components/NoveltyFeedback";
 
@@ -35,7 +42,6 @@ async function loadPracticeBySlug(slug: string) {
       .filter((t) => t.practice_id === practice.id)
       .slice(0, 12);
 
-    // Strictly semantic workflow-relevant related practices (never random discipline fallback)
     const relIds = snap.relatedByPractice?.[practice.id] ?? [];
     const byId = new Map(snap.practices.map((p) => [p.id, p]));
     const related = relIds
@@ -53,7 +59,10 @@ async function loadPracticeBySlug(slug: string) {
     const trends = snap.trends.filter((t) => t.practiceId === practice.id);
     return {
       practice,
+      momentumLabel: practice.momentumLabel ?? "insufficient_data",
       whatWereLearning: practice.whatWereLearning ?? "",
+      workflowShift: practice.workflowShift ?? null,
+      insightClaims: practice.insightClaims ?? [],
       observations,
       tools,
       related,
@@ -73,7 +82,14 @@ async function loadPracticeBySlug(slug: string) {
     permanentRedirect(`/practices/${redir.rows[0].slug}`);
   }
 
-  const res = await query<PracticeRowDb & { what_were_learning: string }>(
+  const res = await query<
+    PracticeRowDb & {
+      what_were_learning: string;
+      momentum_label: string;
+      workflow_shift: { traditional: string; emerging: string } | null;
+      insight_claims: Array<{ insight: string; supportingObservationIds: string[] }>;
+    }
+  >(
     `SELECT * FROM practices WHERE slug = $1 AND publication_status = 'published' LIMIT 1`,
     [slug]
   );
@@ -96,10 +112,16 @@ async function loadPracticeBySlug(slug: string) {
         description: string;
         example_headline: string | null;
         what_they_did: string | null;
+        source_author: string | null;
+        source_publisher: string | null;
+        implementing_practitioner: string | null;
+        implementing_organisation: string | null;
         practitioner_name: string | null;
         practitioner_role: string | null;
         organisation_name: string | null;
         evidence_type: string;
+        evidence_origin: string;
+        commercial_affiliation: string | null;
         adoption_stage: string;
         is_vendor_content: boolean;
         supporting_excerpt: string;
@@ -112,8 +134,11 @@ async function loadPracticeBySlug(slug: string) {
         document_title: string;
       }>(
         `SELECT o.id, o.candidate_name, o.description, o.example_headline, o.what_they_did,
+                o.source_author, o.source_publisher,
+                o.implementing_practitioner, o.implementing_organisation,
                 o.practitioner_name, o.practitioner_role, o.organisation_name,
-                o.evidence_type, o.adoption_stage, o.is_vendor_content,
+                o.evidence_type, o.evidence_origin, o.commercial_affiliation,
+                o.adoption_stage, o.is_vendor_content,
                 o.supporting_excerpt, o.source_url, o.published_at,
                 o.reported_outcome, o.tools,
                 s.name AS source_name, s.source_family, d.title AS document_title
@@ -167,7 +192,10 @@ async function loadPracticeBySlug(slug: string) {
       aliasesRes.rows.map((a) => a.alias),
       categoriesRes.rows.map((c) => c.name)
     ),
+    momentumLabel: row.momentum_label ?? "insufficient_data",
     whatWereLearning: row.what_were_learning ?? "",
+    workflowShift: row.workflow_shift ?? null,
+    insightClaims: Array.isArray(row.insight_claims) ? row.insight_claims : [],
     observations: obsRes.rows,
     tools: toolsRes.rows,
     related: relatedRes.rows,
@@ -225,39 +253,84 @@ export default async function PracticeDetailPage({
   const data = await loadPracticeBySlug(slug);
   if (!data) notFound();
 
-  const { practice, whatWereLearning, observations, tools, related, trends } = data;
+  const {
+    practice,
+    momentumLabel,
+    whatWereLearning,
+    workflowShift,
+    insightClaims,
+    observations,
+    tools,
+    related,
+    trends,
+  } = data;
+
   const firstSpotted = formatShortDate(practice.firstObservedAt);
+  const momentumText = MOMENTUM_LABEL_TEXT[momentumLabel] ?? "Early signal";
+  const adoptionText =
+    EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated";
+  const showCredibleChart = trends.length >= 3 && observations.length >= 4;
 
   return (
-    <div className="hs-container">
-      <div style={{ marginBottom: "14px", fontSize: "0.85rem", color: "var(--hs-muted)" }}>
-        <Link href="/explore" style={{ textDecoration: "none", color: "var(--hs-cobalt)" }}>
+    <div className="bt-container">
+      <div style={{ marginBottom: "14px", fontSize: "0.85rem", color: "var(--bt-muted)" }}>
+        <Link href="/explore" style={{ textDecoration: "none", color: "var(--bt-accent)", fontWeight: 600 }}>
           ← Back to all practices
         </Link>
       </div>
 
-      {/* Practice Header: conversational intro & plain-English evidence summary */}
+      {/* Practice Header */}
       <header className="hs-sheet hs-sheet-pad" style={{ marginBottom: "22px" }}>
-        <div className="hs-badges" style={{ marginBottom: "10px" }}>
+        <div className="bt-badges" style={{ marginBottom: "10px" }}>
           {practice.disciplines.map((d) => (
             <span key={d} className={`hs-badge hs-badge-${d}`}>
               {d}
             </span>
           ))}
-          {(practice.trendStage === "emerging" || practice.trendStage === "accelerating") && (
-            <span className="hs-badge hs-badge-accelerating">Growing interest</span>
-          )}
-          {practice.trendStage === "early_signal" && (
-            <span className="hs-badge hs-badge-early">Early signal</span>
-          )}
+          <span
+            className={
+              momentumLabel === "gaining_traction"
+                ? "hs-badge hs-badge-accelerating"
+                : momentumLabel === "sustained_interest"
+                  ? "hs-badge hs-badge-stage"
+                  : "hs-badge hs-badge-early"
+            }
+          >
+            Momentum: {momentumText}
+          </span>
+          <span className="hs-badge hs-badge-stage">
+            Adoption: {adoptionText}
+          </span>
         </div>
 
-        <h1 className="hs-hero-title" style={{ marginBottom: "10px" }}>
+        <h1 className="bt-h1" style={{ marginBottom: "10px" }}>
           {practice.name}
         </h1>
-        <p className="hs-hero-sub" style={{ marginBottom: "16px", maxWidth: "74ch" }}>
+        <p className="bt-subtitle" style={{ marginBottom: "16px", maxWidth: "74ch", color: "var(--bt-ink-2)" }}>
           {practice.description || practice.shortDescription}
         </p>
+
+        {/* Structural workflow shift when supported by evidence */}
+        {workflowShift && (
+          <div className="hs-shift-compare" style={{ maxWidth: "780px", marginBottom: "16px" }}>
+            <div className="hs-shift-box">
+              <div style={{ fontSize: "0.7rem", color: "var(--bt-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                Traditional approach
+              </div>
+              <div style={{ fontSize: "0.88rem", color: "var(--bt-ink-2)", marginTop: "3px" }}>
+                {workflowShift.traditional}
+              </div>
+            </div>
+            <div className="hs-shift-box hs-shift-box-emerging">
+              <div style={{ fontSize: "0.7rem", color: "var(--bt-accent)", textTransform: "uppercase", fontWeight: 700 }}>
+                Emerging approach
+              </div>
+              <div style={{ fontSize: "0.88rem", color: "var(--bt-ink)", marginTop: "3px", fontWeight: 500 }}>
+                {workflowShift.emerging}
+              </div>
+            </div>
+          </div>
+        )}
 
         <div
           style={{
@@ -265,17 +338,17 @@ export default async function PracticeDetailPage({
             flexWrap: "wrap",
             gap: "8px 20px",
             paddingTop: "14px",
-            borderTop: "1px solid var(--hs-rule)",
-            fontSize: "0.875rem",
-            color: "var(--hs-muted)",
+            borderTop: "1px solid var(--bt-border)",
+            fontSize: "0.86rem",
+            color: "var(--bt-muted)",
           }}
         >
           <span>
-            <strong style={{ color: "var(--hs-ink)" }}>{observations.length}</strong>{" "}
+            <strong style={{ color: "var(--bt-ink)" }}>{observations.length}</strong>{" "}
             {observations.length === 1 ? "documented example" : "documented examples"}
           </span>
           <span>
-            <strong style={{ color: "var(--hs-ink)" }}>
+            <strong style={{ color: "var(--bt-ink)" }}>
               {practice.independentSourceCount}
             </strong>{" "}
             {practice.independentSourceCount === 1
@@ -285,7 +358,7 @@ export default async function PracticeDetailPage({
           {firstSpotted && <span>First spotted {firstSpotted}</span>}
           <Link
             href="/methodology"
-            style={{ marginLeft: "auto", color: "var(--hs-cobalt)", textDecoration: "none" }}
+            style={{ marginLeft: "auto", color: "var(--bt-accent)", textDecoration: "none", fontWeight: 600 }}
           >
             How we classify evidence →
           </Link>
@@ -294,24 +367,62 @@ export default async function PracticeDetailPage({
 
       <div className="hs-detail-grid">
         <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
+          {/* What we're learning (analyst insights, only rendered when substantive) */}
+          {(whatWereLearning || insightClaims.length > 0) && (
+            <section className="hs-sheet hs-sheet-pad">
+              <h2 className="bt-section-title" style={{ fontSize: "1.15rem", marginBottom: "10px" }}>
+                What we&apos;re learning
+              </h2>
+              {whatWereLearning && (
+                <p style={{ margin: insightClaims.length > 0 ? "0 0 12px" : 0, color: "var(--bt-ink-2)", fontSize: "0.94rem" }}>
+                  {whatWereLearning}
+                </p>
+              )}
+              {insightClaims.length > 0 && (
+                <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.9rem", color: "var(--bt-ink-2)" }}>
+                  {insightClaims.map((claim, idx) => (
+                    <li key={idx}>
+                      {claim.insight}{" "}
+                      <span style={{ fontSize: "0.78rem", color: "var(--bt-muted)" }}>
+                        ({claim.supportingObservationIds.length}{" "}
+                        {claim.supportingObservationIds.length === 1 ? "example" : "examples"})
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
+
+          {/* Historical chart ONLY when statistically credible (>= 3 months & >= 4 deduplicated examples) */}
+          {showCredibleChart && (
+            <section>
+              <MomentumChart snapshots={trends} />
+            </section>
+          )}
+
           {/* Centrepiece: How people are doing it */}
           <section className="hs-sheet">
             <div className="hs-sheet-tint">
-              <h2 className="hs-section-title" style={{ fontSize: "1.3rem", marginBottom: "2px" }}>
+              <h2 className="bt-section-title" style={{ fontSize: "1.18rem", marginBottom: "2px" }}>
                 How people are doing it
               </h2>
-              <p className="hs-section-sub" style={{ fontSize: "0.875rem" }}>
-                Real examples collected from practitioners, public repositories and templates.
+              <p className="bt-section-sub" style={{ fontSize: "0.85rem" }}>
+                Real examples collected from practitioners, company teams and public repositories.
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               {observations.map((obs) => {
                 const usageLabel =
                   EVIDENCE_STAGE_LABEL[obs.adoption_stage] ?? "Demonstrated";
-                const practitionerLine = [
-                  obs.practitioner_name,
+                const originKey = (obs.evidence_origin || "independent_practitioner") as EvidenceOrigin;
+                const originLabel =
+                  EVIDENCE_ORIGIN_LABEL[originKey] ?? "Independent practitioner";
+
+                const implementerLine = [
+                  obs.implementing_practitioner,
                   obs.practitioner_role,
-                  obs.organisation_name,
+                  obs.implementing_organisation,
                 ]
                   .filter(Boolean)
                   .join(", ");
@@ -320,8 +431,8 @@ export default async function PracticeDetailPage({
                   <article
                     key={obs.id}
                     style={{
-                      padding: "20px 24px",
-                      borderBottom: "1px solid var(--hs-rule)",
+                      padding: "20px 22px",
+                      borderBottom: "1px solid var(--bt-border)",
                     }}
                   >
                     <div
@@ -333,7 +444,7 @@ export default async function PracticeDetailPage({
                         marginBottom: "8px",
                       }}
                     >
-                      <div className="hs-badges">
+                      <div className="bt-badges">
                         <span
                           className={
                             obs.adoption_stage === "regularly_used" ||
@@ -345,47 +456,46 @@ export default async function PracticeDetailPage({
                           {usageLabel}
                         </span>
                         <span className="hs-badge hs-badge-stage">
-                          {obs.is_vendor_content
-                            ? "Vendor or template"
-                            : "Independent practitioner"}
+                          {originLabel}
+                          {obs.commercial_affiliation ? ` · ${obs.commercial_affiliation}` : ""}
                         </span>
                       </div>
-                      <span style={{ fontSize: "0.82rem", color: "var(--hs-muted)" }}>
-                        {formatDate(obs.published_at)}
+                      <span style={{ fontSize: "0.8rem", color: "var(--bt-muted)" }}>
+                        Published {formatDate(obs.published_at)}
                       </span>
                     </div>
 
                     <h3
-                      className="hs-serif"
                       style={{
                         margin: "0 0 6px",
-                        fontSize: "1.12rem",
-                        fontWeight: 600,
-                        color: "var(--hs-navy)",
-                        lineHeight: 1.3,
+                        fontSize: "1.05rem",
+                        fontWeight: 700,
+                        color: "var(--bt-ink)",
+                        lineHeight: 1.32,
                       }}
                     >
                       {obs.example_headline || obs.document_title}
                     </h3>
 
-                    {practitionerLine && (
-                      <div style={{ fontSize: "0.85rem", color: "var(--hs-muted)", marginBottom: "8px" }}>
-                        {practitionerLine}
+                    {implementerLine && (
+                      <div style={{ fontSize: "0.84rem", color: "var(--bt-muted)", marginBottom: "6px" }}>
+                        <strong style={{ color: "var(--bt-ink-2)" }}>Practitioner:</strong>{" "}
+                        {implementerLine}
                       </div>
                     )}
 
-                    <p style={{ margin: "0 0 10px", fontSize: "0.95rem", color: "var(--hs-ink-2)" }}>
+                    <p style={{ margin: "0 0 10px", fontSize: "0.93rem", color: "var(--bt-ink-2)" }}>
                       {obs.what_they_did || obs.description}
                     </p>
 
                     {obs.reported_outcome && (
                       <div
                         style={{
-                          fontSize: "0.875rem",
-                          color: "var(--hs-teal)",
-                          background: "var(--hs-teal-soft)",
+                          fontSize: "0.86rem",
+                          color: "var(--bt-emerald)",
+                          background: "var(--bt-emerald-soft)",
                           padding: "8px 12px",
-                          borderRadius: "4px",
+                          borderRadius: "6px",
                           marginBottom: "10px",
                         }}
                       >
@@ -405,13 +515,19 @@ export default async function PracticeDetailPage({
                         flexWrap: "wrap",
                         gap: "10px",
                         marginTop: "10px",
-                        fontSize: "0.84rem",
+                        fontSize: "0.82rem",
                       }}
                     >
-                      <div style={{ color: "var(--hs-muted)" }}>
+                      <div style={{ color: "var(--bt-muted)" }}>
                         {obs.tools && obs.tools.length > 0 && (
                           <span>
-                            <strong>Tools:</strong> {obs.tools.join(", ")}
+                            <strong style={{ color: "var(--bt-ink-2)" }}>Tools:</strong>{" "}
+                            {obs.tools.join(", ")}
+                          </span>
+                        )}
+                        {obs.source_author && (
+                          <span style={{ marginLeft: obs.tools?.length ? "12px" : 0 }}>
+                            Written by {obs.source_author}
                           </span>
                         )}
                       </div>
@@ -419,9 +535,9 @@ export default async function PracticeDetailPage({
                         href={obs.source_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ color: "var(--hs-cobalt)", fontWeight: 500 }}
+                        style={{ color: "var(--bt-accent)", fontWeight: 600 }}
                       >
-                        Read original source ({obs.source_name}) ↗
+                        Read original source ({obs.source_publisher || obs.source_name}) ↗
                       </a>
                     </div>
                   </article>
@@ -429,31 +545,9 @@ export default async function PracticeDetailPage({
               })}
             </div>
           </section>
-
-          {/* What we're learning (only shown when substantive) */}
-          {whatWereLearning && (
-            <section className="hs-sheet hs-sheet-pad">
-              <h2 className="hs-section-title" style={{ fontSize: "1.25rem", marginBottom: "10px" }}>
-                What we&apos;re learning
-              </h2>
-              <p style={{ margin: 0, color: "var(--hs-ink-2)", whiteSpace: "pre-line" }}>
-                {whatWereLearning}
-              </p>
-            </section>
-          )}
-
-          {/* In the wild: show chart only when >= 2 monthly buckets exist */}
-          {trends.length >= 2 && (
-            <section>
-              <h2 className="hs-section-title" style={{ fontSize: "1.2rem", marginBottom: "10px" }}>
-                In the wild
-              </h2>
-              <MomentumChart snapshots={trends} />
-            </section>
-          )}
         </div>
 
-        {/* Right Sidebar: At a glance, Tools people use, Related practices, Novelty feedback */}
+        {/* Sticky Secondary Column */}
         <aside className="bt-sidebar-sticky">
           <div className="hs-sheet hs-sheet-pad">
             <h3 style={{ margin: "0 0 10px", fontSize: "0.92rem", fontWeight: 700, color: "var(--bt-ink)" }}>
@@ -461,18 +555,20 @@ export default async function PracticeDetailPage({
             </h3>
             <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.84rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
+                <dt style={{ color: "var(--bt-muted)" }}>Momentum</dt>
+                <dd style={{ margin: 0, fontWeight: 700 }}>{momentumText}</dd>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
+                <dt style={{ color: "var(--bt-muted)" }}>Adoption maturity</dt>
+                <dd style={{ margin: 0, fontWeight: 700 }}>{adoptionText}</dd>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
                 <dt style={{ color: "var(--bt-muted)" }}>Documented examples</dt>
                 <dd style={{ margin: 0, fontWeight: 700 }}>{observations.length}</dd>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
                 <dt style={{ color: "var(--bt-muted)" }}>Independent sources</dt>
                 <dd style={{ margin: 0, fontWeight: 700 }}>{practice.independentSourceCount}</dd>
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
-                <dt style={{ color: "var(--bt-muted)" }}>Strongest usage</dt>
-                <dd style={{ margin: 0, fontWeight: 600 }}>
-                  {EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated"}
-                </dd>
               </div>
               {firstSpotted && (
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -488,36 +584,25 @@ export default async function PracticeDetailPage({
               Tools people use
             </h3>
             {tools.length === 0 ? (
-              <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--hs-muted)" }}>
+              <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--bt-muted)" }}>
                 No specific tools named across these examples yet.
               </p>
             ) : (
-              <ul
-                style={{
-                  listStyle: "none",
-                  margin: 0,
-                  padding: 0,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                }}
-              >
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
                 {tools.map((t) => (
                   <li
                     key={t.slug}
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      fontSize: "0.875rem",
-                      borderBottom: "1px solid #eef2f6",
+                      fontSize: "0.86rem",
+                      borderBottom: "1px solid #f0efe9",
                       paddingBottom: "6px",
                     }}
                   >
                     <span>{t.name}</span>
-                    <span style={{ fontSize: "0.8rem", color: "var(--hs-muted)" }}>
-                      {t.observation_count === 1
-                        ? "1 example"
-                        : `${t.observation_count} examples`}
+                    <span style={{ fontSize: "0.78rem", color: "var(--bt-muted)" }}>
+                      {t.observation_count === 1 ? "1 example" : `${t.observation_count} examples`}
                     </span>
                   </li>
                 ))}
@@ -527,7 +612,7 @@ export default async function PracticeDetailPage({
 
           {related.length > 0 && (
             <div className="hs-sheet hs-sheet-pad">
-              <h3 style={{ margin: "0 0 10px", fontSize: "0.95rem", color: "var(--hs-navy)" }}>
+              <h3 style={{ margin: "0 0 10px", fontSize: "0.92rem", fontWeight: 700, color: "var(--bt-ink)" }}>
                 Related practices
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -537,14 +622,14 @@ export default async function PracticeDetailPage({
                     href={`/practices/${r.slug}`}
                     style={{
                       textDecoration: "none",
-                      borderBottom: "1px solid #eef2f6",
+                      borderBottom: "1px solid #f0efe9",
                       paddingBottom: "10px",
                     }}
                   >
-                    <div style={{ fontWeight: 600, fontSize: "0.9rem", color: "var(--hs-navy)" }}>
+                    <div style={{ fontWeight: 700, fontSize: "0.88rem", color: "var(--bt-ink)" }}>
                       {r.name}
                     </div>
-                    <div style={{ fontSize: "0.82rem", color: "var(--hs-muted)", marginTop: "2px" }}>
+                    <div style={{ fontSize: "0.8rem", color: "var(--bt-muted)", marginTop: "2px" }}>
                       {r.short_description}
                     </div>
                   </Link>

@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { query } from "@/db/pool";
 import { getCorpusStats, listPractices } from "@/lib/queries";
-import { isSnapshotMode, loadCorpusSnapshot } from "@/lib/snapshot";
+import {
+  isSnapshotMode,
+  loadCorpusSnapshot,
+  type SnapshotWeeklyBriefing,
+} from "@/lib/snapshot";
 import { HomeDiscovery } from "@/components/HomeDiscovery";
-import { PracticeCard, type PracticeCardMeta } from "@/components/PracticeCard";
+import { type PracticeCardMeta } from "@/components/PracticeCard";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +18,9 @@ async function loadHomeExtras(): Promise<{
     slug: string;
     title: string;
     subtitle: string;
+    practiceCount: number;
   }>;
+  latestBriefing: SnapshotWeeklyBriefing | null;
 }> {
   if (isSnapshotMode()) {
     const snap = loadCorpusSnapshot();
@@ -37,7 +43,17 @@ async function loadHomeExtras(): Promise<{
       }
     }
 
-    return { metaById, collections: snap.collections };
+    return {
+      metaById,
+      collections: snap.collections.map((c) => ({
+        id: c.id,
+        slug: c.slug,
+        title: c.title,
+        subtitle: c.subtitle,
+        practiceCount: (c.practiceIds ?? []).length,
+      })),
+      latestBriefing: snap.weeklyBriefings?.[0] ?? null,
+    };
   }
 
   const [trendsRes, toolsRes, colsRes] = await Promise.all([
@@ -52,8 +68,13 @@ async function loadHomeExtras(): Promise<{
        JOIN tools t ON t.id = pt.tool_id
        ORDER BY pt.observation_count DESC, t.name ASC`
     ),
-    query<{ id: string; slug: string; title: string; subtitle: string }>(
-      `SELECT id, slug, title, subtitle FROM collections WHERE is_published = TRUE ORDER BY display_order ASC`
+    query<{ id: string; slug: string; title: string; subtitle: string; practice_count: string }>(
+      `SELECT c.id, c.slug, c.title, c.subtitle, COUNT(cp.practice_id)::text AS practice_count
+       FROM collections c
+       LEFT JOIN collection_practices cp ON cp.collection_id = c.id
+       WHERE c.is_published = TRUE
+       GROUP BY c.id
+       ORDER BY c.display_order ASC`
     ),
   ]);
 
@@ -72,13 +93,19 @@ async function loadHomeExtras(): Promise<{
     }
   }
 
-  return { metaById, collections: colsRes.rows };
+  return {
+    metaById,
+    collections: colsRes.rows.map((c) => ({
+      ...c,
+      practiceCount: Number(c.practice_count),
+    })),
+    latestBriefing: null,
+  };
 }
 
 export default async function HomePage() {
-  const [allRes, recentRes, stats, extras] = await Promise.all([
+  const [allRes, stats, extras] = await Promise.all([
     listPractices({ sort: "evidenced", limit: 100 }),
-    listPractices({ sort: "newest", limit: 3 }),
     getCorpusStats(),
     loadHomeExtras(),
   ]);
@@ -105,43 +132,129 @@ export default async function HomePage() {
         <span className="bt-updated-pill">Updated {lastUpdated}</span>
       </section>
 
-      {/* Immediate interactive discovery grid */}
-      <HomeDiscovery practices={allRes.items} metaById={extras.metaById} />
-
-      {/* Recently spotted */}
-      {recentRes.items.length > 0 && (
-        <section className="bt-section">
-          <div className="bt-section-head">
+      {/* Prominent Weekly Intelligence Briefing: What's new this week */}
+      {extras.latestBriefing && extras.latestBriefing.items.length > 0 && (
+        <section
+          className="hs-sheet"
+          style={{ marginBottom: "24px", borderColor: "#d6dff5" }}
+          aria-labelledby="weekly-briefing-heading"
+        >
+          <div
+            className="hs-sheet-tint"
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "10px",
+              background: "#f6f8fe",
+            }}
+          >
             <div>
-              <h2 className="bt-section-title">Recently spotted</h2>
-              <p className="bt-section-sub">
-                The newest workflows practitioners have started sharing.
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                <h2
+                  id="weekly-briefing-heading"
+                  className="bt-section-title"
+                  style={{ fontSize: "1.05rem", margin: 0 }}
+                >
+                  What&apos;s new this week
+                </h2>
+                <span className="hs-badge hs-badge-engineering">
+                  Edition #{extras.latestBriefing.edition_number}
+                </span>
+                <span style={{ fontSize: "0.78rem", color: "var(--bt-muted)" }}>
+                  {new Date(extras.latestBriefing.week_start).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                  })}{" "}
+                  to{" "}
+                  {new Date(extras.latestBriefing.week_end).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </span>
+              </div>
+              <p style={{ margin: "3px 0 0", fontSize: "0.85rem", color: "var(--bt-muted)" }}>
+                {extras.latestBriefing.summary}
               </p>
             </div>
-            <Link href="/explore?sort=newest" className="bt-btn-secondary">
-              All recent →
+            <Link
+              href={`/briefings/${extras.latestBriefing.slug}`}
+              className="bt-btn-secondary"
+            >
+              Read full briefing →
             </Link>
           </div>
-          <div className="bt-card-grid">
-            {recentRes.items.map((p) => (
-              <PracticeCard key={p.id} practice={p} meta={extras.metaById[p.id]} />
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "1px",
+              background: "var(--bt-border)",
+            }}
+          >
+            {extras.latestBriefing.items.slice(0, 4).map((item) => (
+              <div
+                key={item.id}
+                style={{
+                  background: "#ffffff",
+                  padding: "14px 16px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "8px",
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: "0.72rem", color: "var(--bt-muted)", marginBottom: "4px" }}>
+                    {new Date(item.source_published_at).toLocaleDateString("en-GB", {
+                      day: "numeric",
+                      month: "short",
+                    })}{" "}
+                    · {item.source_name}
+                  </div>
+                  <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--bt-ink)", lineHeight: 1.35, marginBottom: "5px" }}>
+                    {item.headline}
+                  </div>
+                  <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--bt-muted)", lineHeight: 1.48 }}>
+                    {item.why_it_matters}
+                  </p>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: "8px", fontSize: "0.78rem", paddingTop: "6px" }}>
+                  {item.practice_slug ? (
+                    <Link
+                      href={`/practices/${item.practice_slug}`}
+                      style={{ color: "var(--bt-accent)", fontWeight: 700, textDecoration: "none" }}
+                    >
+                      {item.practice_name} →
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                </div>
+              </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* Curated collections */}
+      {/* Immediate interactive discovery grid (discipline filter + search + sort) */}
+      <HomeDiscovery practices={allRes.items} metaById={extras.metaById} />
+
+      {/* Curated editorial collections (linking to dedicated collection pages) */}
       {extras.collections.length > 0 && (
         <section className="bt-section">
           <div className="bt-section-head">
             <div>
               <h2 className="bt-section-title">Curated collections</h2>
               <p className="bt-section-sub">
-                Related practices grouped around how teams are shifting their workflows.
+                Editorial groupings exploring broader shifts across product, design and engineering.
               </p>
             </div>
             <Link href="/collections" className="bt-btn-secondary">
-              View collections →
+              All collections →
             </Link>
           </div>
           <div
@@ -154,98 +267,25 @@ export default async function HomePage() {
             {extras.collections.map((c) => (
               <Link
                 key={c.id}
-                href={`/explore?q=${encodeURIComponent(c.title.split(" ").slice(-1)[0])}`}
+                href={`/collections/${c.slug}`}
                 className="bt-card"
                 style={{ padding: "16px 18px" }}
               >
                 <div>
-                  <h3 className="bt-card-title" style={{ marginTop: 0 }}>
+                  <span className="hs-badge hs-badge-stage" style={{ marginBottom: "6px" }}>
+                    {c.practiceCount} practices
+                  </span>
+                  <h3 className="bt-card-title" style={{ marginTop: "4px" }}>
                     {c.title}
                   </h3>
                   <p className="bt-card-desc">{c.subtitle}</p>
                 </div>
-                <span className="bt-card-cta">Explore collection →</span>
+                <span className="bt-card-cta">Read collection →</span>
               </Link>
             ))}
           </div>
         </section>
       )}
-
-      {/* Changing ways of working */}
-      <section className="bt-section">
-        <div className="bt-section-head">
-          <div>
-            <h2 className="bt-section-title">Changing ways of working</h2>
-            <p className="bt-section-sub">
-              Where established habits are giving way to new approaches.
-            </p>
-          </div>
-        </div>
-
-        <div className="hs-shift-grid">
-          <div className="hs-shift-card">
-            <span className="hs-badge hs-badge-product">Product discovery</span>
-            <div className="hs-shift-compare">
-              <div className="hs-shift-box">
-                <div style={{ fontSize: "0.7rem", color: "var(--bt-muted)", textTransform: "uppercase", fontWeight: 700 }}>
-                  Established
-                </div>
-                <strong style={{ display: "block", marginTop: "3px", fontSize: "0.9rem" }}>
-                  Written specs
-                </strong>
-                <div className="bt-mono" style={{ fontSize: "0.74rem", color: "var(--bt-muted)", marginTop: "3px" }}>
-                  PRD → Design → Build
-                </div>
-              </div>
-              <div className="hs-shift-box hs-shift-box-emerging">
-                <div style={{ fontSize: "0.7rem", color: "var(--bt-accent)", textTransform: "uppercase", fontWeight: 700 }}>
-                  Emerging
-                </div>
-                <strong style={{ display: "block", marginTop: "3px", fontSize: "0.9rem" }}>
-                  Working prototypes
-                </strong>
-                <div className="bt-mono" style={{ fontSize: "0.74rem", color: "var(--bt-accent)", marginTop: "3px" }}>
-                  Prototype → Test → Refine
-                </div>
-              </div>
-            </div>
-            <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--bt-muted)" }}>
-              Product managers and designers are building interactive prototypes with real UI components before writing long requirements docs.
-            </p>
-          </div>
-
-          <div className="hs-shift-card">
-            <span className="hs-badge hs-badge-engineering">Engineering workflow</span>
-            <div className="hs-shift-compare">
-              <div className="hs-shift-box">
-                <div style={{ fontSize: "0.7rem", color: "var(--bt-muted)", textTransform: "uppercase", fontWeight: 700 }}>
-                  Established
-                </div>
-                <strong style={{ display: "block", marginTop: "3px", fontSize: "0.9rem" }}>
-                  One branch at a time
-                </strong>
-                <div className="bt-mono" style={{ fontSize: "0.74rem", color: "var(--bt-muted)", marginTop: "3px" }}>
-                  Checkout → Edit → PR
-                </div>
-              </div>
-              <div className="hs-shift-box hs-shift-box-emerging">
-                <div style={{ fontSize: "0.7rem", color: "var(--bt-accent)", textTransform: "uppercase", fontWeight: 700 }}>
-                  Emerging
-                </div>
-                <strong style={{ display: "block", marginTop: "3px", fontSize: "0.9rem" }}>
-                  Parallel agent worktrees
-                </strong>
-                <div className="bt-mono" style={{ fontSize: "0.74rem", color: "var(--bt-accent)", marginTop: "3px" }}>
-                  Worktrees → Agents → Review
-                </div>
-              </div>
-            </div>
-            <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--bt-muted)" }}>
-              Developers are spinning up isolated Git worktrees so several coding agents can work on separate tasks concurrently without clashing.
-            </p>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

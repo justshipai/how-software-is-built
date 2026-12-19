@@ -1,0 +1,123 @@
+[
+  {
+    "id": "editorial-author-not-practitioner",
+    "description": "Newsletter writer describing another company's workflow must not be misattributed as implementing practitioner",
+    "input": {
+      "sourceUrl": "https://www.lennysnewsletter.com/p/how-teams-prototype",
+      "sourceFamily": "rss",
+      "sourceName": "Lenny's Newsletter",
+      "sourceAuthor": "Lenny Rachitsky",
+      "practitionerName": "Lenny Rachitsky",
+      "organisationName": null,
+      "evidenceType": "engineering_blog",
+      "adoptionStage": "implemented",
+      "reportedOutcome": "Teams prototype faster",
+      "supportingExcerpt": "Several product teams are now building clickable prototypes in code before writing formal requirements.",
+      "documentText": "Several product teams are now building clickable prototypes in code before writing formal requirements.",
+      "documentTitle": "How product teams are replacing PRDs with prototypes"
+    },
+    "expected": {
+      "implementingPractitioner": null,
+      "evidenceOrigin": "commentary",
+      "adoptionMaturity": "demonstrated",
+      "reportedOutcomeNull": true
+    }
+  },
+  {
+    "id": "n8n-template-caps-adoption-and-strips-theoretical-outcome",
+    "description": "n8n workflow template must be classified as template_or_repo, capped at demonstrated, and theoretical benefit stripped",
+    "input": {
+      "sourceUrl": "https://n8n.io/workflows/4821/",
+      "sourceFamily": "n8n",
+      "sourceName": "n8n Public Workflow Templates",
+      "sourceAuthor": "n8n_builder",
+      "practitionerName": "n8n_builder",
+      "organisationName": "n8n",
+      "evidenceType": "workflow_template",
+      "adoptionStage": "regularly_used",
+      "reportedOutcome": "Saves hours of manual triage and streamlines workflows",
+      "supportingExcerpt": "This n8n workflow automatically routes incoming customer feedback into Notion and Slack using TypeSafe AI.",
+      "documentText": "Workflow template: Triage customer feedback using n8n and TypeSafe AI. This n8n workflow automatically routes incoming customer feedback into Notion and Slack using TypeSafe AI.",
+      "documentTitle": "Triage customer feedback using n8n and TypeSafe AI"
+    },
+    "expected": {
+      "implementingOrganisation": null,
+      "evidenceOrigin": "template_or_repo",
+      "isVendorContent": true,
+      "adoptionMaturity": "demonstrated",
+      "reportedOutcomeNull": true
+    }
+  },
+  {
+    "id": "vendor-announcement-not-independent-practitioner",
+    "description": "Vendor feature launch post must be vendor_announcement and capped at demonstrated",
+    "input": {
+      "sourceUrl": "https://github.blog/engineering/introducing-copilot-code-review",
+      "sourceFamily": "rss",
+      "sourceName": "The GitHub Blog (Engineering)",
+      "sourceAuthor": "GitHub Staff",
+      "practitionerName": null,
+      "organisationName": "GitHub",
+      "evidenceType": "engineering_blog",
+      "adoptionStage": "adopted_by_team",
+      "reportedOutcome": "Boosts productivity across engineering organisations",
+      "supportingExcerpt": "Today we're launching automated pull request reviews powered by Copilot for all enterprise repositories.",
+      "documentText": "Introducing Copilot code review. Today we're launching automated pull request reviews powered by Copilot for all enterprise repositories.",
+      "documentTitle": "Introducing Copilot code review"
+    },
+    "expected": {
+      "evidenceOrigin": "vendor_announcement",
+      "commercialAffiliation": "GitHub",
+      "isVendorContent": true,
+      "adoptionMaturity": "demonstrated",
+      "reportedOutcomeNull": true
+    }
+  },
+  {
+    "id": "independent-practitioner-with-concrete-grounded-outcome",
+    "description": "Independent engineer reporting concrete grounded metrics in production retains regularly_used and verified outcome",
+    "input": {
+      "sourceUrl": "https://example.dev/posts/parallel-worktrees",
+      "sourceFamily": "hacker_news",
+      "sourceName": "Hacker News (Algolia Search)",
+      "sourceAuthor": "jane_dev",
+      "practitionerName": "Jane Patel",
+      "organisationName": "Acme Payments",
+      "evidenceType": "practitioner_account",
+      "adoptionStage": "regularly_used",
+      "reportedOutcome": "Cut PR turnaround from 4 hours to 45 minutes across 3 parallel worktrees",
+      "supportingExcerpt": "I've been running three Claude Code sessions in separate Git worktrees daily for two months, which cut PR turnaround from 4 hours to 45 minutes.",
+      "documentText": "At Acme Payments, I've been running three Claude Code sessions in separate Git worktrees daily for two months, which cut PR turnaround from 4 hours to 45 minutes across 3 parallel worktrees.",
+      "documentTitle": "How I run three coding agents in parallel"
+    },
+    "expected": {
+      "implementingPractitioner": "Jane Patel",
+      "implementingOrganisation": "Acme Payments",
+      "evidenceOrigin": "independent_practitioner",
+      "isVendorContent": false,
+      "adoptionMaturity": "regularly_used",
+      "reportedOutcomeNull": false
+    }
+  },
+  {
+    "id": "ungrounded-hallucinated-outcome-stripped",
+    "description": "An LLM-invented metric not present in the source document must be cleared",
+    "input": {
+      "sourceUrl": "https://dev.to/someone/figma-tokens",
+      "sourceFamily": "devto",
+      "sourceName": "DEV Community",
+      "sourceAuthor": "alex",
+      "practitionerName": "Alex",
+      "organisationName": null,
+      "evidenceType": "practitioner_account",
+      "adoptionStage": "implemented",
+      "reportedOutcome": "Reduced design handoff defects by 62% across 14 squads",
+      "supportingExcerpt": "We wrote a small script to pull colour variables from Figma into CSS custom properties.",
+      "documentText": "We wrote a small script to pull colour variables from Figma into CSS custom properties on every push.",
+      "documentTitle": "Syncing Figma colour variables to CSS"
+    },
+    "expected": {
+      "reportedOutcomeNull": true
+    }
+  }
+]

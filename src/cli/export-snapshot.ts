@@ -15,12 +15,22 @@ async function main() {
     toolsRes,
     trendsRes,
     collectionsRes,
+    collectionPracticesRes,
+    briefingsRes,
+    briefingItemsRes,
     sourcesRes,
     reviewRes,
     costRes,
     countsRes,
   ] = await Promise.all([
-    query<PracticeRowDb & { what_were_learning?: string }>(
+    query<
+      PracticeRowDb & {
+        what_were_learning?: string;
+        momentum_label?: string;
+        workflow_shift?: { traditional: string; emerging: string } | null;
+        insight_claims?: Array<{ insight: string; supportingObservationIds: string[] }>;
+      }
+    >(
       `SELECT * FROM practices WHERE publication_status = 'published' ORDER BY observation_count DESC, independent_source_count DESC, name ASC`
     ),
     query<{ practice_id: string; alias: string }>(
@@ -50,15 +60,22 @@ async function main() {
       description: string;
       example_headline: string | null;
       what_they_did: string | null;
+      source_author: string | null;
+      source_publisher: string | null;
+      implementing_practitioner: string | null;
+      implementing_organisation: string | null;
       practitioner_name: string | null;
       practitioner_role: string | null;
       organisation_name: string | null;
       evidence_type: string;
+      evidence_origin: string;
+      commercial_affiliation: string | null;
       adoption_stage: string;
       is_vendor_content: boolean;
       supporting_excerpt: string;
       source_url: string;
       published_at: Date | null;
+      discovered_at: Date | null;
       reported_outcome: string | null;
       extraction_confidence: string;
       tools: string[];
@@ -68,9 +85,12 @@ async function main() {
     }>(
       `SELECT o.id, po.practice_id, o.candidate_name, o.description,
               o.example_headline, o.what_they_did,
+              o.source_author, o.source_publisher,
+              o.implementing_practitioner, o.implementing_organisation,
               o.practitioner_name, o.practitioner_role, o.organisation_name,
-              o.evidence_type, o.adoption_stage, o.is_vendor_content,
-              o.supporting_excerpt, o.source_url, o.published_at,
+              o.evidence_type, o.evidence_origin, o.commercial_affiliation,
+              o.adoption_stage, o.is_vendor_content,
+              o.supporting_excerpt, o.source_url, o.published_at, o.discovered_at,
               o.reported_outcome, o.extraction_confidence, o.tools,
               s.name AS source_name, s.source_family, d.title AS document_title
        FROM practice_observations po
@@ -132,8 +152,57 @@ async function main() {
       title: string;
       subtitle: string;
       editorial_intro: string;
+      how_they_relate: string;
+      emerging_patterns: string;
+      curated_updated_at: Date;
     }>(
-      `SELECT id, slug, title, subtitle, editorial_intro FROM collections WHERE is_published = TRUE ORDER BY display_order ASC`
+      `SELECT id, slug, title, subtitle, editorial_intro, how_they_relate, emerging_patterns, curated_updated_at
+       FROM collections WHERE is_published = TRUE ORDER BY display_order ASC`
+    ),
+    query<{ collection_id: string; practice_id: string }>(
+      `SELECT cp.collection_id, cp.practice_id
+       FROM collection_practices cp
+       JOIN practices p ON p.id = cp.practice_id
+       WHERE p.publication_status = 'published'
+       ORDER BY cp.display_order ASC`
+    ),
+    query<{
+      id: string;
+      slug: string;
+      edition_number: number;
+      edition_date: string;
+      week_start: string;
+      week_end: string;
+      title: string;
+      summary: string;
+      published_at: Date;
+    }>(
+      `SELECT id, slug, edition_number, edition_date::text, week_start::text, week_end::text,
+              title, summary, published_at
+       FROM weekly_briefings
+       WHERE status = 'published'
+       ORDER BY edition_date DESC`
+    ),
+    query<{
+      id: string;
+      briefing_id: string;
+      category: string;
+      headline: string;
+      what_happened: string;
+      why_it_matters: string;
+      practice_id: string | null;
+      practice_slug: string | null;
+      practice_name: string | null;
+      source_url: string;
+      source_name: string;
+      source_published_at: Date;
+    }>(
+      `SELECT bi.id, bi.briefing_id, bi.category, bi.headline, bi.what_happened, bi.why_it_matters,
+              bi.practice_id, p.slug AS practice_slug, p.name AS practice_name,
+              bi.source_url, bi.source_name, bi.source_published_at
+       FROM briefing_items bi
+       LEFT JOIN practices p ON p.id = bi.practice_id
+       ORDER BY bi.display_order ASC`
     ),
     query<{
       name: string;
@@ -141,16 +210,21 @@ async function main() {
       reliability_tier: string;
       historical_availability: string | null;
       doc_count: string;
+      obs_count: string;
       last_successful_at: Date | null;
       last_error_message: string | null;
     }>(
       `SELECT s.name, s.source_family, s.reliability_tier, s.historical_availability,
-              COUNT(d.id)::text AS doc_count, s.last_successful_at, s.last_error_message
+              COUNT(DISTINCT d.id)::text AS doc_count,
+              COUNT(DISTINCT o.id)::text AS obs_count,
+              s.last_successful_at, s.last_error_message
        FROM sources s
        LEFT JOIN documents d ON d.source_id = s.id
+       LEFT JOIN observations o ON o.document_id = d.id AND o.duplicate_group_id IS NULL
        WHERE s.is_enabled = TRUE
        GROUP BY s.id
-       ORDER BY COUNT(d.id) DESC`
+       HAVING COUNT(DISTINCT d.id) > 0
+       ORDER BY COUNT(DISTINCT d.id) DESC`
     ),
     query<{
       id: string;
@@ -196,9 +270,9 @@ async function main() {
          (SELECT COUNT(*)::text FROM documents WHERE relevance_status = 'relevant') AS relevant_docs,
          (SELECT COUNT(*)::text FROM observations WHERE duplicate_group_id IS NULL AND review_status <> 'rejected') AS valid_obs,
          (SELECT COUNT(*)::text FROM practices WHERE publication_status = 'published') AS practices,
-         (SELECT COUNT(*)::text FROM sources WHERE is_enabled = TRUE) AS sources,
+         (SELECT COUNT(*)::text FROM sources WHERE is_enabled = TRUE AND EXISTS (SELECT 1 FROM documents d WHERE d.source_id = sources.id)) AS sources,
          (SELECT COUNT(*)::text FROM review_queue WHERE status = 'pending') AS pending_review,
-         (SELECT MAX(last_successful_at) FROM sources) AS last_ingest`
+         (SELECT MAX(last_successful_at) FROM sources WHERE is_enabled = TRUE) AS last_ingest`
     ),
   ]);
 
@@ -228,6 +302,20 @@ async function main() {
     relatedByPractice[rel.from_practice_id] = arr;
   }
 
+  const practiceIdsByCol = new Map<string, string[]>();
+  for (const cp of collectionPracticesRes.rows) {
+    const arr = practiceIdsByCol.get(cp.collection_id) ?? [];
+    arr.push(cp.practice_id);
+    practiceIdsByCol.set(cp.collection_id, arr);
+  }
+
+  const itemsByBriefing = new Map<string, typeof briefingItemsRes.rows>();
+  for (const bi of briefingItemsRes.rows) {
+    const arr = itemsByBriefing.get(bi.briefing_id) ?? [];
+    arr.push(bi);
+    itemsByBriefing.set(bi.briefing_id, arr);
+  }
+
   const snapshot = {
     exportedAt: new Date().toISOString(),
     stats: {
@@ -250,10 +338,14 @@ async function main() {
         catsByPractice.get(r.id) ?? []
       ),
       whatWereLearning: r.what_were_learning ?? "",
+      momentumLabel: r.momentum_label ?? "insufficient_data",
+      workflowShift: r.workflow_shift ?? null,
+      insightClaims: Array.isArray(r.insight_claims) ? r.insight_claims : [],
     })),
     observations: observationsRes.rows.map((o) => ({
       ...o,
       published_at: o.published_at ? o.published_at.toISOString() : null,
+      discovered_at: o.discovered_at ? o.discovered_at.toISOString() : null,
       extraction_confidence: Number(o.extraction_confidence),
     })),
     tools: toolsRes.rows,
@@ -276,10 +368,23 @@ async function main() {
       coverageVersion: t.coverage_version,
     })),
     categories: categoriesRes.rows,
-    collections: collectionsRes.rows,
+    collections: collectionsRes.rows.map((c) => ({
+      ...c,
+      curated_updated_at: c.curated_updated_at.toISOString(),
+      practiceIds: practiceIdsByCol.get(c.id) ?? [],
+    })),
+    weeklyBriefings: briefingsRes.rows.map((b) => ({
+      ...b,
+      published_at: b.published_at.toISOString(),
+      items: (itemsByBriefing.get(b.id) ?? []).map((it) => ({
+        ...it,
+        source_published_at: it.source_published_at.toISOString(),
+      })),
+    })),
     sources: sourcesRes.rows.map((s) => ({
       ...s,
       doc_count: Number(s.doc_count),
+      obs_count: Number(s.obs_count),
       last_successful_at: s.last_successful_at
         ? s.last_successful_at.toISOString()
         : null,
@@ -296,7 +401,7 @@ async function main() {
   const outPath = path.join(outDir, "corpus-snapshot.json");
   fs.writeFileSync(outPath, JSON.stringify(snapshot, null, 2));
   console.log(
-    `Exported real corpus snapshot to ${outPath} (${snapshot.practices.length} published practices, ${snapshot.observations.length} deduplicated examples, ${Object.keys(redirects).length} redirects).`
+    `Exported snapshot: ${snapshot.practices.length} practices, ${snapshot.observations.length} examples, ${snapshot.collections.length} curated collections, ${snapshot.weeklyBriefings.length} weekly briefings, ${snapshot.sources.length} active sources.`
   );
 }
 

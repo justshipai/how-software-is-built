@@ -4,6 +4,37 @@ import type { Practice, TrendSnapshot } from "./types";
 
 export interface SnapshotPractice extends Practice {
   whatWereLearning?: string;
+  momentumLabel?: string;
+  workflowShift?: { traditional: string; emerging: string } | null;
+  insightClaims?: Array<{ insight: string; supportingObservationIds: string[] }>;
+}
+
+export interface SnapshotBriefingItem {
+  id: string;
+  briefing_id: string;
+  category: string;
+  headline: string;
+  what_happened: string;
+  why_it_matters: string;
+  practice_id: string | null;
+  practice_slug: string | null;
+  practice_name: string | null;
+  source_url: string;
+  source_name: string;
+  source_published_at: string;
+}
+
+export interface SnapshotWeeklyBriefing {
+  id: string;
+  slug: string;
+  edition_number: number;
+  edition_date: string;
+  week_start: string;
+  week_end: string;
+  title: string;
+  summary: string;
+  published_at: string;
+  items: SnapshotBriefingItem[];
 }
 
 export interface CorpusSnapshot {
@@ -27,15 +58,22 @@ export interface CorpusSnapshot {
     description: string;
     example_headline?: string | null;
     what_they_did?: string | null;
+    source_author?: string | null;
+    source_publisher?: string | null;
+    implementing_practitioner?: string | null;
+    implementing_organisation?: string | null;
     practitioner_name: string | null;
     practitioner_role: string | null;
     organisation_name: string | null;
     evidence_type: string;
+    evidence_origin?: string;
+    commercial_affiliation?: string | null;
     adoption_stage: string;
     is_vendor_content?: boolean;
     supporting_excerpt: string;
     source_url: string;
     published_at: string | null;
+    discovered_at?: string | null;
     reported_outcome: string | null;
     extraction_confidence: number;
     tools: string[];
@@ -64,13 +102,19 @@ export interface CorpusSnapshot {
     title: string;
     subtitle: string;
     editorial_intro: string;
+    how_they_relate?: string;
+    emerging_patterns?: string;
+    curated_updated_at?: string;
+    practiceIds?: string[];
   }>;
+  weeklyBriefings?: SnapshotWeeklyBriefing[];
   sources: Array<{
     name: string;
     source_family: string;
     reliability_tier: string;
     historical_availability: string | null;
     doc_count: number;
+    obs_count?: number;
     last_successful_at: string | null;
     last_error_message: string | null;
   }>;

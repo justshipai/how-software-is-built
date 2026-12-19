@@ -11,7 +11,7 @@ import {
 } from "@/pipeline/granularity";
 import { parseFeedXml } from "@/pipeline/sources/rss";
 import {
-  classifyPracticeTrend,
+  evaluateCredibleMomentum,
   computeSmoothedGrowth,
 } from "@/pipeline/trends";
 
@@ -105,40 +105,21 @@ describe("Pipeline Integrity & Safeguards (Spec §3, §4, §12, §15, §26)", ()
   });
 
   it("withholds misleading percentage growth on tiny baselines (1 -> 4 becomes Early Signal)", () => {
-    // 1 -> 4 observations must NOT produce a prominent +300% growth figure
     const growth = computeSmoothedGrowth(0.04, 0.01, 4, 1);
     expect(growth).toBeNull();
 
-    const evalResult = classifyPracticeTrend({
-      totalObservations: 3,
+    const evalResult = evaluateCredibleMomentum({
+      totalDeduplicatedObs: 3,
       independentSources: 2,
-      practitionerCount: 3,
-      implementationCount: 1,
-      adoptionEvidenceCount: 0,
-      recent90d: {
-        rawObservations: 3,
-        normalisedRate: 0.03,
-        eligibleCorpus: 100,
-        practitionerCount: 3,
-        independentSourceCount: 2,
-        implementationCount: 1,
-        adoptionEvidenceCount: 0,
-      },
-      prior90d: {
-        rawObservations: 0,
-        normalisedRate: 0,
-        eligibleCorpus: 100,
-        practitionerCount: 0,
-        independentSourceCount: 0,
-        implementationCount: 0,
-        adoptionEvidenceCount: 0,
-      },
-      daysSinceFirstObserved: 20,
+      trailing12mBuckets: [
+        { periodStart: "2026-11-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
+        { periodStart: "2026-12-01", rawCount: 2, normalisedRate: 0.02, eligibleCorpus: 100 },
+      ],
     });
 
-    expect(evalResult.trendStage).toBe("early_signal");
+    expect(evalResult.momentumLabel).toBe("early_signal");
+    expect(evalResult.hasCredibleChart).toBe(false);
     expect(evalResult.growth90d).toBeNull();
-    expect(evalResult.earlySignalNote).toContain("insufficient historical baseline");
   });
 
   it("strips HTML safely without retaining script tags", () => {

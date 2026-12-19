@@ -2,10 +2,27 @@ import { z } from "zod";
 import { getPool } from "@/db/pool";
 import { callStructuredLlm } from "./llm";
 
-const EditorialSynthesisSchema = z.object({
+const AnalystSynthesisSchema = z.object({
   short_description: z.string().min(20).max(220),
-  description: z.string().min(60).max(1200),
-  what_were_learning: z.string().max(900).nullable().optional().default(null),
+  description: z.string().min(60).max(1100),
+  what_were_learning: z.string().max(1100).nullable().optional().default(null),
+  insight_claims: z
+    .array(
+      z.object({
+        insight: z.string().min(20).max(320),
+        supporting_observation_ids: z.array(z.string().uuid()).min(1),
+      })
+    )
+    .max(4)
+    .default([]),
+  workflow_shift: z
+    .object({
+      traditional: z.string().min(15).max(180),
+      emerging: z.string().min(15).max(180),
+    })
+    .nullable()
+    .optional()
+    .default(null),
   examples: z
     .array(
       z.object({
@@ -17,38 +34,50 @@ const EditorialSynthesisSchema = z.object({
     .default([]),
 });
 
-const SYNTHESIS_SYSTEM_PROMPT = `You are a curious, knowledgeable practitioner writing for Builder Trends, an industry publication sharing real, interesting ways product managers, designers and engineers are changing how software is built.
+const ANALYST_SYSTEM_PROMPT = `You are a sharp, sceptical industry analyst writing for Builder Trends, an intelligence publication for experienced product managers, designers and software engineers.
 
-TONE OF VOICE (CRITICAL):
-- Write in plain UK English, sentence case, short sentences and everyday language.
-- NEVER use em dashes (—) or en dashes (–) as punctuation. Use commas, full stops or parentheses instead.
-- NEVER use corporate jargon, academic phrasing, or AI-generated filler ("enhance workflow efficiency", "streamline", "leverage", "utilising", "paradigm shift").
-- Be specific. Explain what is genuinely interesting or different about how people are doing this work.
-- For "short_description": 1–2 punchy, concrete sentences (max 200 chars). Example: "Rather than waiting for one coding agent to finish, developers are running several at once, each working on a different task."
-- For "description": A short, conversational 2–3 sentence introduction explaining how this activity is changing and why someone might find it worth exploring.
-- For "what_were_learning": Interesting patterns, differences between approaches, trade-offs and lessons emerging across the examples. Return null if there is only 1 example or nothing genuinely substantive to say yet.
-- For "examples": For each provided observation_id, write an approachable "headline" (sentence case, e.g. "Running three Claude Code sessions on separate Git worktrees") and a crisp "what_they_did" (1–3 plain sentences explaining what the person or team actually built or did, without inventing results or tools not in the source).
+EDITORIAL STANDARD (CRITICAL):
+- Write in plain UK English, sentence case, short sentences, concrete and analytical.
+- NEVER use em dashes (—) or en dashes (–) as punctuation. Use commas, full stops or parentheses.
+- NEVER use generic filler such as "improves efficiency", "streamlines workflows", "unlocks creativity", "saves time", "boosts productivity", "enhances collaboration" or "paradigm shift" unless quoting a concrete, verified metric from a supporting example.
+- Do NOT merely describe what a practice is. Explain WHAT IS INTERESTING about how it is evolving:
+  * How implementations diverge across practitioners.
+  * Which previously manual activity or boundary between product, design and engineering is shifting.
+  * Concrete trade-offs, limitations or scepticism visible in the evidence.
+  * What new capability is enabling this now.
+- Every item in "insight_claims" MUST cite exact supporting_observation_ids from the input. NEVER invent facts, metrics, tools or adoption claims.
+- If there are fewer than 2 genuinely distinct examples or nothing substantive to analyse yet, set "what_were_learning" to null and "insight_claims" to []. Saying less is far better than manufacturing filler.
+- Set "workflow_shift" ({ "traditional": "...", "emerging": "..." }) ONLY when the practice represents a clear structural shift in an established workflow (otherwise null).
+- For each example in "examples", write a specific, approachable "headline" and a plain 1-2 sentence "what_they_did" grounded strictly in that example's source text. Clearly reflect whether it was a template/demo or real team usage without inflating it.
 
 Return strictly valid JSON matching:
 {
   "short_description": "...",
   "description": "...",
   "what_were_learning": string | null,
-  "examples": [
-    { "observation_id": "uuid", "headline": "...", "what_they_did": "..." }
-  ]
+  "insight_claims": [{ "insight": "...", "supporting_observation_ids": ["uuid"] }],
+  "workflow_shift": { "traditional": "...", "emerging": "..." } | null,
+  "examples": [{ "observation_id": "uuid", "headline": "...", "what_they_did": "..." }]
 }`;
+
+const BANNED_FILLER_RE =
+  /\b(enhances? workflow efficiency|streamlines? workflows?|unlocks? creativity|boosts? productivity|paradigm shift|game-?changer)\b/i;
 
 function stripEmDashes(text: string): string {
   return text.replace(/\s*[—–]\s*/g, ", ").replace(/\s+/g, " ").trim();
 }
 
+export function containsEditorialFiller(text: string): boolean {
+  return BANNED_FILLER_RE.test(text);
+}
+
 export async function synthesisePracticeProfiles(options?: {
   limit?: number;
   minObservations?: number;
+  forceAll?: boolean;
 }): Promise<{ updated: number; published: number; costUsd: number }> {
   const pool = getPool();
-  const limit = options?.limit ?? 80;
+  const limit = options?.limit ?? 40;
   const minObs = options?.minObservations ?? 1;
 
   const practicesRes = await pool.query<{
@@ -62,10 +91,10 @@ export async function synthesisePracticeProfiles(options?: {
      FROM practices
      WHERE publication_status = 'published'
        AND observation_count >= $1
-       AND (profile_version = 0 OR observation_count >= profile_observation_count + 2)
+       AND ($3::boolean = TRUE OR profile_version = 0 OR observation_count >= profile_observation_count + 2)
      ORDER BY observation_count DESC, independent_source_count DESC
      LIMIT $2`,
-    [minObs, limit]
+    [minObs, limit, Boolean(options?.forceAll)]
   );
 
   let updated = 0;
@@ -86,17 +115,19 @@ export async function synthesisePracticeProfiles(options?: {
           method: string | null;
           tools: string[];
           adoption_stage: string;
-          evidence_type: string;
-          is_vendor_content: boolean;
-          practitioner_name: string | null;
-          organisation_name: string | null;
+          evidence_origin: string;
+          implementing_practitioner: string | null;
+          implementing_organisation: string | null;
+          source_author: string | null;
+          source_publisher: string | null;
           reported_outcome: string | null;
           supporting_excerpt: string;
           document_title: string;
         }>(
           `SELECT o.id, o.candidate_name, o.description, o.method, o.tools,
-                  o.adoption_stage, o.evidence_type, o.is_vendor_content,
-                  o.practitioner_name, o.organisation_name, o.reported_outcome,
+                  o.adoption_stage, o.evidence_origin,
+                  o.implementing_practitioner, o.implementing_organisation,
+                  o.source_author, o.source_publisher, o.reported_outcome,
                   o.supporting_excerpt, d.title AS document_title
            FROM practice_observations po
            JOIN observations o ON o.id = po.observation_id
@@ -104,28 +135,28 @@ export async function synthesisePracticeProfiles(options?: {
            WHERE po.practice_id = $1
              AND o.duplicate_group_id IS NULL
              AND o.review_status <> 'rejected'
-           ORDER BY o.extraction_confidence DESC, o.published_at DESC NULLS LAST
+           ORDER BY o.is_vendor_content ASC, o.extraction_confidence DESC, o.published_at DESC NULLS LAST
            LIMIT 12`,
           [p.id]
         );
 
         if (obsRes.rows.length === 0) continue;
+        const validIds = new Set(obsRes.rows.map((o) => o.id));
 
         const userPrompt = `Practice: ${p.name}
 Disciplines: ${p.disciplines.join(", ")}
-Current summary: ${p.short_description}
 
-Documented examples (${obsRes.rows.length}):
+Supporting examples (${obsRes.rows.length}):
 ${obsRes.rows
   .map(
     (o) => `- observation_id: ${o.id}
-  Source title: ${o.document_title}
-  Practitioner: ${o.practitioner_name ?? "Unknown"} (${o.organisation_name ?? "Independent"})
-  Origin: ${o.is_vendor_content ? "Vendor or template" : "Independent practitioner"}
-  Usage evidence: ${o.adoption_stage} (${o.evidence_type})
+  Source title: ${o.document_title} (${o.source_publisher ?? "Public source"}${o.source_author ? `, written by ${o.source_author}` : ""})
+  Evidence origin: ${o.evidence_origin}
+  Adoption maturity: ${o.adoption_stage}
+  Implementing practitioner/org: ${[o.implementing_practitioner, o.implementing_organisation].filter(Boolean).join(", ") || "Not explicitly named"}
   Tools: ${o.tools.join(", ") || "None named"}
-  Description: ${o.description}
-  Reported outcome: ${o.reported_outcome ?? "None reported"}
+  What was observed: ${o.description}
+  Verified reported outcome: ${o.reported_outcome ?? "None verified"}
   Excerpt: "${o.supporting_excerpt}"`
   )
   .join("\n\n")}`;
@@ -133,35 +164,62 @@ ${obsRes.rows
         const res = await callStructuredLlm({
           tier: "fast",
           operation: "synthesis",
-          systemPrompt: SYNTHESIS_SYSTEM_PROMPT,
+          systemPrompt: ANALYST_SYSTEM_PROMPT,
           userPrompt,
-          schema: EditorialSynthesisSchema,
+          schema: AnalystSynthesisSchema,
         });
         totalCostUsd += res.costUsd;
 
+        const cleanClaims = res.data.insight_claims
+          .map((c) => ({
+            insight: stripEmDashes(c.insight),
+            supportingObservationIds: c.supporting_observation_ids.filter((id) =>
+              validIds.has(id)
+            ),
+          }))
+          .filter(
+            (c) =>
+              c.supportingObservationIds.length > 0 &&
+              !containsEditorialFiller(c.insight)
+          );
+
         const whatWereLearning =
-          obsRes.rows.length >= 2 && res.data.what_were_learning
+          obsRes.rows.length >= 2 &&
+          res.data.what_were_learning &&
+          !containsEditorialFiller(res.data.what_were_learning)
             ? stripEmDashes(res.data.what_were_learning)
             : "";
+
+        const workflowShift = res.data.workflow_shift
+          ? {
+              traditional: stripEmDashes(res.data.workflow_shift.traditional),
+              emerging: stripEmDashes(res.data.workflow_shift.emerging),
+            }
+          : null;
 
         await pool.query(
           `UPDATE practices
            SET short_description = $1,
                description = $2,
                what_were_learning = $3,
+               insight_claims = $4,
+               workflow_shift = $5,
                profile_version = profile_version + 1,
                profile_observation_count = observation_count,
                updated_at = NOW()
-           WHERE id = $4`,
+           WHERE id = $6`,
           [
             stripEmDashes(res.data.short_description),
             stripEmDashes(res.data.description),
             whatWereLearning,
+            JSON.stringify(cleanClaims),
+            workflowShift ? JSON.stringify(workflowShift) : null,
             p.id,
           ]
         );
 
         for (const ex of res.data.examples) {
+          if (!validIds.has(ex.observation_id)) continue;
           await pool.query(
             `UPDATE observations
              SET example_headline = $1, what_they_did = $2
