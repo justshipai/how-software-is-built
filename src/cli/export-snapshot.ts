@@ -2,8 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { closePool, query } from "@/db/pool";
 import { mapPracticeRow, type PracticeRowDb } from "@/lib/queries";
+import { recalculateAllTrends } from "@/pipeline/trends";
 
 async function main() {
+  const skipRecalc = process.argv.includes("--skip-recalc");
+  if (!skipRecalc) {
+    const trendRes = await recalculateAllTrends();
+    console.log(
+      `Recalculated trends before export: ${trendRes.practicesUpdated} practices, ${trendRes.snapshotsWritten} monthly buckets, ${trendRes.fixedCohortSources}-source fixed cohort (${trendRes.windowStart} to ${trendRes.windowEnd}).`
+    );
+  }
+
   const [
     practicesRes,
     aliasesRes,

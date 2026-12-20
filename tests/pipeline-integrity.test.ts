@@ -111,6 +111,7 @@ describe("Pipeline Integrity & Safeguards (Spec §3, §4, §12, §15, §26)", ()
     const evalResult = evaluateCredibleMomentum({
       totalDeduplicatedObs: 3,
       independentSources: 2,
+      verifiedImplCount: 2,
       trailing12mBuckets: [
         { periodStart: "2026-11-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
         { periodStart: "2026-12-01", rawCount: 2, normalisedRate: 0.02, eligibleCorpus: 100 },

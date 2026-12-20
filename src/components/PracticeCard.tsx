@@ -21,8 +21,16 @@ export const MOMENTUM_LABEL_TEXT: Record<string, string> = {
   gaining_traction: "Gaining traction",
   sustained_interest: "Sustained interest",
   early_signal: "Early signal",
-  insufficient_data: "Early signal",
+  insufficient_data: "Not enough comparable data yet",
 };
+
+export function hasDisplayableMomentumBadge(momentumKey: string): boolean {
+  return (
+    momentumKey === "gaining_traction" ||
+    momentumKey === "sustained_interest" ||
+    momentumKey === "early_signal"
+  );
+}
 
 function formatFirstSpotted(iso: string | null): string | null {
   if (!iso) return null;
@@ -77,7 +85,8 @@ export function PracticeCard({
   meta?: PracticeCardMeta;
 }) {
   const momentumKey = getMomentumKey(practice);
-  const momentumText = MOMENTUM_LABEL_TEXT[momentumKey] ?? "Early signal";
+  const showMomentumBadge = hasDisplayableMomentumBadge(momentumKey);
+  const momentumText = MOMENTUM_LABEL_TEXT[momentumKey] ?? "Not enough comparable data yet";
   const adoptionText =
     EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated";
 
@@ -113,17 +122,19 @@ export function PracticeCard({
               </span>
             ))}
           </div>
-          <span
-            className={
-              momentumKey === "gaining_traction"
-                ? "hs-badge hs-badge-accelerating"
-                : momentumKey === "sustained_interest"
-                  ? "hs-badge hs-badge-stage"
-                  : "hs-badge hs-badge-early"
-            }
-          >
-            {momentumText}
-          </span>
+          {showMomentumBadge && (
+            <span
+              className={
+                momentumKey === "gaining_traction"
+                  ? "hs-badge hs-badge-accelerating"
+                  : momentumKey === "sustained_interest"
+                    ? "hs-badge hs-badge-stage"
+                    : "hs-badge hs-badge-early"
+              }
+            >
+              {momentumText}
+            </span>
+          )}
         </div>
 
         <h3 className="bt-card-title">{practice.name}</h3>

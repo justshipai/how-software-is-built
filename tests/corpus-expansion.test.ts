@@ -41,6 +41,7 @@ describe("Chronological time-series & historical integrity", () => {
     const res = evaluateCredibleMomentum({
       totalDeduplicatedObs: 5,
       independentSources: 3,
+      verifiedImplCount: 3,
       trailing12mBuckets: [
         { periodStart: "2026-06-01", rawCount: 2, normalisedRate: 0.02, eligibleCorpus: 100 },
         { periodStart: "2026-07-01", rawCount: 0, normalisedRate: 0, eligibleCorpus: 100 },

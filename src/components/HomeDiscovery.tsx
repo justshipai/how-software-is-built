@@ -53,14 +53,17 @@ const ADOPTION_BONUS: Record<string, number> = {
 };
 
 /**
- * Normalise a practice's momentum classification to the same key displayed
- * on its PracticeCard badge so filters, badges and charts always agree.
+ * Keep early_signal strictly separate from insufficient_data so filter pills,
+ * card badges and backend classifications always agree.
  */
-function getDisplayedMomentumKey(practice: SnapshotPractice): Exclude<MomentumFilter, "all"> {
+function getDisplayedMomentumKey(
+  practice: SnapshotPractice
+): "gaining_traction" | "early_signal" | "sustained_interest" | "insufficient_data" {
   const key = getMomentumKey(practice);
   if (key === "gaining_traction") return "gaining_traction";
   if (key === "sustained_interest") return "sustained_interest";
-  return "early_signal";
+  if (key === "early_signal") return "early_signal";
+  return "insufficient_data";
 }
 
 /**
@@ -325,6 +328,19 @@ export function HomeDiscovery({ practices, metaById }: HomeDiscoveryProps) {
     }
   }, [searchOpen]);
 
+  const availableMomentumFilters = useMemo(() => {
+    const counts: Record<string, number> = {
+      gaining_traction: 0,
+      early_signal: 0,
+      sustained_interest: 0,
+    };
+    for (const p of practices) {
+      const key = getDisplayedMomentumKey(p);
+      if (key in counts) counts[key]++;
+    }
+    return MOMENTUM_FILTERS.filter((m) => m.key === "all" || counts[m.key] > 0);
+  }, [practices]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     let list = practices;
@@ -485,13 +501,13 @@ export function HomeDiscovery({ practices, metaById }: HomeDiscoveryProps) {
         </div>
       </div>
 
-      {/* Row 3: Borderless momentum filter pills */}
+      {/* Row 3: Borderless momentum filter pills (options with 0 qualifying practices are hidden) */}
       <div
         className="bt-momentum-pills"
         role="group"
         aria-label="Filter by momentum"
       >
-        {MOMENTUM_FILTERS.map((m) => (
+        {availableMomentumFilters.map((m) => (
           <button
             key={m.key}
             type="button"

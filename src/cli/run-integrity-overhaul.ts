@@ -166,11 +166,12 @@ async function runEditorialNatureReview(): Promise<{
     `SELECT p.id, p.name, p.short_description, p.disciplines,
             COUNT(DISTINCT d.canonical_url) FILTER (
               WHERE o.duplicate_group_id IS NULL AND o.review_status <> 'rejected'
-                AND COALESCE(o.verification_status,'pending') <> 'rejected'
+                AND o.verification_status IN ('accepted','reclassified')
             )::text AS verified_cnt,
             COUNT(DISTINCT d.canonical_url) FILTER (
               WHERE o.duplicate_group_id IS NULL AND o.review_status <> 'rejected'
-                AND COALESCE(o.verification_category,'') IN ('experiment','actual_implementation','repeated_usage','documented_outcome')
+                AND o.verification_status IN ('accepted','reclassified')
+                AND o.verification_category IN ('experiment','actual_implementation','repeated_usage','documented_outcome')
             )::text AS impl_cnt
      FROM practices p
      LEFT JOIN practice_observations po ON po.practice_id = p.id
@@ -288,23 +289,23 @@ async function refreshIndependenceMetrics() {
        SELECT po.practice_id,
               COUNT(DISTINCT d.canonical_url) AS uniq_docs,
               COUNT(DISTINCT d.canonical_url) FILTER (
-                WHERE COALESCE(o.verification_category,'') IN ('experiment','actual_implementation','repeated_usage','documented_outcome')
+                WHERE o.verification_category IN ('experiment','actual_implementation','repeated_usage','documented_outcome')
               ) AS impl_docs,
               COUNT(DISTINCT COALESCE(NULLIF(o.source_publisher,''), s.name)) AS ind_pubs,
               COUNT(DISTINCT NULLIF(o.implementing_organisation,'')) AS ind_orgs,
               MIN(o.published_at) AS min_pub,
               MAX(o.published_at) AS max_pub,
-              bool_or(o.adoption_stage = 'adopted_by_team' AND COALESCE(o.verification_category,'') IN ('repeated_usage','documented_outcome')) AS has_team,
-              bool_or(o.adoption_stage = 'regularly_used' AND COALESCE(o.verification_category,'') IN ('repeated_usage','documented_outcome')) AS has_regular,
-              bool_or(o.adoption_stage = 'implemented' AND COALESCE(o.verification_category,'') IN ('actual_implementation','repeated_usage','documented_outcome')) AS has_impl,
-              bool_or(o.adoption_stage = 'experimented_with' AND COALESCE(o.verification_category,'') IN ('experiment','actual_implementation','repeated_usage','documented_outcome')) AS has_exp
+              bool_or(o.adoption_stage = 'adopted_by_team' AND o.verification_category IN ('repeated_usage','documented_outcome')) AS has_team,
+              bool_or(o.adoption_stage = 'regularly_used' AND o.verification_category IN ('repeated_usage','documented_outcome')) AS has_regular,
+              bool_or(o.adoption_stage = 'implemented' AND o.verification_category IN ('actual_implementation','repeated_usage','documented_outcome')) AS has_impl,
+              bool_or(o.adoption_stage = 'experimented_with' AND o.verification_category IN ('experiment','actual_implementation','repeated_usage','documented_outcome')) AS has_exp
        FROM practice_observations po
        JOIN observations o ON o.id = po.observation_id
        JOIN documents d ON d.id = o.document_id
        JOIN sources s ON s.id = d.source_id
        WHERE o.duplicate_group_id IS NULL
          AND o.review_status <> 'rejected'
-         AND COALESCE(o.verification_status,'pending') <> 'rejected'
+         AND o.verification_status IN ('accepted','reclassified')
          AND COALESCE(o.verification_polarity,'positive') <> 'negative'
        GROUP BY po.practice_id
      ) sub

@@ -64,6 +64,7 @@ describe("Intelligence Pipeline Quality Evaluation (Spec §2, §3, §9)", () => 
     const flat = evaluateCredibleMomentum({
       totalDeduplicatedObs: 5,
       independentSources: 3,
+      verifiedImplCount: 5,
       trailing12mBuckets: [
         { periodStart: "2026-06-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.01, eligibleCorpus: 100, publisherCount: 1 },
         { periodStart: "2026-08-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.01, eligibleCorpus: 100, publisherCount: 1 },
@@ -80,6 +81,7 @@ describe("Intelligence Pipeline Quality Evaluation (Spec §2, §3, §9)", () => 
     const sparse = evaluateCredibleMomentum({
       totalDeduplicatedObs: 4,
       independentSources: 2,
+      verifiedImplCount: 2,
       trailing12mBuckets: [
         { periodStart: "2026-11-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
         { periodStart: "2026-12-01", rawCount: 3, normalisedRate: 0.03, eligibleCorpus: 100 },
@@ -93,6 +95,7 @@ describe("Intelligence Pipeline Quality Evaluation (Spec §2, §3, §9)", () => 
     const rising = evaluateCredibleMomentum({
       totalDeduplicatedObs: 9,
       independentSources: 4,
+      verifiedImplCount: 6,
       trailing12mBuckets: [
         { periodStart: "2026-06-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
         { periodStart: "2026-08-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },

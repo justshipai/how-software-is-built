@@ -57,9 +57,10 @@ async function loadPracticeBySlug(slug: string) {
       }));
 
     const trends = snap.trends.filter((t) => t.practiceId === practice.id);
-    return {
+      return {
       practice,
       momentumLabel: practice.momentumLabel ?? "insufficient_data",
+      momentumExplanation: practice.momentumExplanation ?? null,
       whatWereLearning: practice.whatWereLearning ?? "",
       workflowShift: practice.workflowShift ?? null,
       insightClaims: practice.insightClaims ?? [],
@@ -86,6 +87,7 @@ async function loadPracticeBySlug(slug: string) {
     PracticeRowDb & {
       what_were_learning: string;
       momentum_label: string;
+      momentum_explanation: string | null;
       workflow_shift: { traditional: string; emerging: string } | null;
       insight_claims: Array<{ insight: string; supportingObservationIds: string[] }>;
     }
@@ -194,6 +196,7 @@ async function loadPracticeBySlug(slug: string) {
       categoriesRes.rows.map((c) => c.name)
     ),
     momentumLabel: row.momentum_label ?? "insufficient_data",
+    momentumExplanation: row.momentum_explanation ?? null,
     whatWereLearning: row.what_were_learning ?? "",
     workflowShift: row.workflow_shift ?? null,
     insightClaims: Array.isArray(row.insight_claims) ? row.insight_claims : [],
@@ -257,6 +260,7 @@ export default async function PracticeDetailPage({
   const {
     practice,
     momentumLabel,
+    momentumExplanation,
     whatWereLearning,
     workflowShift,
     insightClaims,
@@ -267,10 +271,15 @@ export default async function PracticeDetailPage({
   } = data;
 
   const firstSpotted = formatShortDate(practice.firstObservedAt);
-  const momentumText = MOMENTUM_LABEL_TEXT[momentumLabel] ?? "Early signal";
+  const momentumText = MOMENTUM_LABEL_TEXT[momentumLabel] ?? "Not enough comparable data yet";
+  const isInsufficientMomentum = momentumLabel === "insufficient_data";
   const adoptionText =
     EVIDENCE_STAGE_LABEL[practice.highestAdoptionStage] ?? "Demonstrated";
-  const showCredibleChart = trends.length >= 3 && observations.length >= 4;
+  const activeTrendMonths = trends.filter((t) => t.rawObservationCount > 0).length;
+  const showCredibleChart =
+    (momentumLabel === "gaining_traction" || momentumLabel === "sustained_interest") &&
+    activeTrendMonths >= 3 &&
+    observations.length >= 4;
 
   return (
     <div className="bt-container">
@@ -288,17 +297,19 @@ export default async function PracticeDetailPage({
               {d}
             </span>
           ))}
-          <span
-            className={
-              momentumLabel === "gaining_traction"
-                ? "hs-badge hs-badge-accelerating"
-                : momentumLabel === "sustained_interest"
-                  ? "hs-badge hs-badge-stage"
-                  : "hs-badge hs-badge-early"
-            }
-          >
-            Momentum: {momentumText}
-          </span>
+          {!isInsufficientMomentum && (
+            <span
+              className={
+                momentumLabel === "gaining_traction"
+                  ? "hs-badge hs-badge-accelerating"
+                  : momentumLabel === "sustained_interest"
+                    ? "hs-badge hs-badge-stage"
+                    : "hs-badge hs-badge-early"
+              }
+            >
+              Momentum: {momentumText}
+            </span>
+          )}
           <span className="hs-badge hs-badge-stage">
             Adoption: {adoptionText}
           </span>
@@ -555,9 +566,32 @@ export default async function PracticeDetailPage({
               At a glance
             </h3>
             <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.84rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
-                <dt style={{ color: "var(--bt-muted)" }}>Momentum</dt>
-                <dd style={{ margin: 0, fontWeight: 700 }}>{momentumText}</dd>
+              <div style={{ borderBottom: "1px solid #f0efe9", paddingBottom: "8px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: "10px" }}>
+                  <dt style={{ color: "var(--bt-muted)" }}>Momentum</dt>
+                  <dd
+                    style={{
+                      margin: 0,
+                      fontWeight: isInsufficientMomentum ? 500 : 700,
+                      color: isInsufficientMomentum ? "var(--bt-muted)" : "var(--bt-ink)",
+                      textAlign: "right",
+                    }}
+                  >
+                    {momentumText}
+                  </dd>
+                </div>
+                {!showCredibleChart && momentumExplanation && (
+                  <p
+                    style={{
+                      margin: "5px 0 0",
+                      fontSize: "0.78rem",
+                      lineHeight: 1.45,
+                      color: "var(--bt-muted)",
+                    }}
+                  >
+                    {momentumExplanation}
+                  </p>
+                )}
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #f0efe9", paddingBottom: "6px" }}>
                 <dt style={{ color: "var(--bt-muted)" }}>Adoption maturity</dt>

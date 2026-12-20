@@ -42,7 +42,7 @@ describe("Evidence & momentum integrity regression suite", () => {
     });
     expect(burst.momentumLabel).not.toBe("gaining_traction");
     expect(burst.hasCredibleChart).toBe(false);
-    expect(burst.momentumExplanation).toContain("Insufficient comparable evidence");
+    expect(burst.momentumExplanation).toContain("Not enough comparable");
   });
 
   it("rejects single-month spike collapse even with 3+ publishers", () => {
@@ -76,10 +76,15 @@ describe("Evidence & momentum integrity regression suite", () => {
         { periodStart: "2026-12-01", rawCount: 1, verifiedImplCount: 0, normalisedRate: 0.003, eligibleCorpus: 300, publisherCount: 1 },
       ],
       excludeIncompleteCurrentMonth: "2026-12-01",
+      fixedCohortSize: 19,
+      allTimeVerifiedObs: 20,
     });
     expect(evalRes.momentumLabel).toBe("gaining_traction");
     expect(evalRes.growth90d).toBeGreaterThanOrEqual(50);
-    expect(evalRes.momentumExplanation).toContain("Aug 26 and Nov 26");
+    expect(evalRes.momentumExplanation).toContain("Aug 26 to Nov 26");
+    expect(evalRes.momentumExplanation).toContain("19-source fixed monitored cohort");
+    expect(evalRes.momentumExplanation).toContain("All-time verified examples: 20");
+    expect(evalRes.momentumExplanation).toContain("11 verified examples");
   });
 
   it("withholds gaining_traction when all evidence is educational explanations (0 verified implementations)", () => {
@@ -96,5 +101,45 @@ describe("Evidence & momentum integrity regression suite", () => {
       excludeIncompleteCurrentMonth: "2026-12-01",
     });
     expect(eduOnly.momentumLabel).toBe("sustained_interest");
+  });
+
+  it("separates early_signal from insufficient_data based on practice nature and verified usage", () => {
+    const buckets = [
+      { periodStart: "2026-10-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.02, eligibleCorpus: 50, publisherCount: 1 },
+      { periodStart: "2026-11-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.02, eligibleCorpus: 50, publisherCount: 1 },
+    ];
+
+    const establishedLowData = evaluateCredibleMomentum({
+      totalDeduplicatedObs: 2,
+      independentSources: 2,
+      verifiedImplCount: 2,
+      trailing12mBuckets: buckets,
+      excludeIncompleteCurrentMonth: "2026-12-01",
+      practiceNature: "established",
+    });
+    expect(establishedLowData.momentumLabel).toBe("insufficient_data");
+    expect(establishedLowData.momentumExplanation).toContain("Not enough comparable data yet");
+
+    const emergingUnverified = evaluateCredibleMomentum({
+      totalDeduplicatedObs: 2,
+      independentSources: 2,
+      verifiedImplCount: 0,
+      trailing12mBuckets: buckets,
+      excludeIncompleteCurrentMonth: "2026-12-01",
+      practiceNature: "emerging",
+    });
+    expect(emergingUnverified.momentumLabel).toBe("insufficient_data");
+    expect(emergingUnverified.momentumScore).toBeNull();
+
+    const emergingVerified = evaluateCredibleMomentum({
+      totalDeduplicatedObs: 2,
+      independentSources: 2,
+      verifiedImplCount: 2,
+      trailing12mBuckets: buckets,
+      excludeIncompleteCurrentMonth: "2026-12-01",
+      practiceNature: "emerging",
+    });
+    expect(emergingVerified.momentumLabel).toBe("early_signal");
+    expect(emergingVerified.momentumExplanation).toContain("Early signal:");
   });
 });
