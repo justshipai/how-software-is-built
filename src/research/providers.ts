@@ -11,8 +11,8 @@ export function requireSettings(names: string[]): void {
 }
 
 export class ProviderError extends Error {
-  constructor(public provider: string, public status: number) {
-    super(`${provider} request failed (HTTP ${status})`);
+  constructor(public provider: string, public status: number, diagnostic = "") {
+    super(`${provider} request failed (HTTP ${status})${diagnostic}`);
   }
 }
 
@@ -22,7 +22,17 @@ async function request<T>(provider: string, url: URL | string, options: RequestI
     redirect: "error",
     signal: AbortSignal.timeout(45_000),
   });
-  if (!response.ok) throw new ProviderError(provider, response.status);
+  if (!response.ok) {
+    let diagnostic = "";
+    if (provider === "OpenAI" && (response.status === 400 || response.status === 429)) {
+      const body = await response.json().catch(() => null) as { error?: { code?: unknown; param?: unknown } } | null;
+      const fields = [body?.error?.code, body?.error?.param].filter(
+        (value): value is string => typeof value === "string" && /^[a-z][a-z0-9_.]{0,64}$/i.test(value),
+      );
+      if (fields.length) diagnostic = ` [${fields.join(", ")}]`;
+    }
+    throw new ProviderError(provider, response.status, diagnostic);
+  }
   return response.json() as Promise<T>;
 }
 
@@ -79,7 +89,8 @@ export async function reason<T>(
     model: process.env.RESEARCH_MODEL,
     store: false,
     instructions,
-    input: JSON.stringify(input),
+    input: `Return a JSON object using these inputs.\n${JSON.stringify(input)}`,
+    ...(process.env.RESEARCH_REASONING_EFFORT === "low" ? { reasoning: { effort: "low" } } : {}),
     text: { format: { type: "json_object" } },
     max_output_tokens: maxTokens,
   }, openAiHeaders()));

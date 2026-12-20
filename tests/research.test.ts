@@ -69,6 +69,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
     vi.stubEnv("EXA_API_KEY", "test-exa-key");
     vi.stubEnv("RESEARCH_MODEL", "test-model");
     let planning = 0;
+    let modelCreditAvailable = false;
     let verificationAvailable = false;
     const exaEntry = {
       title: source.title, url: source.url, text: source.body, publishedDate: source.publishedOn,
@@ -95,6 +96,10 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
       if (service.pathname === "/v1/embeddings") {
         return Response.json({ data: [{ embedding: Array(384).fill(1 / Math.sqrt(384)) }], usage: { prompt_tokens: 12 } });
       }
+      expect(details.input).toMatch(/^Return a JSON object using these inputs\./);
+      if (!modelCreditAvailable) {
+        return Response.json({ error: { code: "credit_balance_exhausted", message: "Provider diagnostic" } }, { status: 429 });
+      }
       if (details.instructions.includes("Return a JSON object with actions")) {
         return modelOutput({ actions: planning++ === 0 ? [{ tool: "x", query: "has:links" }] : [], leads: [] });
       }
@@ -103,6 +108,9 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
     });
     vi.stubGlobal("fetch", calls);
 
+    await expect(runResearch("initial")).rejects.toThrow("HTTP 429) [credit_balance_exhausted]");
+    expect(calls.mock.calls.some(([url]) => new URL(url).hostname === "api.x.com")).toBe(false);
+    modelCreditAvailable = true;
     await expect(runResearch("initial")).rejects.toThrow("Exa request failed");
     expect(await listTrends("", false)).toEqual([]);
     verificationAvailable = true;
