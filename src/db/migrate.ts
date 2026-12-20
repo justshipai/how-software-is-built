@@ -7,7 +7,7 @@ export async function runMigrations(migrationsDir?: string, researchOnly = true)
   const dir = migrationsDir ?? path.resolve(process.cwd(), "migrations");
   const files = fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".sql") && (!researchOnly || f === "007_research_first.sql"))
+    .filter((f) => f.endsWith(".sql") && (!researchOnly || ["007_research_first.sql", "008_research_outcomes.sql"].includes(f)))
     .sort();
 
   const pool = getPool();

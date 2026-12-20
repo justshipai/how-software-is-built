@@ -68,7 +68,6 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
     vi.stubEnv("X_BEARER_TOKEN", "test-x-key");
     vi.stubEnv("EXA_API_KEY", "test-exa-key");
     vi.stubEnv("RESEARCH_MODEL", "test-model");
-    let planning = 0;
     let modelCreditAvailable = false;
     let verificationAvailable = false;
     const exaEntry = {
@@ -101,16 +100,18 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
       if (!modelCreditAvailable) {
         return Response.json({ error: { code: "credit_balance_exhausted", message: "Provider diagnostic" } }, { status: 429 });
       }
-      if (details.instructions.includes("Return a JSON object with actions")) {
-        return modelOutput({ actions: planning++ === 0 ? [{ tool: "x", query: "has:links" }, { tool: "github", query: "invalid generated query" }] : [], leads: [] });
+      if (details.instructions.includes("Return JSON actions")) {
+        return modelOutput({ actions: [], leads: [] });
       }
-      if (details.instructions.includes("candidates and dismissed")) return modelOutput({ candidates: [candidate], dismissed: [] });
-      return modelOutput({ approved: true, reason: "Verified source and positive reason to watch.", supportedEvidence: [0] });
+      if (details.instructions.includes("candidates and dismissed")) return modelOutput({ candidates: [{ ...candidate, classification: "trend" }], dismissed: [] });
+      return modelOutput({ approved: true, reason: "Verified the implementation and narrowed the claim.",
+        supportedEvidence: [0], revision: { title: candidate.title, summary: candidate.summary,
+          whyItMatters: candidate.whyItMatters, classification: "early_signal", evidence: candidate.evidence } });
     });
     vi.stubGlobal("fetch", calls);
 
     await expect(runResearch("initial")).rejects.toThrow("HTTP 429) [credit_balance_exhausted]");
-    expect(calls.mock.calls.some(([url]) => new URL(url).hostname === "api.x.com")).toBe(false);
+    expect(calls.mock.calls.filter(([url]) => new URL(url).hostname === "api.x.com")).toHaveLength(2);
     modelCreditAvailable = true;
     await expect(runResearch("initial")).rejects.toThrow("Exa request failed");
     expect(await listTrends("", false)).toEqual([]);
@@ -123,7 +124,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
     const total = calls.mock.calls.length;
     expect(await runResearch("initial")).toMatchObject({ status: "already_completed" });
     expect(calls.mock.calls).toHaveLength(total);
-    expect(calls.mock.calls.filter(([url]) => new URL(url).hostname === "api.x.com")).toHaveLength(1);
+    expect(calls.mock.calls.filter(([url]) => new URL(url).hostname === "api.x.com")).toHaveLength(2);
     const state = await getPool().query<{ state: string }>("SELECT state::text AS state FROM research_runs WHERE run_key = 'initial'");
     expect(state.rows[0].state).not.toContain("discarded content");
   });

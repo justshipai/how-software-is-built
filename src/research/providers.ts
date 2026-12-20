@@ -95,18 +95,21 @@ export async function reason<T>(
     store: false,
     instructions,
     input: `Return a JSON object using these inputs.\n${JSON.stringify(input)}`,
-    ...(process.env.RESEARCH_REASONING_EFFORT === "low" ? { reasoning: { effort: "low" } } : {}),
+    ...(["low", "medium", "high"].includes(process.env.RESEARCH_REASONING_EFFORT ?? "") ? { reasoning: { effort: process.env.RESEARCH_REASONING_EFFORT } } : {}),
     text: { format: { type: "json_object" } },
     max_output_tokens: maxTokens,
-  }, openAiHeaders()), operation === "synthesis" ? 180_000 : 90_000);
+  }, openAiHeaders()), operation === "synthesis" ? 480_000 : 240_000);
   await logUsage(runId, "openai", operation, 1, data.usage);
   const output = data.output.flatMap((item) => item.content ?? [])
     .filter((part) => part.type === "output_text").map((part) => part.text).join("");
   if (data.status !== "completed" || !output) throw new Error(`OpenAI did not complete ${operation}`);
   try {
     return schema.parse(JSON.parse(output));
-  } catch {
-    throw new Error(`OpenAI returned invalid JSON for ${operation}`);
+  } catch (error) {
+    const location = error instanceof z.ZodError ? error.issues.slice(0, 4).map(
+      (issue) => `${issue.path.join(".")} (${issue.code})`,
+    ).join(", ") : "";
+    throw new Error(`OpenAI returned invalid JSON for ${operation}${location ? `: ${location}` : ""}`);
   }
 }
 
@@ -126,7 +129,7 @@ export async function embed(text: string, runId: string | null): Promise<number[
 }
 
 /** Reserve the maximum returned resources before sending a request. A timeout can still be billable. */
-export async function reserveX(runId: string, mode: ResearchMode, requested: number): Promise<number> {
+export async function reserveX(runId: string, mode: ResearchMode, requested: number, receipt?: { id?: string }): Promise<number> {
   const unitPrice = Number(process.env.X_POST_READ_USD || 0.005);
   if (!Number.isFinite(unitPrice) || unitPrice <= 0) throw new Error("Invalid X_POST_READ_USD");
   const client = await getPool().connect();
@@ -140,7 +143,7 @@ export async function reserveX(runId: string, mode: ResearchMode, requested: num
           SELECT u.units, u.estimated_usd, r.mode,
             (u.created_at AT TIME ZONE 'UTC')::date = (now() AT TIME ZONE 'UTC')::date AS today,
             u.created_at > now() - interval '30 days' AS last_month
-          FROM research_usage u JOIN research_runs r ON r.id = u.run_id WHERE u.provider = 'x'
+          FROM research_usage u JOIN research_runs r ON r.id = u.run_id WHERE u.provider = 'x' AND ($1::bigint IS NULL OR r.mode <> 'initial' OR r.id = $1)
         )
         SELECT
           COALESCE(sum(units) FILTER (WHERE mode = 'initial'), 0)::int AS initial,
@@ -150,20 +153,22 @@ export async function reserveX(runId: string, mode: ResearchMode, requested: num
           COALESCE(sum(estimated_usd) FILTER (WHERE mode = 'daily' AND today), 0) AS day_cost,
           COALESCE(sum(estimated_usd) FILTER (WHERE mode = 'daily' AND last_month), 0) AS month_cost
         FROM reservations`,
+      [process.env.X_INITIAL_REMAINING_USD ? runId : null],
     );
     const used = result.rows[0];
     const remaining = (reads: number, dollars: number, spentReads: number, spentUsd: string) =>
       Math.min(reads - spentReads, Math.floor((dollars - Number(spentUsd)) / unitPrice + 1e-9));
     const available = mode === "initial"
-      ? remaining(1000, 5, used.initial, used.initial_cost)
+      ? remaining(1000, Math.min(5, Number(process.env.X_INITIAL_REMAINING_USD || 5)), used.initial, used.initial_cost)
       : Math.min(remaining(200, 1, used.day, used.day_cost), remaining(6000, 30, used.month, used.month_cost));
     const units = Math.max(0, Math.min(100, requested, available));
     if (units >= 10) {
-      await client.query(
+      const inserted = await client.query<{ id: string }>(
         `INSERT INTO research_usage (run_id, provider, operation, units, estimated_usd)
-         VALUES ($1, 'x', 'post_search_reserved', $2, $3)`,
+         VALUES ($1, 'x', 'post_search_reserved', $2, $3) RETURNING id`,
         [runId, units, units * unitPrice],
       );
+      if (receipt) receipt.id = inserted.rows[0].id;
     }
     await client.query("COMMIT");
     return units >= 10 ? units : 0;
@@ -175,24 +180,82 @@ export async function reserveX(runId: string, mode: ResearchMode, requested: num
   }
 }
 
-export async function xSearch(runId: string, mode: ResearchMode, query: string): Promise<string[] | null> {
-  const limit = await reserveX(runId, mode, mode === "initial" ? 25 : 10);
+type XPost = { id?: string; text?: string; note_tweet?: { text?: string };
+  entities?: { urls?: Array<{ expanded_url?: string }>; hashtags?: Array<{ tag: string }> } };
+
+// Analyse post text locally. Only short, aggregated terminology and independently
+// fetchable URLs leave this process. No post copy, thread transcript or author profile
+// is written to the research state, sent to a model provider, or displayed publicly.
+function postTerminology(posts: XPost[]): string[] {
+  const counts = new Map<string, number>();
+  for (const post of posts) {
+    const body = (post.note_tweet?.text ?? post.text ?? "").replace(/https?:\/\/\S+|@[\w]+/g, " ");
+    const terms = new Set([
+      ...(post.entities?.hashtags ?? []).map(({ tag }) => tag),
+      ...Array.from(body.matchAll(/\b(?:[A-Z]{2,}[a-z0-9]*|[a-z]+[A-Z][\w]+|[A-Za-z][\w]+(?:-[A-Za-z][\w]+){1,2})\b/g), ([word]) => word),
+    ]);
+    for (const term of terms) {
+      if (/^[\w-]{3,40}$/.test(term)) counts.set(term, (counts.get(term) ?? 0) + 1);
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1]).slice(0, 18).map(([term]) => term);
+}
+
+export async function xSearch(runId: string, mode: ResearchMode, query: string) {
+  const receipt: { id?: string } = {};
+  const limit = await reserveX(runId, mode, mode === "initial" ? 25 : 10, receipt);
   if (!limit) return null;
   const url = new URL(mode === "initial"
     ? "https://api.x.com/2/tweets/search/all"
     : "https://api.x.com/2/tweets/search/recent");
   if (mode === "initial") {
-    url.searchParams.set("start_time", new Date(Date.now() - 30 * 86400000).toISOString().replace(/\.\d{3}Z$/, "Z"));
+    url.searchParams.set("start_time", new Date(Date.now() - 14 * 86400000).toISOString().replace(/\.\d{3}Z$/, "Z"));
   }
   url.searchParams.set("query", query);
   url.searchParams.set("max_results", String(limit));
-  url.searchParams.set("tweet.fields", "entities");
-  // Keep only independently retrievable outbound URLs. No post text, IDs, users, embeds or metrics are retained.
-  const response = await request<{
-    data?: Array<{ entities?: { urls?: Array<{ expanded_url?: string }> } }>;
-  }>("X", url, { headers: { Authorization: `Bearer ${process.env.X_BEARER_TOKEN}` } });
-  return [...new Set((response.data ?? []).flatMap((item) => item.entities?.urls ?? [])
-    .map((item) => publicSourceUrl(item.expanded_url ?? "")).filter((url) => url !== null))];
+  url.searchParams.set("tweet.fields", "entities,note_tweet,conversation_id");
+  let status: number | null = null;
+  let posts: XPost[];
+  try {
+    const response = await fetch(url, {
+      headers: { Authorization: `Bearer ${process.env.X_BEARER_TOKEN}` },
+      redirect: "error", signal: AbortSignal.timeout(45_000),
+    });
+    status = response.status;
+    if (!response.ok) throw new ProviderError("X", status);
+    posts = ((await response.json()) as { data?: XPost[] }).data ?? [];
+  } catch (error) {
+    await getPool().query(
+      "UPDATE research_usage SET http_status=$2, outcome=$3 WHERE id=$1",
+      [receipt.id, status, error instanceof ProviderError ? "http_error" : "unconfirmed"],
+    );
+    throw error;
+  }
+  const client = await getPool().connect();
+  try {
+    await client.query("BEGIN");
+    const ids = [...new Set(posts.flatMap(({ id }) => id && /^\d+$/.test(id) ? [id] : []))];
+    const fresh = await client.query(
+      `INSERT INTO research_x_seen SELECT (now() AT TIME ZONE 'UTC')::date, unnest($1::text[])
+       ON CONFLICT DO NOTHING RETURNING post_id`, [ids],
+    );
+    const attributable = (fresh.rowCount ?? 0) + posts.filter(({ id }) => !id).length;
+    await client.query(
+      `UPDATE research_usage SET http_status=$2, returned_count=$3, new_post_reads=$4,
+       estimated_usd=$5, outcome='success' WHERE id=$1`,
+      [receipt.id, status, posts.length, attributable, attributable * Number(process.env.X_POST_READ_USD || 0.005)],
+    );
+    await client.query("DELETE FROM research_x_seen WHERE utc_day < (now() AT TIME ZONE 'UTC')::date");
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+  const urls = [...new Set(posts.flatMap((item) => item.entities?.urls ?? [])
+    .map((item) => publicSourceUrl(item.expanded_url ?? "")).filter((link) => link !== null))];
+  return { urls, terms: postTerminology(posts) };
 }
 
 type ExaResult = { url: string; title?: string; text?: string; publishedDate?: string; highlights?: string[] };

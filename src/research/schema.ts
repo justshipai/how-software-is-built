@@ -32,16 +32,26 @@ const text = (maximum: number) => z.string().trim().min(1).max(maximum);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(90);
 const sourceUrl = z.string().max(1000).refine((value) => publicSourceUrl(value) === value);
 
+const actionSchema = z.object({
+  tool: z.enum(["x", "github", "web", "inspect"]),
+  query: text(512),
+  topic: z.preprocess((value) => typeof value === "string"
+    ? value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90).replace(/-$/, "") || null
+    : null, slug.nullish()),
+  source: z.preprocess((value) => typeof value === "string" ? value : null, z.string().nullish()),
+});
 export const planSchema = z.object({
-  actions: z.array(z.object({
-    tool: z.enum(["x", "github", "web", "inspect"]),
-    query: text(512),
-  })).max(8),
-  leads: z.array(text(220)).max(8),
+  actions: z.array(z.unknown()).transform((actions) => actions.flatMap((action) => {
+    const parsed = actionSchema.safeParse(action);
+    return parsed.success ? [parsed.data] : [];
+  }).slice(0, 8)),
+  leads: z.array(z.unknown()).default([]).transform((leads) => leads.flatMap((value) =>
+    typeof value === "string" && value.trim() ? [value.trim().slice(0, 220)] : []).slice(0, 8)),
 });
 
 export const candidateSchema = z.object({
   slug,
+  discoveryKind: z.enum(["resource", "behaviour"]).default("behaviour"),
   classification: z.enum(["trend", "early_signal"]),
   title: text(110),
   summary: text(300),
@@ -65,13 +75,14 @@ export const candidateSchema = z.object({
 });
 
 export const proposalsSchema = z.object({
-  candidates: z.array(candidateSchema).max(12),
+  candidates: z.array(candidateSchema),
   dismissed: z.array(z.object({ title: text(110), reason: text(500) })).max(15),
 });
 
 export const reviewSchema = z.object({
   approved: z.boolean(),
   reason: text(600),
+  revision: candidateSchema.pick({title:true, summary:true, whyItMatters:true, classification:true, evidence:true}).nullish(),
   supportedEvidence: z.array(z.number().int().min(0)).max(8),
 });
 

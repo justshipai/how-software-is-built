@@ -11,7 +11,7 @@ export async function exportTrendSnapshot(output = snapshotPath()) {
   try {
     await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
     const trends = (await client.query(
-      `SELECT slug, title, classification, summary, why_it_matters, aliases, entities, resources, related_slugs,
+      `SELECT slug, title, classification, discovery_kind, summary, why_it_matters, aliases, entities, resources, related_slugs,
               editorial_rank, embedding, embedding_model, first_discovered_at, last_meaningful_update
        FROM trends WHERE status = 'published'
        ORDER BY editorial_rank DESC, last_meaningful_update DESC, slug`,

@@ -14,6 +14,7 @@ export const snapshotSchema = z.object({
     slug,
     title: z.string(),
     classification: z.enum(["trend", "early_signal"]),
+    discovery_kind: z.enum(["resource", "behaviour"]).nullish(),
     summary: z.string(),
     why_it_matters: z.string(),
     aliases: z.array(z.string()),
