@@ -83,6 +83,7 @@ export interface DocumentForExtraction {
   organisation_name: string | null;
   published_at: Date | null;
   content_text: string;
+  collection_mode?: string;
 }
 
 export interface ExtractionBatchSummary {
@@ -393,9 +394,10 @@ async function insertObservation(
       evidence_type, adoption_stage, supporting_excerpt, source_url, published_at,
       inputs, outputs, method, replaces, tools, reported_outcome,
       extraction_confidence, evidence_specificity, review_status,
-      extraction_model, prompt_version, mention_role, evidence_strength_tier
+      extraction_model, prompt_version, mention_role, evidence_strength_tier,
+      collection_mode
     ) VALUES (
-      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29
+      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30
     ) RETURNING id`,
     [
       doc.id,
@@ -427,6 +429,7 @@ async function insertObservation(
       EXTRACTION_PROMPT_VERSION,
       meta.mentionRole,
       strengthTier,
+      doc.collection_mode === "targeted_backfill" ? "targeted_backfill" : doc.collection_mode === "community" ? "community" : "monitored",
     ]
   );
   return res.rows[0].id;
@@ -453,7 +456,8 @@ export async function runExtractionBatch(options?: {
 
   const docsRes = await pool.query<DocumentForExtraction>(
     `SELECT d.id, d.title, d.original_url, d.canonical_url, d.source_type,
-            d.author_name, d.author_handle, d.organisation_name, d.published_at, d.content_text
+            d.author_name, d.author_handle, d.organisation_name, d.published_at,
+            d.content_text, d.collection_mode
      FROM documents d
      JOIN sources s ON s.id = d.source_id
      WHERE d.extraction_status = 'pending'

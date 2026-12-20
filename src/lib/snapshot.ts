@@ -5,6 +5,15 @@ import type { Practice, TrendSnapshot } from "./types";
 export interface SnapshotPractice extends Practice {
   whatWereLearning?: string;
   momentumLabel?: string;
+  momentumExplanation?: string | null;
+  practiceNature?: string;
+  natureRationale?: string | null;
+  editorialStatus?: string;
+  verifiedExampleCount?: number;
+  verifiedImplementationCount?: number;
+  uniqueDocumentCount?: number;
+  independentPublisherCount?: number;
+  independentOrgCount?: number;
   workflowShift?: { traditional: string; emerging: string } | null;
   insightClaims?: Array<{ insight: string; supportingObservationIds: string[] }>;
 }

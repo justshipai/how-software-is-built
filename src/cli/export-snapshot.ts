@@ -27,11 +27,20 @@ async function main() {
       PracticeRowDb & {
         what_were_learning?: string;
         momentum_label?: string;
+        momentum_explanation?: string | null;
+        practice_nature?: string;
+        nature_rationale?: string | null;
+        editorial_status?: string;
+        verified_example_count?: number;
+        verified_implementation_count?: number;
+        unique_document_count?: number;
+        independent_publisher_count?: number;
+        independent_org_count?: number;
         workflow_shift?: { traditional: string; emerging: string } | null;
         insight_claims?: Array<{ insight: string; supportingObservationIds: string[] }>;
       }
     >(
-      `SELECT * FROM practices WHERE publication_status = 'published' ORDER BY observation_count DESC, independent_source_count DESC, name ASC`
+      `SELECT * FROM practices WHERE publication_status = 'published' AND observation_count > 0 ORDER BY editorial_status ASC, observation_count DESC, independent_source_count DESC, name ASC`
     ),
     query<{ practice_id: string; alias: string }>(
       `SELECT practice_id, alias FROM practice_aliases ORDER BY alias`
@@ -341,6 +350,15 @@ async function main() {
       ),
       whatWereLearning: r.what_were_learning ?? "",
       momentumLabel: r.momentum_label ?? "insufficient_data",
+      momentumExplanation: r.momentum_explanation ?? null,
+      practiceNature: r.practice_nature ?? "evolving",
+      natureRationale: r.nature_rationale ?? null,
+      editorialStatus: r.editorial_status ?? "primary",
+      verifiedExampleCount: r.verified_example_count ?? r.observation_count,
+      verifiedImplementationCount: r.verified_implementation_count ?? 0,
+      uniqueDocumentCount: r.unique_document_count ?? r.observation_count,
+      independentPublisherCount: r.independent_publisher_count ?? r.independent_source_count,
+      independentOrgCount: r.independent_org_count ?? 0,
       workflowShift: r.workflow_shift ?? null,
       insightClaims: Array.isArray(r.insight_claims) ? r.insight_claims : [],
     })),
@@ -398,12 +416,22 @@ async function main() {
     costLedger: costRes.rows,
   };
 
+  // Release gate: never overwrite the last valid public snapshot with an empty/invalid export
+  if (snapshot.practices.length < 10 || snapshot.observations.length < 50) {
+    throw new Error(
+      `Snapshot validation gate failed: practices=${snapshot.practices.length}, observations=${snapshot.observations.length}. Keeping previous valid snapshot.`
+    );
+  }
+
   const outDir = path.resolve(process.cwd(), "data");
   fs.mkdirSync(outDir, { recursive: true });
   const outPath = path.join(outDir, "corpus-snapshot.json");
-  fs.writeFileSync(outPath, JSON.stringify(snapshot, null, 2));
+  const tmpPath = `${outPath}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(snapshot, null, 2));
+  fs.renameSync(tmpPath, outPath);
+  const primaryCount = snapshot.practices.filter((p) => p.editorialStatus === "primary").length;
   console.log(
-    `Exported snapshot: ${snapshot.practices.length} practices, ${snapshot.observations.length} examples, ${snapshot.collections.length} curated collections, ${snapshot.weeklyBriefings.length} weekly briefings, ${snapshot.sources.length} active sources.`
+    `Exported snapshot (atomic): ${snapshot.practices.length} practices (${primaryCount} primary), ${snapshot.observations.length} verified examples, ${snapshot.collections.length} curated collections, ${snapshot.weeklyBriefings.length} weekly briefings, ${snapshot.sources.length} active sources.`
   );
 }
 

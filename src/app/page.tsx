@@ -132,10 +132,13 @@ async function loadHomeExtras(): Promise<{
 
 export default async function HomePage() {
   const [allRes, stats, extras] = await Promise.all([
-    listPractices({ sort: "evidenced", limit: 100 }),
+    listPractices({ sort: "evidenced", limit: 200 }),
     getCorpusStats(),
     loadHomeExtras(),
   ]);
+  const primaryPractices = allRes.items.filter(
+    (p) => !("editorialStatus" in p && p.editorialStatus === "archived_established")
+  );
 
   const lastUpdated = stats?.last_ingest
     ? new Date(stats.last_ingest).toLocaleDateString("en-GB", {
@@ -269,7 +272,7 @@ export default async function HomePage() {
       )}
 
       {/* Immediate interactive discovery grid (discipline filter + search + sort) */}
-      <HomeDiscovery practices={allRes.items} metaById={extras.metaById} />
+      <HomeDiscovery practices={primaryPractices} metaById={extras.metaById} />
 
       {/* Curated editorial collections (linking to dedicated collection pages) */}
       {extras.collections.length > 0 && (

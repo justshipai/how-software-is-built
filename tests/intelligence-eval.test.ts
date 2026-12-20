@@ -63,13 +63,13 @@ describe("Intelligence Pipeline Quality Evaluation (Spec §2, §3, §9)", () => 
   it("enforces chart-label agreement: flat 1,1,1,1 series is NEVER labelled gaining_traction", () => {
     const flat = evaluateCredibleMomentum({
       totalDeduplicatedObs: 5,
-      independentSources: 2,
+      independentSources: 3,
       trailing12mBuckets: [
-        { periodStart: "2026-06-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
-        { periodStart: "2026-08-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
-        { periodStart: "2026-10-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
-        { periodStart: "2026-11-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
-        { periodStart: "2026-12-01", rawCount: 1, normalisedRate: 0.01, eligibleCorpus: 100 },
+        { periodStart: "2026-06-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.01, eligibleCorpus: 100, publisherCount: 1 },
+        { periodStart: "2026-08-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.01, eligibleCorpus: 100, publisherCount: 1 },
+        { periodStart: "2026-10-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.01, eligibleCorpus: 100, publisherCount: 1 },
+        { periodStart: "2026-11-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.01, eligibleCorpus: 100, publisherCount: 1 },
+        { periodStart: "2026-12-01", rawCount: 1, verifiedImplCount: 1, normalisedRate: 0.01, eligibleCorpus: 100, publisherCount: 1 },
       ],
     });
     expect(flat.momentumLabel).toBe("sustained_interest");

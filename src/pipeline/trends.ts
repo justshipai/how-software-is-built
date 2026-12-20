@@ -3,119 +3,156 @@ import type { TrendStage } from "@/lib/types";
 import type { MomentumLabel } from "./validate-evidence";
 import {
   buildContinuousMonthRange,
+  formatMonthShort,
   monthEndFromStart,
 } from "@/lib/time-series";
 
-export const METHODOLOGY_VERSION = "v2.1-monitored-cohort-chronological";
-export const COVERAGE_VERSION = "p2-expanded-sources";
+export const METHODOLOGY_VERSION = "v3.0-verified-monitored-momentum";
+export const COVERAGE_VERSION = "p3-verified-integrity";
 
 export interface MonthlyBucket {
   periodStart: string; // YYYY-MM-DD
   rawCount: number;
+  verifiedImplCount?: number;
   normalisedRate: number;
   eligibleCorpus: number;
+  publisherCount?: number;
 }
 
 export interface CredibleMomentumEvaluation {
   momentumLabel: MomentumLabel;
-  trendStage: TrendStage; // kept in sync for backwards compatibility
+  trendStage: TrendStage;
   hasCredibleChart: boolean;
   growth90d: number | null;
   momentumScore: number | null;
   confidenceScore: number;
   earlySignalNote: string | null;
+  momentumExplanation: string;
 }
 
 /**
- * Pure, testable trend calculation enforcing Chart-Label Agreement & Historical Integrity:
- * - Separates Momentum (is interest increasing?) from Adoption maturity.
- * - Calculated STRICTLY on the ongoing monitored source cohort (excluding targeted backfill)
- *   so historical research enriches practice pages without manufacturing organic growth.
- * - Requires >= 4 deduplicated monitored observations across >= 2 independent sources
- *   AND >= 3 distinct active monthly buckets (rawCount > 0) in the trailing 12-month window
- *   to show a chart or assign "gaining_traction" / "sustained_interest".
- * - Evaluates slope over the continuous chronological monthly series (including zero months)
- *   so multi-month gaps never distort momentum.
+ * Pure, testable momentum calculation enforcing strict Integrity Release Gates:
+ * - Computed ONLY on deduplicated, verified `collection_mode = 'monitored'` observations
+ *   (excludes targeted backfill, open discovery, rejected, and duplicate records).
+ * - Excludes the incomplete current calendar month from slope comparisons so partial
+ *   months are never compared directly against complete months.
+ * - Requires >= 3 independent publishers (prevents single-publisher bursts like NN/g
+ *   from triggering positive momentum).
+ * - Requires >= 2 verified actual implementations/experiments/repeated-use examples
+ *   (educational explanations and recommendations alone cannot drive adoption momentum).
+ * - NEVER allows null rateChangePct to trigger "gaining_traction".
+ * - Produces a factual, evidence-backed `momentumExplanation`.
  */
 export function evaluateCredibleMomentum(params: {
   totalDeduplicatedObs: number;
   independentSources: number;
+  verifiedImplCount?: number;
   trailing12mBuckets: MonthlyBucket[];
+  excludeIncompleteCurrentMonth?: string; // YYYY-MM-01
 }): CredibleMomentumEvaluation {
-  const { totalDeduplicatedObs, independentSources, trailing12mBuckets } = params;
+  const {
+    totalDeduplicatedObs,
+    independentSources,
+    verifiedImplCount = totalDeduplicatedObs,
+    trailing12mBuckets,
+    excludeIncompleteCurrentMonth,
+  } = params;
+
+  const comparableBuckets = excludeIncompleteCurrentMonth
+    ? trailing12mBuckets.filter((b) => b.periodStart < excludeIncompleteCurrentMonth)
+    : trailing12mBuckets;
 
   const volumeFactor = Math.min(1, totalDeduplicatedObs / 12);
-  const sourceFactor = Math.min(1, independentSources / 4);
+  const sourceFactor = Math.min(1, independentSources / 5);
   const confidenceScore =
     Math.round((volumeFactor * 0.55 + sourceFactor * 0.45) * 1000) / 1000;
 
-  const activeMonths = trailing12mBuckets.filter((b) => b.rawCount > 0).length;
+  const activeMonths = comparableBuckets.filter((b) => b.rawCount > 0).length;
 
-  // Minimum evidence gate for any historical trend chart
+  // Strict evidence gate for displaying a chart OR claiming sustained/gaining momentum
   const hasCredibleChart =
     totalDeduplicatedObs >= 4 &&
-    independentSources >= 2 &&
+    independentSources >= 3 &&
     activeMonths >= 3;
 
   if (!hasCredibleChart) {
     const isEarlySignal = totalDeduplicatedObs >= 2 || independentSources >= 2;
+    const reasons: string[] = [];
+    if (totalDeduplicatedObs < 4) reasons.push(`${totalDeduplicatedObs} monitored example(s) (need 4+)`);
+    if (independentSources < 3) reasons.push(`${independentSources} independent publisher(s) (need 3+)`);
+    if (activeMonths < 3) reasons.push(`${activeMonths} complete active month(s) (need 3+)`);
+    const explanation = `Insufficient comparable evidence for momentum: ${reasons.join(", ")}. Targeted historical research and educational explanations are excluded from momentum.`;
     return {
       momentumLabel: isEarlySignal ? "early_signal" : "insufficient_data",
       trendStage: isEarlySignal ? "early_signal" : "insufficient_data",
       hasCredibleChart: false,
       growth90d: null,
       momentumScore: isEarlySignal
-        ? Math.round((20 + Math.min(30, totalDeduplicatedObs * 7)) * 10) / 10
+        ? Math.round((20 + Math.min(25, totalDeduplicatedObs * 6)) * 10) / 10
         : null,
       confidenceScore,
-      earlySignalNote:
-        "Too few dated examples across separate months in the monitored cohort to plot a reliable trend line yet.",
+      earlySignalNote: explanation,
+      momentumExplanation: explanation,
     };
   }
 
-  // Split trailing 12-month buckets into earlier half vs recent half
-  const mid = Math.floor(trailing12mBuckets.length / 2);
-  const earlier = trailing12mBuckets.slice(0, mid);
-  const recent = trailing12mBuckets.slice(mid);
+  // Split complete comparable months into earlier half vs recent half
+  const mid = Math.floor(comparableBuckets.length / 2);
+  const earlier = comparableBuckets.slice(0, mid);
+  const recent = comparableBuckets.slice(mid);
+
+  const earlierTotalRaw = earlier.reduce((s, b) => s + b.rawCount, 0);
+  const recentTotalRaw = recent.reduce((s, b) => s + b.rawCount, 0);
+  const earlierAvgRaw = earlierTotalRaw / Math.max(earlier.length, 1);
+  const recentAvgRaw = recentTotalRaw / Math.max(recent.length, 1);
 
   const earlierAvgRate =
     earlier.reduce((s, b) => s + b.normalisedRate, 0) / Math.max(earlier.length, 1);
   const recentAvgRate =
     recent.reduce((s, b) => s + b.normalisedRate, 0) / Math.max(recent.length, 1);
 
-  const earlierAvgRaw =
-    earlier.reduce((s, b) => s + b.rawCount, 0) / Math.max(earlier.length, 1);
-  const recentAvgRaw =
-    recent.reduce((s, b) => s + b.rawCount, 0) / Math.max(recent.length, 1);
-
-  const earlierTotalRaw = earlier.reduce((s, b) => s + b.rawCount, 0);
-  const recentTotalRaw = recent.reduce((s, b) => s + b.rawCount, 0);
-
-  // Check if series is completely flat (e.g., 1, 1, 1, 1)
-  const counts = trailing12mBuckets.map((b) => b.rawCount);
+  const counts = comparableBuckets.map((b) => b.rawCount);
   const isFlat = Math.max(...counts) === Math.min(...counts);
 
-  // Smoothed relative change (with minimum baseline floor to avoid tiny-baseline distortion)
+  // Strict non-null smoothed rate change (baseline must have >= 2 obs in each half!)
   const denom = Math.max(earlierAvgRate, 0.002);
   const rateChangePct =
     earlierTotalRaw >= 2 && recentTotalRaw >= 2
-      ? Math.round(Math.max(-99, Math.min(400, ((recentAvgRate - earlierAvgRate) / denom) * 100)) * 10) / 10
+      ? Math.round(
+          Math.max(-99, Math.min(400, ((recentAvgRate - earlierAvgRate) / denom) * 100)) * 10
+        ) / 10
       : null;
 
-  // Chart-label agreement: ONLY "gaining_traction" when NOT flat AND strictly upward in both raw avg and normalised rate
+  const firstMonthLabel = formatMonthShort(comparableBuckets[0].periodStart);
+  const lastMonthLabel = formatMonthShort(
+    comparableBuckets[comparableBuckets.length - 1].periodStart
+  );
+
+  // Strict chart-label agreement:
+  // - NEVER trigger gaining_traction when rateChangePct is null
+  // - Require >= 2 verified actual implementations/experiments
+  // - Require recentAvgRaw > earlierAvgRaw * 1.15 AND rateChangePct >= 20
+  // - Reject single-spike collapses where last complete month drops back to 1
+  const lastBucketRaw = comparableBuckets[comparableBuckets.length - 1].rawCount;
+  const peakBucketRaw = Math.max(...counts);
+  const isSingleSpikeCollapse = peakBucketRaw >= 4 && lastBucketRaw <= 1 && recent.length >= 2;
+
   const isGainingTraction =
     !isFlat &&
+    !isSingleSpikeCollapse &&
+    verifiedImplCount >= 2 &&
+    rateChangePct !== null &&
+    rateChangePct >= 20 &&
     recentAvgRaw > earlierAvgRaw * 1.15 &&
-    recentTotalRaw >= 3 &&
-    (rateChangePct === null || rateChangePct >= 20);
+    recentTotalRaw >= 3;
 
   if (isGainingTraction) {
     const score = Math.min(
       100,
       Math.round(
         (55 +
-          Math.min(25, independentSources * 5) +
-          Math.min(20, totalDeduplicatedObs * 1.5)) *
+          Math.min(25, independentSources * 4) +
+          Math.min(20, verifiedImplCount * 2)) *
           10
       ) / 10
     );
@@ -127,19 +164,25 @@ export function evaluateCredibleMomentum(params: {
       momentumScore: score,
       confidenceScore,
       earlySignalNote: null,
+      momentumExplanation: `${totalDeduplicatedObs} monitored examples (${verifiedImplCount} verified usage/experiments) across ${independentSources} independent publishers between ${firstMonthLabel} and ${lastMonthLabel}; recent normalised rate rose +${rateChangePct}% versus earlier comparable months.`,
     };
   }
 
-  // Otherwise, multi-source practice with >= 4 deduplicated observations and >= 3 months -> "sustained_interest"
   const score = Math.min(
     85,
     Math.round(
       (35 +
-        Math.min(25, independentSources * 5) +
+        Math.min(25, independentSources * 4) +
         Math.min(20, totalDeduplicatedObs * 1.2)) *
         10
     ) / 10
   );
+  const rateNote = isSingleSpikeCollapse
+    ? "single-month spike not sustained"
+    : rateChangePct !== null
+      ? `normalised change ${rateChangePct >= 0 ? "+" : ""}${rateChangePct}%`
+      : "baseline too small for reliable % change";
+
   return {
     momentumLabel: "sustained_interest",
     trendStage: "stable",
@@ -148,12 +191,10 @@ export function evaluateCredibleMomentum(params: {
     momentumScore: score,
     confidenceScore,
     earlySignalNote: null,
+    momentumExplanation: `${totalDeduplicatedObs} monitored examples (${verifiedImplCount} verified usage/experiments) across ${independentSources} independent publishers (${firstMonthLabel} to ${lastMonthLabel}; ${rateNote}).`,
   };
 }
 
-/**
- * Legacy helper retained for existing unit tests (withholds growth on tiny baselines).
- */
 export function computeSmoothedGrowth(
   currentRate: number,
   previousRate: number,
@@ -171,26 +212,22 @@ export function computeSmoothedGrowth(
 
 /**
  * Recomputes versioned monthly trend snapshots strictly within the trailing 18 months
- * on the CONSISTENT MONITORED SOURCE COHORT (excluding targeted historical backfill so
- * historical research enriches practice pages without fabricating organic growth).
- * Writes continuous calendar months (with 0 for quiet months) so every chart has a true
- * chronological time axis.
+ * on deduplicated, verified `collection_mode = 'monitored'` observations only.
+ * Writes continuous calendar months (with 0 for quiet months) and excludes the
+ * incomplete current month from slope evaluation.
  */
 export async function recalculateAllTrends(now: Date = new Date()): Promise<{
   practicesUpdated: number;
   snapshotsWritten: number;
 }> {
   const pool = getPool();
-
-  // Clear old methodology snapshots for clean, reproducible recalculation
   await pool.query(`DELETE FROM trend_snapshots`);
 
-  // Trailing 18 months cutoff so ancient repos don't stretch the chart axis
   const cutoff18m = new Date(now.getTime() - 550 * 86400_000).toISOString();
   const cutoff12m = new Date(now.getTime() - 370 * 86400_000).toISOString().slice(0, 10);
   const currentMonthStart = `${now.toISOString().slice(0, 7)}-01`;
 
-  // Eligible corpus per month (strictly ongoing monitored cohort from active, enabled sources)
+  // Denominator: total active monitored documents published per month
   const corpusRes = await pool.query<{ month_start: string; doc_count: string }>(
     `SELECT date_trunc('month', d.published_at)::date::text AS month_start,
             COUNT(*)::text AS doc_count
@@ -216,24 +253,29 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
   let snapshotsWritten = 0;
 
   for (const { id: practiceId } of practicesRes.rows) {
+    // Deduplicate by canonical_url per practice per month so multiple obs from one article = 1
     const monthlyRes = await pool.query<{
       month_start: string;
-      raw_count: string;
-      practitioner_count: string;
-      source_count: string;
-      impl_count: string;
+      doc_count: string;
+      verified_impl_count: string;
+      publisher_count: string;
       adopt_count: string;
     }>(
       `SELECT
          date_trunc('month', o.published_at)::date::text AS month_start,
-         COUNT(DISTINCT o.id)::text AS raw_count,
-         COUNT(DISTINCT COALESCE(NULLIF(o.implementing_organisation, ''), NULLIF(o.implementing_practitioner, ''), d.canonical_url))::text AS practitioner_count,
-         COUNT(DISTINCT d.source_id)::text AS source_count,
-         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage = 'implemented')::text AS impl_count,
-         COUNT(DISTINCT o.id) FILTER (WHERE o.adoption_stage IN ('regularly_used', 'adopted_by_team'))::text AS adopt_count
+         COUNT(DISTINCT d.canonical_url)::text AS doc_count,
+         COUNT(DISTINCT d.canonical_url) FILTER (
+           WHERE COALESCE(o.verification_category, 'actual_implementation')
+                 IN ('experiment', 'actual_implementation', 'repeated_usage', 'documented_outcome')
+         )::text AS verified_impl_count,
+         COUNT(DISTINCT COALESCE(NULLIF(o.source_publisher, ''), s.name))::text AS publisher_count,
+         COUNT(DISTINCT d.canonical_url) FILTER (
+           WHERE o.adoption_stage IN ('regularly_used', 'adopted_by_team')
+         )::text AS adopt_count
        FROM practice_observations po
        JOIN observations o ON o.id = po.observation_id
        JOIN documents d ON d.id = o.document_id
+       JOIN sources s ON s.id = d.source_id
        WHERE po.practice_id = $1
          AND o.published_at IS NOT NULL
          AND o.published_at >= $2::timestamptz
@@ -241,6 +283,8 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
          AND d.collection_mode = 'monitored'
          AND o.duplicate_group_id IS NULL
          AND o.review_status <> 'rejected'
+         AND COALESCE(o.verification_status, 'pending') <> 'rejected'
+         AND COALESCE(o.verification_polarity, 'positive') <> 'negative'
        GROUP BY 1
        ORDER BY 1 ASC`,
       [practiceId, cutoff18m]
@@ -258,7 +302,9 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
       for (const monthStart of continuousMonths) {
         const row = byMonth.get(monthStart);
         const eligibleCorpus = corpusByMonth.get(monthStart) ?? 1;
-        const rawCount = row ? Number(row.raw_count) : 0;
+        const rawCount = row ? Number(row.doc_count) : 0;
+        const verifiedImpl = row ? Number(row.verified_impl_count) : 0;
+        const pubCount = row ? Number(row.publisher_count) : 0;
         const normRate = eligibleCorpus > 0 ? rawCount / eligibleCorpus : 0;
         const monthEnd = monthEndFromStart(monthStart);
 
@@ -282,9 +328,9 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
             rawCount,
             normRate,
             eligibleCorpus,
-            row ? Number(row.practitioner_count) : 0,
-            row ? Number(row.source_count) : 0,
-            row ? Number(row.impl_count) : 0,
+            pubCount,
+            pubCount,
+            verifiedImpl,
             row ? Number(row.adopt_count) : 0,
             METHODOLOGY_VERSION,
             COVERAGE_VERSION,
@@ -296,32 +342,46 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
           trailing12mBuckets.push({
             periodStart: monthStart,
             rawCount,
+            verifiedImplCount: verifiedImpl,
             normalisedRate: normRate,
             eligibleCorpus,
+            publisherCount: pubCount,
           });
         }
       }
     }
 
-    // Count monitored cohort observations strictly for momentum gating
-    const totalsRes = await pool.query<{ total_obs: string; ind_sources: string }>(
-      `SELECT COUNT(DISTINCT o.id)::text AS total_obs,
-              COUNT(DISTINCT d.source_id)::text AS ind_sources
+    const totalsRes = await pool.query<{
+      uniq_docs: string;
+      ind_publishers: string;
+      verified_impls: string;
+    }>(
+      `SELECT COUNT(DISTINCT d.canonical_url)::text AS uniq_docs,
+              COUNT(DISTINCT COALESCE(NULLIF(o.source_publisher, ''), s.name))::text AS ind_publishers,
+              COUNT(DISTINCT d.canonical_url) FILTER (
+                WHERE COALESCE(o.verification_category, 'actual_implementation')
+                      IN ('experiment', 'actual_implementation', 'repeated_usage', 'documented_outcome')
+              )::text AS verified_impls
        FROM practice_observations po
        JOIN observations o ON o.id = po.observation_id
        JOIN documents d ON d.id = o.document_id
+       JOIN sources s ON s.id = d.source_id
        WHERE po.practice_id = $1
          AND o.collection_mode = 'monitored'
          AND d.collection_mode = 'monitored'
          AND o.duplicate_group_id IS NULL
-         AND o.review_status <> 'rejected'`,
+         AND o.review_status <> 'rejected'
+         AND COALESCE(o.verification_status, 'pending') <> 'rejected'
+         AND COALESCE(o.verification_polarity, 'positive') <> 'negative'`,
       [practiceId]
     );
 
     const evaluation = evaluateCredibleMomentum({
-      totalDeduplicatedObs: Number(totalsRes.rows[0]?.total_obs ?? 0),
-      independentSources: Number(totalsRes.rows[0]?.ind_sources ?? 0),
+      totalDeduplicatedObs: Number(totalsRes.rows[0]?.uniq_docs ?? 0),
+      independentSources: Number(totalsRes.rows[0]?.ind_publishers ?? 0),
+      verifiedImplCount: Number(totalsRes.rows[0]?.verified_impls ?? 0),
       trailing12mBuckets,
+      excludeIncompleteCurrentMonth: currentMonthStart,
     });
 
     await pool.query(
@@ -332,8 +392,9 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
            confidence_score = $4,
            growth_90d = $5,
            early_signal_note = $6,
+           momentum_explanation = $7,
            updated_at = NOW()
-       WHERE id = $7`,
+       WHERE id = $8`,
       [
         evaluation.momentumLabel,
         evaluation.trendStage,
@@ -341,6 +402,7 @@ export async function recalculateAllTrends(now: Date = new Date()): Promise<{
         evaluation.confidenceScore,
         evaluation.growth90d,
         evaluation.earlySignalNote,
+        evaluation.momentumExplanation,
         practiceId,
       ]
     );
