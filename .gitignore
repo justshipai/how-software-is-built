@@ -31,3 +31,6 @@ next-env.d.ts
 # local pilot reports & scratch
 /data/pilot-exports/
 data/backups/
+
+# Generated public catalogue, exported on the research VM
+/data/trends-snapshot.json

@@ -1,12 +1,13 @@
+import { loadEnvConfig } from "@next/env";
 import fs from "node:fs";
 import path from "node:path";
 import { getPool, closePool } from "./pool";
 
-export async function runMigrations(migrationsDir?: string): Promise<string[]> {
+export async function runMigrations(migrationsDir?: string, researchOnly = true): Promise<string[]> {
   const dir = migrationsDir ?? path.resolve(process.cwd(), "migrations");
   const files = fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".sql"))
+    .filter((f) => f.endsWith(".sql") && (!researchOnly || f === "007_research_first.sql"))
     .sort();
 
   const pool = getPool();
@@ -48,6 +49,11 @@ export async function runMigrations(migrationsDir?: string): Promise<string[]> {
 }
 
 if (require.main === module) {
+  loadEnvConfig(process.cwd(), process.env.NODE_ENV !== "production");
+  if (!process.env.DATABASE_URL) {
+    console.error("DATABASE_URL is required for the research database migration");
+    process.exit(1);
+  }
   runMigrations()
     .then((applied) => {
       console.log(

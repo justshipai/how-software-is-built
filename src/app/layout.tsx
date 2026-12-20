@@ -17,11 +17,11 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Builder Trends · How software is being built is changing",
+    default: "Builder Trends",
     template: "%s · Builder Trends",
   },
   description:
-    "Discover how product managers, designers and engineers are using AI in their everyday work. Real examples from real practitioners.",
+    "Discover emerging techniques, tools and ways of building software.",
 };
 
 export default function RootLayout({
@@ -33,19 +33,7 @@ export default function RootLayout({
     <html lang="en-GB" className={`${manrope.variable} ${mono.variable}`}>
       <body>
         <Masthead />
-        <main className="bt-main">{children}</main>
-        <footer className="bt-footer">
-          <div className="bt-container bt-footer-inner">
-            <div>
-              <strong style={{ color: "var(--bt-ink)" }}>Builder Trends</strong>{" "}
-              · Real examples of how product, design and engineering teams are
-              changing how software is built.
-            </div>
-            <div>
-              Every practice is grounded in public practitioner sources.
-            </div>
-          </div>
-        </footer>
+        {children}
       </body>
     </html>
   );

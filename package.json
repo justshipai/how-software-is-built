@@ -4,33 +4,22 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && cp -r .next/static .next/standalone/.next/static",
+    "build": "next build && cp -R .next/static .next/standalone/.next/static",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint src tests",
     "db:migrate": "tsx src/db/migrate.ts",
-    "db:seed": "tsx src/db/seed.ts",
-    "ingest": "tsx src/cli/ingest.ts",
-    "enrich": "tsx src/cli/enrich-documents.ts",
-    "extract": "tsx src/cli/extract.ts",
-    "resolve": "tsx src/cli/resolve.ts",
-    "trends": "tsx src/cli/trends.ts",
-    "synthesise": "tsx src/cli/synthesise.ts",
-    "pipeline:run": "tsx src/cli/run-pipeline.ts",
-    "diagnostics": "tsx src/cli/diagnostics.ts",
-    "snapshot:export": "tsx src/cli/export-snapshot.ts",
-    "sources:probe": "tsx src/cli/probe-sources.ts",
-    "pilot:backfill": "tsx src/cli/run-backfill-pilot.ts",
-    "evaluate": "tsx src/cli/evaluate.ts",
+    "research": "tsx src/research/cli.ts",
+    "snapshot:export": "tsx src/trends/export.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@next/env": "16.5.3",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "recharts": "^3.7.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -43,11 +32,6 @@
     "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
   },
   "packageManager": "pnpm@12.21.0"
 }
