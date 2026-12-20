@@ -30,3 +30,4 @@ next-env.d.ts
 
 # local pilot reports & scratch
 /data/pilot-exports/
+data/backups/

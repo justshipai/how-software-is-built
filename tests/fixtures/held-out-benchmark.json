@@ -1,0 +1,166 @@
+{
+  "frozenAt": "2026-12-20T09:16:00Z",
+  "note": "Independent held-out evaluation benchmark spanning Product, Design, Engineering, and Cross-functional workflows (including non-AI practices). Intentionally excluded from the supplied Grok list and NEVER exposed to the open-ended discovery agent or query generator.",
+  "practices": [
+    {
+      "id": "ho-eng-1",
+      "name": "Database branch previews per pull request",
+      "discipline": "engineering",
+      "activity": "deployment",
+      "isAi": false,
+      "keywords": ["database branch", "branch preview", "ephemeral database", "neon branch", "planetscale branch"]
+    },
+    {
+      "id": "ho-eng-2",
+      "name": "Property-based testing for generated code",
+      "discipline": "engineering",
+      "activity": "testing",
+      "isAi": true,
+      "keywords": ["property-based testing", "property based test", "hypothesis", "fast-check", "invariant test"]
+    },
+    {
+      "id": "ho-eng-3",
+      "name": "Shadow-traffic testing for model upgrades",
+      "discipline": "engineering",
+      "activity": "verification",
+      "isAi": true,
+      "keywords": ["shadow traffic", "shadow mode", "mirror production traffic", "model upgrade evaluation"]
+    },
+    {
+      "id": "ho-eng-4",
+      "name": "Prompt regression testing on pull requests",
+      "discipline": "engineering",
+      "activity": "code_review",
+      "isAi": true,
+      "keywords": ["prompt regression", "prompt diff", "eval in ci", "eval on pull request"]
+    },
+    {
+      "id": "ho-eng-5",
+      "name": "Software bill of materials and provenance signing",
+      "discipline": "engineering",
+      "activity": "security",
+      "isAi": false,
+      "keywords": ["sbom", "slsa", "provenance", "sigstore", "supply chain signing"]
+    },
+    {
+      "id": "ho-eng-6",
+      "name": "Converting production incidents into evaluation cases",
+      "discipline": "engineering",
+      "activity": "observability",
+      "isAi": true,
+      "keywords": ["incident to eval", "production failure dataset", "trace replay", "postmortem test"]
+    },
+    {
+      "id": "ho-eng-7",
+      "name": "Telemetry-driven dead-code and flag pruning",
+      "discipline": "engineering",
+      "activity": "maintenance",
+      "isAi": false,
+      "keywords": ["dead code pruning", "stale feature flag", "usage telemetry cleanup", "unused code removal"]
+    },
+    {
+      "id": "ho-eng-8",
+      "name": "API contract testing from OpenAPI specifications",
+      "discipline": "engineering",
+      "activity": "testing",
+      "isAi": false,
+      "keywords": ["contract testing", "openapi test", "schemathesis", "pact contract"]
+    },
+    {
+      "id": "ho-eng-9",
+      "name": "Local-first sync architectures",
+      "discipline": "engineering",
+      "activity": "architecture",
+      "isAi": false,
+      "keywords": ["local-first", "crdt", "offline sync", "sync engine"]
+    },
+    {
+      "id": "ho-eng-10",
+      "name": "Synthetic data seeding for development environments",
+      "discipline": "engineering",
+      "activity": "implementation",
+      "isAi": true,
+      "keywords": ["synthetic seed data", "staging data generation", "anonymised seed", "test fixture generation"]
+    },
+    {
+      "id": "ho-prod-1",
+      "name": "Customer call clip reels for alignment",
+      "discipline": "product",
+      "activity": "stakeholder_collaboration",
+      "isAi": false,
+      "keywords": ["clip reel", "highlight reel", "video snippet", "customer call clip", "evidence reel"]
+    },
+    {
+      "id": "ho-prod-2",
+      "name": "Pre-mortem risk workshops before launch",
+      "discipline": "product",
+      "activity": "strategy",
+      "isAi": false,
+      "keywords": ["pre-mortem", "premortem", "failure mode workshop", "launch risk mapping"]
+    },
+    {
+      "id": "ho-prod-3",
+      "name": "Outcome-based feature deprecation reviews",
+      "discipline": "product",
+      "activity": "analytics",
+      "isAi": false,
+      "keywords": ["feature deprecation", "sunset review", "usage audit", "retiring features"]
+    },
+    {
+      "id": "ho-prod-4",
+      "name": "Pricing and packaging simulation with historical data",
+      "discipline": "product",
+      "activity": "experimentation",
+      "isAi": false,
+      "keywords": ["pricing simulation", "packaging experiment", "willingness to pay", "tier modeling"]
+    },
+    {
+      "id": "ho-des-1",
+      "name": "Design-token linting in continuous integration",
+      "discipline": "design",
+      "activity": "design_systems",
+      "isAi": false,
+      "keywords": ["token lint", "design system lint", "hardcoded colour check", "style dictionary ci"]
+    },
+    {
+      "id": "ho-des-2",
+      "name": "Accessibility tree inspection for automated checks",
+      "discipline": "design",
+      "activity": "accessibility",
+      "isAi": true,
+      "keywords": ["accessibility tree", "aria snapshot", "playwright aria", "screen reader automation"]
+    },
+    {
+      "id": "ho-des-3",
+      "name": "Async video design critiques",
+      "discipline": "design",
+      "activity": "design_to_engineering",
+      "isAi": false,
+      "keywords": ["async critique", "loom critique", "video design review", "recorded walkthrough"]
+    },
+    {
+      "id": "ho-des-4",
+      "name": "Visual regression diffing on rendered interfaces",
+      "discipline": "design",
+      "activity": "visual_design",
+      "isAi": false,
+      "keywords": ["visual regression", "snapshot diff", "chromatic", "percy diff", "screenshot comparison"]
+    },
+    {
+      "id": "ho-xf-1",
+      "name": "Executable architecture decision records",
+      "discipline": "cross_functional",
+      "activity": "architecture",
+      "isAi": true,
+      "keywords": ["architecture decision record", "adr", "archunit", "executable adr", "fitness function"]
+    },
+    {
+      "id": "ho-xf-2",
+      "name": "Automating incident runbooks from postmortems",
+      "discipline": "cross_functional",
+      "activity": "observability",
+      "isAi": true,
+      "keywords": ["runbook automation", "postmortem action", "incident playbook", "auto-remediation"]
+    }
+  ]
+}

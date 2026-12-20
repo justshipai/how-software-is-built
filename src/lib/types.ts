@@ -209,18 +209,21 @@ export type RelevanceTriageResult = z.infer<typeof RelevanceTriageSchema>;
 
 const DisciplineArraySchema = z
   .array(z.string())
+  .nullable()
+  .optional()
   .transform((arr) => {
-    const mapped = arr
+    const mapped = (arr ?? [])
       .map((s) => s.trim().toLowerCase())
       .map((s) => {
         if (s.includes("prod")) return "product" as const;
         if (s.includes("des") || s.includes("ux") || s.includes("ui")) return "design" as const;
-        if (s.includes("eng") || s.includes("dev") || s.includes("qa") || s.includes("sec"))
+        if (s.includes("eng") || s.includes("dev") || s.includes("qa") || s.includes("sec") || s.includes("ops"))
           return "engineering" as const;
         return null;
       })
       .filter((x): x is Discipline => x !== null);
-    return Array.from(new Set(mapped));
+    const unique = Array.from(new Set(mapped));
+    return unique.length > 0 ? unique.slice(0, 3) : (["engineering"] as Discipline[]);
   })
   .pipe(z.array(z.enum(DISCIPLINES)).min(1).max(3));
 
@@ -248,21 +251,25 @@ export const ExtractedObservationSchema = z.object({
   activity: clippedString(100).pipe(z.string().min(2)),
   inputs: z
     .array(clippedString(160))
-    .default([])
-    .transform((a) => a.filter(Boolean).slice(0, 8)),
+    .nullable()
+    .optional()
+    .transform((a) => (a ?? []).filter(Boolean).slice(0, 8)),
   method: clippedString(400).pipe(z.string().min(2)),
   outputs: z
     .array(clippedString(160))
-    .default([])
-    .transform((a) => a.filter(Boolean).slice(0, 8)),
+    .nullable()
+    .optional()
+    .transform((a) => (a ?? []).filter(Boolean).slice(0, 8)),
   replaces: z
     .array(clippedString(160))
-    .default([])
-    .transform((a) => a.filter(Boolean).slice(0, 6)),
+    .nullable()
+    .optional()
+    .transform((a) => (a ?? []).filter(Boolean).slice(0, 6)),
   tools: z
     .array(clippedString(80))
-    .default([])
-    .transform((a) => a.filter(Boolean).slice(0, 12)),
+    .nullable()
+    .optional()
+    .transform((a) => (a ?? []).filter(Boolean).slice(0, 12)),
   evidence_type: EvidenceTypeCoerced,
   adoption_stage: z.enum(ADOPTION_STAGES),
   practitioner_name: z
@@ -285,9 +292,29 @@ export const ExtractedObservationSchema = z.object({
     .nullable()
     .optional()
     .transform((s) => (s ? s.trim().slice(0, 400) : null)),
-  supporting_excerpt: clippedString(800).pipe(z.string().min(15)),
-  technology_type: z.enum(TECHNOLOGY_TYPES).default("ai_enabled"),
-  automation_level: z.enum(AUTOMATION_LEVELS).default("ai_assisted"),
+  supporting_excerpt: clippedString(800).pipe(z.string().min(5)),
+  technology_type: z
+    .string()
+    .optional()
+    .transform((s) => {
+      const k = (s ?? "").toLowerCase();
+      if (k.includes("non") || k.includes("manual")) return "non_ai" as const;
+      if (k.includes("hybrid")) return "hybrid" as const;
+      return "ai_enabled" as const;
+    })
+    .pipe(z.enum(TECHNOLOGY_TYPES)),
+  automation_level: z
+    .string()
+    .optional()
+    .transform((s) => {
+      const k = (s ?? "").toLowerCase();
+      if (k.includes("manual")) return "manual" as const;
+      if (k.includes("non_ai") || k.includes("non-ai") || k.includes("deterministic")) return "non_ai_automated" as const;
+      if (k.includes("auto")) return "ai_autonomous" as const;
+      if (k.includes("hybrid")) return "hybrid" as const;
+      return "ai_assisted" as const;
+    })
+    .pipe(z.enum(AUTOMATION_LEVELS)),
   confidence: z.number().min(0).max(1),
   specificity: z.number().min(0).max(1),
 });

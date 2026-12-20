@@ -14,8 +14,6 @@ const OVERLY_BROAD_THEMES = new Set([
   "product analytics",
   "ai documentation",
   "ai coding",
-  "vibe coding",
-  "prompt engineering",
   "ai design",
   "ai product management",
   "machine learning",
@@ -27,19 +25,25 @@ const OVERLY_BROAD_THEMES = new Set([
   "code review",
   "software testing",
   "llm evaluation",
+  "ai-native sdlc",
 ]);
 
-const ACTION_OR_WORKFLOW_INDICATORS =
-  /\b(using|from|with|via|generating|replacing|extracting|running|converting|testing|creating|automating|simulating|maintaining|reviewing|investigating|detecting|updating|building|shipping|designing|prototyping|mapping|clustering|writing|auditing|reproducing)\b/i;
-
 const EVERGREEN_BASIC_PATTERNS =
-  /\b(git commit --amend|git merge to integrate|git rebase basics|git push|git pull|using git status)\b/i;
+  /\b(git commit --amend|git merge to integrate|git rebase basics|git push|git pull|using git status|writing unit tests in general|holding standup meetings)\b/i;
 
 export interface GranularityVerdict {
   passed: boolean;
   reasons: string[];
+  needsDecomposition: boolean;
 }
 
+/**
+ * Lighter deterministic pre-check that avoids rejecting legitimate practices
+ * solely because of verb choice or concise naming (e.g. "Spec-driven development",
+ * "Pre-mortem workshops", "Prompt regression testing").
+ * Overly broad themes are flagged with `needsDecomposition = true` so the
+ * extractor can decompose or log them into `rejected_observations`.
+ */
 export function evaluatePracticeGranularity(candidate: {
   name: string;
   description: string;
@@ -48,10 +52,12 @@ export function evaluatePracticeGranularity(candidate: {
   outputs?: string[];
 }): GranularityVerdict {
   const reasons: string[] = [];
+  let needsDecomposition = false;
   const normalised = candidate.name.trim().toLowerCase().replace(/\s+/g, " ");
 
   if (OVERLY_BROAD_THEMES.has(normalised)) {
     reasons.push(`Candidate name '${candidate.name}' is an overly broad industry theme.`);
+    needsDecomposition = true;
   }
 
   if (EVERGREEN_BASIC_PATTERNS.test(candidate.name)) {
@@ -59,17 +65,15 @@ export function evaluatePracticeGranularity(candidate: {
   }
 
   const wordCount = normalised.split(" ").filter(Boolean).length;
-  if (wordCount < 3) {
+  if (wordCount < 2) {
     reasons.push(
-      `Candidate name '${candidate.name}' has only ${wordCount} words; practices must name a specific activity.`
+      `Candidate name '${candidate.name}' is a single word; practices must describe an identifiable activity.`
     );
+    needsDecomposition = true;
   }
 
-  if (
-    !ACTION_OR_WORKFLOW_INDICATORS.test(candidate.name) &&
-    !ACTION_OR_WORKFLOW_INDICATORS.test(candidate.description)
-  ) {
-    reasons.push("Candidate lacks a clear, repeatable action or workflow verb.");
+  if (!candidate.description || candidate.description.trim().length < 20) {
+    reasons.push("Candidate description is too brief to specify what activity is performed and how.");
   }
 
   if (!candidate.method || candidate.method.trim().length < 6) {
@@ -79,6 +83,7 @@ export function evaluatePracticeGranularity(candidate: {
   return {
     passed: reasons.length === 0,
     reasons,
+    needsDecomposition,
   };
 }
 

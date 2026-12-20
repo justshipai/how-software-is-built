@@ -60,13 +60,19 @@ export function parseFeedXml(xml: string, sourceSlug: string): RawDocument[] {
       extractTag(block, "summary") ||
       extractTag(block, "itunes:summary") ||
       "";
-    const bodyText = stripHtml(rawBody).slice(0, 8000);
+    const bodyText = stripHtml(rawBody).slice(0, 80_000);
 
-    // Extract up to 15 outbound http(s) links from raw HTML body for continuous source discovery
+    // Capture explicit Podcasting 2.0 <podcast:transcript url="..." /> tag when available
+    const transcriptMatch = block.match(
+      /<podcast:transcript[^>]+url=["']([^"']+)["'][^>]*\/?>/i
+    );
+    const transcriptUrl = transcriptMatch ? transcriptMatch[1].trim() : null;
+
+    // Extract up to 20 outbound http(s) links from raw HTML body for continuous source discovery
     const outboundLinks: string[] = [];
     const hrefRe = /href=["'](https?:\/\/[^"'#\s]+)["']/gi;
     let m: RegExpExecArray | null;
-    while ((m = hrefRe.exec(rawBody)) !== null && outboundLinks.length < 15) {
+    while ((m = hrefRe.exec(rawBody)) !== null && outboundLinks.length < 20) {
       outboundLinks.push(m[1]);
     }
 
@@ -96,6 +102,7 @@ export function parseFeedXml(xml: string, sourceSlug: string): RawDocument[] {
       metadata: {
         feedFormat: isAtom ? "atom" : "rss",
         outboundLinks,
+        ...(transcriptUrl ? { transcriptUrl } : {}),
       },
     });
   }

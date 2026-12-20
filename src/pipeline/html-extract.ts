@@ -105,7 +105,7 @@ export function parseHtmlPage(html: string, url: string): ExtractedWebPage {
   const cleanedHtml = bodyHtml
     .replace(/<(script|style|noscript|nav|footer|aside|svg)[\s>][\s\S]*?<\/\1>/gi, " ");
 
-  const contentText = stripHtml(cleanedHtml).slice(0, 12000);
+  const contentText = stripHtml(cleanedHtml).slice(0, 45_000);
 
   // Extract outbound links for continuous source discovery
   const outboundLinks: string[] = [];
