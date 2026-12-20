@@ -315,7 +315,7 @@ export async function runResearch(mode: ResearchMode, resumeDate?: string) {
         try {
           await executeAction(runId, mode, action, state);
         } catch (error) {
-          if (!(error instanceof ProviderError) || error.status !== 400) throw error;
+          if (!(error instanceof ProviderError) || ![400, 422].includes(error.status)) throw error;
           state.leads = [...state.leads, `${error.provider} rejected a generated query or URL. Try another formulation.`].slice(-60);
           console.warn(error.message);
         }

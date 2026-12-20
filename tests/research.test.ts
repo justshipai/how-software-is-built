@@ -89,6 +89,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
           entities: { urls: [{ expanded_url: sourceUrl }] },
         }] });
       }
+      if (service.hostname === "api.github.com") return new Response(null, { status: 422 });
       if (service.hostname === "api.exa.ai") {
         if (details.maxAgeHours === 0 && !verificationAvailable) return new Response(null, { status: 503 });
         return Response.json({ results: [exaEntry] });
@@ -101,7 +102,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)("PostgreSQL research and publish
         return Response.json({ error: { code: "credit_balance_exhausted", message: "Provider diagnostic" } }, { status: 429 });
       }
       if (details.instructions.includes("Return a JSON object with actions")) {
-        return modelOutput({ actions: planning++ === 0 ? [{ tool: "x", query: "has:links" }] : [], leads: [] });
+        return modelOutput({ actions: planning++ === 0 ? [{ tool: "x", query: "has:links" }, { tool: "github", query: "invalid generated query" }] : [], leads: [] });
       }
       if (details.instructions.includes("candidates and dismissed")) return modelOutput({ candidates: [candidate], dismissed: [] });
       return modelOutput({ approved: true, reason: "Verified source and positive reason to watch.", supportedEvidence: [0] });

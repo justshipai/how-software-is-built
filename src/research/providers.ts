@@ -16,11 +16,16 @@ export class ProviderError extends Error {
   }
 }
 
-async function request<T>(provider: string, url: URL | string, options: RequestInit = {}): Promise<T> {
+async function request<T>(
+  provider: string,
+  url: URL | string,
+  options: RequestInit = {},
+  timeoutMs = 45_000,
+): Promise<T> {
   const response = await fetch(url, {
     ...options,
     redirect: "error",
-    signal: AbortSignal.timeout(45_000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) {
     let diagnostic = "";
@@ -93,7 +98,7 @@ export async function reason<T>(
     ...(process.env.RESEARCH_REASONING_EFFORT === "low" ? { reasoning: { effort: "low" } } : {}),
     text: { format: { type: "json_object" } },
     max_output_tokens: maxTokens,
-  }, openAiHeaders()));
+  }, openAiHeaders()), operation === "synthesis" ? 180_000 : 90_000);
   await logUsage(runId, "openai", operation, 1, data.usage);
   const output = data.output.flatMap((item) => item.content ?? [])
     .filter((part) => part.type === "output_text").map((part) => part.text).join("");
