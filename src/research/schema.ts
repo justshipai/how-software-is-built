@@ -82,7 +82,11 @@ export const proposalsSchema = z.object({
 export const reviewSchema = z.object({
   approved: z.boolean(),
   reason: text(600),
-  revision: candidateSchema.pick({title:true, summary:true, whyItMatters:true, classification:true, evidence:true}).nullish(),
+  revision: candidateSchema.pick({classification:true, evidence:true}).partial().extend({
+    title: text(180).optional(),
+    summary: text(900).optional(),
+    whyItMatters: text(2400).optional(),
+  }).nullish(),
   supportedEvidence: z.array(z.number().int().min(0)).max(8),
 });
 
